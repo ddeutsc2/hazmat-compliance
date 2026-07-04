@@ -1,0 +1,29 @@
+[
+  {
+    "criteriaId": "pgc_class3_173_121",
+    "hazardClass": "3",
+    "citation": "49 CFR §173.121(a)",
+    "criteria": [
+      { "packingGroup": "I", "when": { "initialBoilingPointCelsius": { "lte": 35 } }, "textBasis": "§173.121(a) table: PG I — initial boiling point <=35 °C (95 °F)" },
+      { "packingGroup": "II", "when": { "flashPointCelsius": { "lt": 23 }, "initialBoilingPointCelsius": { "gt": 35 } }, "textBasis": "§173.121(a) table: PG II — flash point (closed-cup) <23 °C (73 °F), IBP >35 °C" },
+      { "packingGroup": "III", "when": { "flashPointCelsius": { "gte": 23, "lte": 60 }, "initialBoilingPointCelsius": { "gt": 35 } }, "textBasis": "§173.121(a) table: PG III — flash point >=23 °C, <=60 °C, IBP >35 °C" }
+    ],
+    "requiredHints": ["flashPointCelsius", "initialBoilingPointCelsius"],
+    "encodingStatus": "encoded",
+    "notes": "The §173.121(b) viscous-material PG III relaxation (viscosity/flow-time table) is not encoded in v1; a viscous PG II liquid may legitimately be PG III under (b) — matcher output for Class 3 relies on (a) criteria only and flags this in matchBasis."
+  },
+  {
+    "criteriaId": "pgc_class8_173_137",
+    "hazardClass": "8",
+    "citation": "49 CFR §173.137",
+    "criteria": [
+      { "packingGroup": "I", "when": { "skinCorrosionIrreversibleDamageWithinObservationMinutes": { "lte": 60 }, "exposureTimeMinutes": { "lte": 3 } }, "textBasis": "§173.137(a): irreversible damage to intact skin within observation <=60 min after exposure <=3 min" },
+      { "packingGroup": "II", "when": { "exposureTimeMinutes": { "gt": 3, "lte": 60 }, "observationPeriodDays": { "lte": 14 } }, "textBasis": "§173.137(b): irreversible damage within 14-day observation after exposure >3 min <=60 min" },
+      { "packingGroup": "III", "when": { "exposureTimeMinutes": { "gt": 60, "lte": 240 }, "observationPeriodDays": { "lte": 14 } }, "textBasis": "§173.137(c)(1); (c)(2) alternatively: steel/aluminum corrosion >6.25 mm/yr at 55 °C" }
+    ],
+    "requiredHints": ["skinCorrosionTestData"],
+    "encodingStatus": "partial",
+    "encodedScope": "Criteria are transcribed for citation and disambiguation text, but the deciding data (OECD 404/435 skin-corrosion test results) is not representable in the v1 hints schema. PG resolution for multi-PG Class 8 numbers always returns one candidate per PG row with disambiguation.reason='criteria_not_hint_resolvable' naming the §173.137 test data that would decide it.",
+    "notes": "This is matcher behavior (2)/(3) per classification-matcher §5 — honest non-resolution rather than a guess."
+  }
+]

@@ -26,8 +26,8 @@ Re-fetch a new edition: `python -m compiler.fetch_source --date <YYYY-MM-DD> --p
 | M0 Scaffold + models | ✅ done | `models/` mirrors the contract; round-trip test green |
 | M1 Executable spec | 🟡 smoke drafted | 46 smoke fixtures (layer 3 green); **awaiting David's ecfr.gov review**. Golden scenarios NOT yet authored (they need the engine to produce expected output — author alongside M4) |
 | M2 Compiler | 🟡 code-complete | HMT 3260 + SPs 426 + appendices; layers 1–4 green; **awaiting David's layer-4 sampling review** |
-| M3 Authored data | ⬜ next | segregation matrix, packaging_section_rules, pg_assignment_criteria, curated chem-incompatibility/synonyms |
-| M4 Engine core | ⬜ | golden suite is its acceptance test |
+| M3 Authored data | 🟡 authored | all tables in `data/curated/` + conformance tests green; **awaiting David's cell-by-cell review** (segregation 173 cells; packaging rules record-by-record) |
+| M4 Engine core | ⬜ next | golden suite is its acceptance test; author golden scenarios alongside |
 | M5 Classifier | ⬜ | |
 | M6 API layer | ⬜ | FastAPI over the pure core |
 | M7 Demo assets | ⬜ | synthetic only (no real PII/customer data) |
@@ -38,8 +38,13 @@ Re-fetch a new edition: `python -m compiler.fetch_source --date <YYYY-MM-DD> --p
    These become permanent ground truth; a parser regression is caught by layer 3.
 2. **M2 layer-4 sampling review** — `data/editions/49CFR-2026-07-01/sampling_package.csv`
    (107 entries; includes the 3 ambiguous natural keys + UN0190 + irregular limits).
-3. **D-0010 doc edit** — reference-data-schema §3's PSN/italic model is wrong vs.
-   the real eCFR rendering; a doc edit is proposed. Approve/adjust.
+3. **M3 authored-data review** (brief checkpoint #2) — cell-by-cell:
+   `data/curated/segregation_matrix.json` (173 cells vs §177.848(d)) and
+   record-by-record `packaging_section_rules.json` / `pg_assignment_criteria.json`
+   against the cited CFR text (each threshold carries a `textBasis` quote).
+4. **Doc edits proposed** — D-0010 (PSN/italics, schema §3), D-0014 (LQ PG I
+   eligibility — schema §4 example note is stale vs §173.150(b)(1)), D-0015
+   (synonym sourcing, schema §8). Approve/adjust.
 
 ## Decisions that shape the code (see DECISIONS.md for full text)
 

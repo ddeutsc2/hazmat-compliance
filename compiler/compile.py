@@ -23,6 +23,13 @@ import hashlib
 import json
 from pathlib import Path
 
+from compiler.curated import (
+    apply_form_overrides,
+    apply_material_tags,
+    build_packaging_stubs,
+    build_synonyms,
+    load_curated,
+)
 from compiler.normalize import normalize_all
 from compiler.parse_appendix import parse_appendix_a, parse_appendix_b, parse_radionuclide_rq
 from compiler.parse_ecfr import load_part, parse_hmt
@@ -73,9 +80,29 @@ def compile_edition(date: str, source_dir: Path = DEFAULT_SOURCE,
     root = load_part(part172)
     cross_refs: list = []
     entries = normalize_all(parse_hmt(root, cross_references=cross_refs))
+
+    # curated overlay merge (schema §10 note 2) BEFORE verification so tag/form
+    # provenance is part of the verified artifact
+    curated = load_curated()
+    tag_counts = apply_material_tags(entries, curated["material_tag_rules"])
+    forms_applied = apply_form_overrides(entries, curated["physical_form_overrides"])
+    synonyms, syn_stats = build_synonyms(entries, cross_refs, curated["synonyms_seed"])
+    packaging_rules = curated["packaging_section_rules"] + \
+        build_packaging_stubs(entries, curated["packaging_section_rules"])
+
     report = verify(entries, second_source_present=second_source,
                     smoke_entries=_load_smoke_entries())
     report.coverage["crossReferenceRows"] = len(cross_refs)
+    report.coverage["materialTagCounts"] = tag_counts
+    report.coverage["physicalFormOverridesApplied"] = forms_applied
+    report.coverage.update(syn_stats)
+    report.coverage["packagingRulesEncoded"] = sum(
+        1 for r in packaging_rules if r["encodingStatus"] == "encoded")
+    report.coverage["packagingRulesPartial"] = sum(
+        1 for r in packaging_rules if r["encodingStatus"] == "partial")
+    report.coverage["packagingRuleStubs"] = sum(
+        1 for r in packaging_rules if r["encodingStatus"] == "not_encoded")
+    report.coverage["segregationRecords"] = len(curated["segregation_matrix"])
 
     # §172.102 special provisions (all codes referenced by the HMT ∪ all defined)
     referenced_sp: set[str] = set()
@@ -98,20 +125,21 @@ def compile_edition(date: str, source_dir: Path = DEFAULT_SOURCE,
     edition_dir = out_dir / edition_id
     edition_dir.mkdir(parents=True, exist_ok=True)
 
-    # tables: HMT + special provisions + appendices populated from source;
-    # the authored tables (segregation, packaging rules, etc.) are M3 placeholders
-    # so the bundle shape is stable.
+    # tables: HMT + SPs + appendices from source; authored/curated tables merged
+    # from data/curated/ (M3); synonyms built from seeds + cross-refs + PSN alts.
     tables: dict[str, list] = {
         "hmt_entries": [e.model_dump(by_alias=True, exclude_none=True) for e in entries],
         "special_provisions": sp_records,
         "appendix_a_hazardous_substances": appendix_a,
         "appendix_a_radionuclide_rq": radionuclide_rq,
         "appendix_b_marine_pollutants": appendix_b,
-        "packaging_section_rules": [],
-        "segregation_matrix": [],
-        "chemical_incompatibility": [],
-        "synonyms": [],
-        "pg_assignment_criteria": [],
+        "packaging_section_rules": packaging_rules,
+        "segregation_matrix": curated["segregation_matrix"],
+        "segregation_matrix_meta": [curated["segregation_matrix_meta"]] if curated["segregation_matrix_meta"] else [],
+        "class1_compatibility": [curated["class1_compatibility"]] if curated["class1_compatibility"] else [],
+        "chemical_incompatibility": curated["chemical_incompatibility"],
+        "synonyms": synonyms,
+        "pg_assignment_criteria": curated["pg_assignment_criteria"],
     }
 
     table_manifest = {}

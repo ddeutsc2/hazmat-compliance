@@ -196,3 +196,47 @@ fixtures are authored by transcribing source cells (`fixtures/smoke/_author.py`)
 independent of `compiler.normalize`, so layer 3 remains a genuine cross-check.
 **Status:** 46 smoke fixtures drafted and passing layer 3; pending David's
 ecfr.gov verification (updates D-0008).
+
+## D-0013 — Segregation matrix transcribed faithfully; schema-doc example cell differs from real table
+
+**Milestone:** M3
+**Context:** §177.848(d) transcribed via `data/curated/_draft_segregation.py` into
+173 records (one per printed non-blank cell) + meta (§177.848(a)-(e) preconditions,
+LQ exemption, note A, subsidiary-hazard rule) + the §177.848(f) Class 1 table
+(stored `not_encoded`). The transcription is perfectly symmetric (asserted in
+conformance tests). The reference-data-schema §5 *example* shows 4.3 vs
+8-liquids = `X`; the real table cell is **`O`**. No behavioral conflict: within a
+single outer packaging the (e)(3) separation requirement cannot be met, so both
+X and O are blocking at package level (schema §5 semantics) — but the doc example
+should not be mistaken for data.
+**Review flag:** David's cell-by-cell M3 review covers all 173 records
+(`data/curated/segregation_matrix.json`) against ecfr.gov.
+
+## D-0014 — §173.150(b)(1): PG I *is* LQ-eligible at 0.5 L (schema-doc note wrong) — ⚠ REVIEW FLAG
+
+**Milestone:** M3
+**Context:** The reference-data-schema §4 example record carries
+`notes: "PG I not eligible for LQ under this section."` The 2026-07-01 regulation
+text says otherwise: §173.150(b)(1) grants flammable liquids PG I an LQ at inner
+packagings ≤ 0.5 L. Working-agreement #3: regulation-vs-doc tension is logged,
+never silently resolved.
+**Decision:** Encode per the regulation text (PG I → 0.5 L, PG II → 1.0 L,
+PG III/combustible → 5.0 L; 30 kg gross). The schema-doc example note appears to
+be stale or a simplification. Doc edit proposed alongside D-0010's.
+
+## D-0015 — Synonym corpus is built from HMT cross-reference rows, not italic PSN terms — ⚠ DOC-EDIT PROPOSED
+
+**Milestone:** M3
+**Context:** schema §8 sources `hmt_italicized_synonym` records from italic PSN
+text. Per D-0010, the real rendering's italic runs are connectors ("or") or
+identity qualifiers ("Inhalation hazard zone A") — not synonyms. The HMT's actual
+synonym corpus is the 427 index cross-reference rows ("Accellerene, *see*
+p-Nitrosodimethylaniline") that the entry parser excludes.
+**Decision:** `synonyms.json` is compiled from three sources: (1) curated seeds
+(8, e.g. "bleach"→UN1791), (2) cross-reference rows resolved against the PSN
+corpus with punctuation-loose + "etc"-stripped matching (323 resolved, 99
+unresolved — kept with empty entryIds, loud in coverage), (3) roman " or "
+alternate names split from PSNs ("Isopropyl alcohol"→UN1219). matchType
+`hmt_cross_reference` replaces the doc's `hmt_italicized_synonym` as the
+table-sourced tier; weights preserved from the doc's hierarchy.
+**Doc-edit proposed:** schema §8 matchType list + sourcing description.

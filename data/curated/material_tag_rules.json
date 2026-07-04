@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "acid",
+    "match": { "psnRegex": "\\bacids?\\b" },
+    "provenance": "psn_pattern",
+    "citation": "derived from §172.101 proper shipping names",
+    "encodingStatus": "encoded",
+    "notes": "Word-boundary match on 'acid'/'acids' in the PSN. Conservative: matches 'Hydrochloric acid', 'Sulfuric acid', 'Corrosive liquid, acidic...' via the noun only; does not match substrings inside other words."
+  },
+  {
+    "tag": "cyanide",
+    "match": { "psnRegex": "\\bcyanides?\\b" },
+    "provenance": "psn_pattern",
+    "citation": "derived from §172.101 proper shipping names",
+    "encodingStatus": "encoded"
+  },
+  {
+    "tag": "hypochlorite",
+    "match": { "psnRegex": "\\bhypochlorites?\\b" },
+    "provenance": "psn_pattern",
+    "citation": "derived from §172.101 proper shipping names",
+    "encodingStatus": "encoded"
+  },
+  {
+    "tag": "ammonia",
+    "match": { "psnRegex": "\\bammonia\\b" },
+    "provenance": "psn_pattern",
+    "citation": "derived from §172.101 proper shipping names",
+    "encodingStatus": "encoded",
+    "notes": "Matches 'Ammonia, anhydrous', 'Ammonia solution'. Does not match 'ammonium' salts (different word, and ammonium compounds are not the chloramine-forming hazard)."
+  }
+]
