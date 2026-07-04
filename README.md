@@ -18,8 +18,8 @@ milestone by milestone (each DoD green before the next):
 | Milestone | What | State |
 |---|---|---|
 | **M0** | Scaffold + Pydantic models mirroring the contract | ✅ done — contract examples round-trip through the models |
-| M1 | Executable spec: smoke + golden fixtures | ⛔ blocked on 49 CFR source data + review |
-| M2 | Compiler + verification layers | blocked on M1 / source XML |
+| M1 | Executable spec: smoke + golden fixtures | 🟡 harness done; smoke/golden authoring pending review |
+| **M2** | Compiler + verification layers | 🟡 parsers done — HMT (3260), §172.102 SPs (426), appendices A/B (1322/554); layers 1/2/4 green, <10s. Remaining: layer-3 smoke gate (needs M1 fixtures) + your layer-4 sampling review |
 | M3 | Authored reference data, Wave 1 | pending |
 | M4 | Engine core | pending |
 | M5 | Classifier | pending |

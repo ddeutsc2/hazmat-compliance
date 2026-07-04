@@ -135,3 +135,47 @@ exclude_unset=True)`. Whatever keys were present on input reappear (including
 explicit nulls); unsupplied optionals stay absent. This is the mechanism that
 makes the M0 round-trip exact and is the intended serialization for API
 responses (the engine sets exactly the fields it means to emit).
+
+## D-0010 — PSN is the full printed cell text; italic runs are captured separately — ⚠ DOC-EDIT PROPOSED
+
+**Milestone:** M2
+**Context:** reference-data-schema §3/§10.1 says col-2 roman text is the legal PSN
+and *italic* text is "descriptive/synonyms" captured as `psnItalicizedTerms`, and
+its example shows `properShippingName: "Isopropanol"`, `psnItalicizedTerms:
+["isopropyl alcohol"]`. The **actual eCFR rendering contradicts this** in two
+load-bearing ways:
+  1. UN1219: only the connector "or" is italic; "Isopropyl alcohol" is roman — so
+     the entry has two co-equal roman PSNs, not a PSN + italic synonym.
+  2. Identity-bearing text is often italic: e.g. the "*Inhalation hazard zone
+     A/B/C/D*" qualifier that distinguishes **four** distinct UN3512 entries, and
+     the **entirely-italicized** names of Forbidden materials. A roman-only PSN
+     silently merged those four UN3512 rows into one and blanked every Forbidden
+     name (observed: 262 empty PSNs, forbidden count wrong).
+**Decision:** store `properShippingName` = the **full ordered cell text**
+(roman + italic), which always reproduces the printed name and never merges
+distinct entries. Italic runs are *additionally* captured in
+`psnItalicizedTerms` for synonym enrichment (connectors like "or" are filtered by
+the synonym-table stoplist in M3/M5). This reduced duplicate natural keys from
+403 → 3 and empty PSNs to 0.
+**Doc-edit proposed (working-agreement #5):** amend reference-data-schema §3 to
+describe PSN as full-text with a separate italic-terms capture, and replace the
+idealized Isopropanol example. Flagged for David.
+
+## D-0011 — entryId is the primary key; natural-key collisions are real and non-blocking — ⚠ REVIEW FLAG
+
+**Milestone:** M2
+**Context:** schema §3 declares the natural key `(identificationNumber,
+properShippingName, packingGroup, symbolScope)` and §10.2 layer 1 lists "no
+duplicate natural keys" as a **blocking** invariant. The real HMT has a small
+number of rows (3 in the 2026-07-01 snapshot: UN1744 "Bromine solutions" PG I,
+UN1757 "Chromic fluoride, solution" PG III, UN3181) that share all four key
+fields but differ in special provisions / packaging — genuine regulatory entries,
+not parser artifacts.
+**Decision:** the surrogate `entryId` is the true primary key and is unique
+(disambiguated by order of appearance). Duplicate *natural* keys are a real
+property of the source, so layer 1 **reports** them (into `coverage` + a review
+list) rather than hard-blocking the compile. At `/validate` time, an identity
+tuple resolving to >1 entry returns the contract's `AMBIGUOUS_HMT_ENTRY` — which
+is precisely the designed behavior for these rows.
+**Review flag:** these collision rows are on the layer-4 sampling list so David
+can confirm they are the expected inhalation-hazard-zone / SP-variant pairs.
