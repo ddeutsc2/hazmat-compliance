@@ -1,0 +1,35 @@
+{
+  "entryId": "hmt_un1863_pgii",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Fuel, aviation, turbine engine",
+  "psnItalicizedTerms": [],
+  "hazardClass": "3",
+  "forbidden": false,
+  "identificationNumber": "UN1863",
+  "packingGroup": "II",
+  "labelCodes": [
+    "3"
+  ],
+  "specialProvisions": [
+    "144",
+    "IB2",
+    "T4",
+    "TP1",
+    "TP8"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Fuel, aviation, turbine engine"
+}

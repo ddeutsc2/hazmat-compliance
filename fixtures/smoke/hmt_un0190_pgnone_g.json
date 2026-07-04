@@ -1,0 +1,27 @@
+{
+  "entryId": "hmt_un0190_pgnone_g",
+  "symbolScope": [
+    "G"
+  ],
+  "properShippingName": "Samples, explosive, other than initiating explosives",
+  "psnItalicizedTerms": [],
+  "forbidden": false,
+  "identificationNumber": "UN0190",
+  "labelCodes": [],
+  "specialProvisions": [
+    "113"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Samples, explosive, other than initiating explosives"
+}

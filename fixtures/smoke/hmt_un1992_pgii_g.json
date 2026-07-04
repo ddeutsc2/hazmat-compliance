@@ -1,0 +1,35 @@
+{
+  "entryId": "hmt_un1992_pgii_g",
+  "symbolScope": [
+    "G"
+  ],
+  "properShippingName": "Flammable liquids, toxic, n.o.s.",
+  "psnItalicizedTerms": [],
+  "hazardClass": "3",
+  "forbidden": false,
+  "identificationNumber": "UN1992",
+  "packingGroup": "II",
+  "labelCodes": [
+    "3",
+    "6.1"
+  ],
+  "specialProvisions": [
+    "IB2",
+    "T7",
+    "TP2",
+    "TP13"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Flammable liquids, toxic, n.o.s."
+}

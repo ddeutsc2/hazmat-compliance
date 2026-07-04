@@ -1,0 +1,35 @@
+{
+  "entryId": "hmt_un1841_pgiii_a",
+  "symbolScope": [
+    "A"
+  ],
+  "properShippingName": "Acetaldehyde ammonia",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN1841",
+  "packingGroup": "III",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "IB8",
+    "IP3",
+    "IP7",
+    "T1",
+    "TP33"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Acetaldehyde ammonia"
+}

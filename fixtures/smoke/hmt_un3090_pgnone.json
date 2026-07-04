@@ -1,0 +1,32 @@
+{
+  "entryId": "hmt_un3090_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Lithium metal batteries including lithium alloy batteries",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN3090",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "388",
+    "422",
+    "A54"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Lithium metal batteries including lithium alloy batteries"
+}

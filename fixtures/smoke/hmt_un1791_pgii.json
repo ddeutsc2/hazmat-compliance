@@ -1,0 +1,40 @@
+{
+  "entryId": "hmt_un1791_pgii",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Hypochlorite solutions",
+  "psnItalicizedTerms": [],
+  "hazardClass": "8",
+  "forbidden": false,
+  "identificationNumber": "UN1791",
+  "packingGroup": "II",
+  "labelCodes": [
+    "8"
+  ],
+  "specialProvisions": [
+    "148",
+    "A7",
+    "B2",
+    "B15",
+    "IB2",
+    "IP5",
+    "N34",
+    "T7",
+    "TP2",
+    "TP24"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Hypochlorite solutions"
+}

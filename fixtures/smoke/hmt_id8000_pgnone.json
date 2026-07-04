@@ -1,0 +1,28 @@
+{
+  "entryId": "hmt_id8000_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Consumer commodity",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "ID8000",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Consumer commodity"
+}

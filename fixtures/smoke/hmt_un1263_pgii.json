@@ -1,0 +1,40 @@
+{
+  "entryId": "hmt_un1263_pgii",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Paint (including paint, lacquer, enamel, stain, shellac solutions, varnish, polish, liquid filler and liquid lacquer base)",
+  "psnItalicizedTerms": [],
+  "hazardClass": "3",
+  "forbidden": false,
+  "identificationNumber": "UN1263",
+  "packingGroup": "II",
+  "labelCodes": [
+    "3"
+  ],
+  "specialProvisions": [
+    "149",
+    "367",
+    "383",
+    "B52",
+    "B131",
+    "IB2",
+    "T4",
+    "TP1",
+    "TP8",
+    "TP28"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Paint (including paint, lacquer, enamel, stain, shellac solutions, varnish, polish, liquid filler and liquid lacquer base)"
+}

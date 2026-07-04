@@ -1,0 +1,41 @@
+{
+  "entryId": "hmt_un2015_pgi",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Hydrogen peroxide, stabilized or Hydrogen peroxide aqueous solutions, stabilized with more than 60 percent hydrogen peroxide",
+  "psnItalicizedTerms": [],
+  "hazardClass": "5.1",
+  "forbidden": false,
+  "identificationNumber": "UN2015",
+  "packingGroup": "I",
+  "labelCodes": [
+    "5.1",
+    "8"
+  ],
+  "specialProvisions": [
+    "12",
+    "B53",
+    "B80",
+    "B81",
+    "B85",
+    "T9",
+    "TP2",
+    "TP6",
+    "TP24",
+    "TP37"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Hydrogen peroxide, stabilized or Hydrogen peroxide aqueous solutions, stabilized with more than 60 percent hydrogen peroxide"
+}

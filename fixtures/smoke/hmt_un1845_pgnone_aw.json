@@ -1,0 +1,27 @@
+{
+  "entryId": "hmt_un1845_pgnone_aw",
+  "symbolScope": [
+    "A",
+    "W"
+  ],
+  "properShippingName": "Carbon dioxide, solid or Dry ice",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN1845",
+  "labelCodes": [],
+  "specialProvisions": [],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Carbon dioxide, solid or Dry ice"
+}

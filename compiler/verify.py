@@ -134,11 +134,14 @@ def verify(entries: list[HmtEntry], *, second_source_present: bool = False,
     return report
 
 
-# fields the smoke gate compares (identity + the regulation-bearing columns)
+# Fields the smoke gate compares: only values printed in the CFR table, which a
+# reviewer can verify character-by-character against ecfr.gov (§10.2 layer 3).
+# physical_form is a DERIVED heuristic (not printed), so it is deliberately NOT
+# gated here — it is validated via coverage counts + the layer-4 sampling review.
 _SMOKE_FIELDS = (
     "symbol_scope", "proper_shipping_name", "hazard_class", "forbidden",
     "identification_number", "packing_group", "label_codes",
-    "special_provisions", "physical_form",
+    "special_provisions",
 )
 
 

@@ -179,3 +179,20 @@ tuple resolving to >1 entry returns the contract's `AMBIGUOUS_HMT_ENTRY` — whi
 is precisely the designed behavior for these rows.
 **Review flag:** these collision rows are on the layer-4 sampling list so David
 can confirm they are the expected inhalation-hazard-zone / SP-variant pairs.
+
+## D-0012 — Smoke gate compares CFR-printed fields only; physical_form excluded
+
+**Milestone:** M1/M2
+**Context:** The layer-3 smoke gate (§10.2) verifies compiled entries "character-
+by-character against the printed CFR." `physicalForm` is a *derived* heuristic
+(from class + PSN cues), not a value printed in the §172.101 table, so gating it
+would test the heuristic against itself and couple the hand-authored fixtures to
+engine logic.
+**Decision:** `_SMOKE_FIELDS` (compiler/verify.py) compares only CFR-printed
+columns: symbolScope, properShippingName, hazardClass, forbidden,
+identificationNumber, packingGroup, labelCodes, specialProvisions. `physicalForm`
+is validated instead via coverage counts + the layer-4 sampling review. Smoke
+fixtures are authored by transcribing source cells (`fixtures/smoke/_author.py`),
+independent of `compiler.normalize`, so layer 3 remains a genuine cross-check.
+**Status:** 46 smoke fixtures drafted and passing layer 3; pending David's
+ecfr.gov verification (updates D-0008).

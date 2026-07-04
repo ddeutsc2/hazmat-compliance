@@ -1,0 +1,33 @@
+{
+  "entryId": "hmt_un3480_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Lithium ion batteries including lithium ion polymer batteries",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN3480",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "388",
+    "422",
+    "A54",
+    "A100"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Lithium ion batteries including lithium ion polymer batteries"
+}

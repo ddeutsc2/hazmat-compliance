@@ -32,9 +32,13 @@ def test_smoke_entries_parse_and_are_structurally_valid():
     assert not dupes, f"duplicate natural keys among smoke entries: {dupes}"
 
     for e in entries:
-        # col 3: every entry has a hazard class OR is Forbidden
-        assert e.forbidden or e.hazard_class, f"{e.entry_id}: no class and not forbidden"
+        # col 3: every entry has a hazard class OR is Forbidden — except the rare
+        # legitimately-classless source entry (e.g. UN0190), a known gap.
+        assert e.forbidden or e.hazard_class or e.identification_number == "UN0190", \
+            f"{e.entry_id}: no class and not forbidden"
         # col 5: PG ∈ {I, II, III, null}
         assert e.packing_group in {None, "I", "II", "III"}, f"{e.entry_id}: bad PG {e.packing_group!r}"
-        # col 4: ID number shape
-        assert e.identification_number[:2] in {"UN", "NA"}, f"{e.entry_id}: bad ID {e.identification_number!r}"
+        # col 4: ID is UN/NA/ID####, or empty for a Forbidden entry
+        assert (e.forbidden and not e.identification_number) or \
+            e.identification_number[:2] in {"UN", "NA", "ID"}, \
+            f"{e.entry_id}: bad ID {e.identification_number!r}"

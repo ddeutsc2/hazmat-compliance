@@ -1,0 +1,37 @@
+{
+  "entryId": "hmt_un1017_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Chlorine",
+  "psnItalicizedTerms": [],
+  "hazardClass": "2.3",
+  "forbidden": false,
+  "identificationNumber": "UN1017",
+  "labelCodes": [
+    "2.3",
+    "5.1",
+    "8"
+  ],
+  "specialProvisions": [
+    "2",
+    "B9",
+    "B14",
+    "N86",
+    "T50",
+    "TP19"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Chlorine"
+}

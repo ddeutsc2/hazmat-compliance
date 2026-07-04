@@ -1,0 +1,31 @@
+{
+  "entryId": "hmt_un1075_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Petroleum gases, liquefied or Liquefied petroleum gas",
+  "psnItalicizedTerms": [],
+  "hazardClass": "2.1",
+  "forbidden": false,
+  "identificationNumber": "UN1075",
+  "labelCodes": [
+    "2.1"
+  ],
+  "specialProvisions": [
+    "T50",
+    "N95"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Petroleum gases, liquefied or Liquefied petroleum gas"
+}

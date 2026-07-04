@@ -1,0 +1,36 @@
+{
+  "entryId": "hmt_un2590_pgiii_i",
+  "symbolScope": [
+    "I"
+  ],
+  "properShippingName": "Asbestos, chrysotile",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN2590",
+  "packingGroup": "III",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "156",
+    "IB8",
+    "IP2",
+    "IP3",
+    "T1",
+    "TP33"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Asbestos, chrysotile"
+}
