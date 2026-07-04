@@ -1,0 +1,10 @@
+{
+  "materialDescription": "70% isopropyl rubbing alcohol, 16oz bottles",
+  "productId": "SKU-123",
+  "hints": {
+    "physicalForm": "liquid",
+    "concentrationPercent": 70,
+    "casNumber": "67-63-0",
+    "flashPointCelsius": null
+  }
+}

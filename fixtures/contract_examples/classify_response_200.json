@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "classificationId": "cls_9f2ab3e1c44d",
+      "hazmatId": "UN1219",
+      "properShippingName": "Isopropanol",
+      "hazardClass": "class_3_flammable_liquid",
+      "packingGroup": "II",
+      "subsidiaryClasses": [],
+      "confidence": 0.94,
+      "matchBasis": ["synonym: isopropyl alcohol", "CAS 67-63-0 exact match", "concentration consistent with PG II"],
+      "requiresConfirmation": false
+    },
+    {
+      "classificationId": "cls_1e77dd02ab90",
+      "hazmatId": "UN1987",
+      "properShippingName": "Alcohols, n.o.s.",
+      "hazardClass": "class_3_flammable_liquid",
+      "packingGroup": "II",
+      "confidence": 0.41,
+      "matchBasis": ["token match: alcohol (n.o.s. entry, deprioritized vs. specific match)"],
+      "requiresConfirmation": true
+    }
+  ],
+  "hmrEdition": "49CFR-2025-10-01"
+}

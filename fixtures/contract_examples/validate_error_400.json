@@ -1,0 +1,13 @@
+{
+  "status": "input_error",
+  "errors": [
+    {
+      "code": "IDENTITY_MISMATCH",
+      "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo",
+      "message": "hazardClass 'class_8_corrosive_material' contradicts HMT entry for UN1219 (Class 3). Correct the upstream classification data.",
+      "expected": "class_3_flammable_liquid",
+      "received": "class_8_corrosive_material"
+    }
+  ],
+  "hmrEdition": "49CFR-2025-10-01"
+}
