@@ -18,10 +18,10 @@ milestone by milestone (each DoD green before the next):
 | Milestone | What | State |
 |---|---|---|
 | **M0** | Scaffold + Pydantic models mirroring the contract | ✅ done — contract examples round-trip through the models |
-| M1 | Executable spec: smoke + golden fixtures | 🟡 46 smoke fixtures drafted (layer 3 green) + harness; **pending David's ecfr.gov review**. Golden scenarios still to author (need engine) |
+| M1 | Executable spec: smoke + golden fixtures | 🟡 46 smoke fixtures + 34 golden scenarios authored and passing; **pending David's review** (ground truth approval) |
 | **M2** | Compiler + verification layers | 🟡 code-complete — HMT (3260), §172.102 SPs (426), appendices A/B; layers 1/2/3/4 green, compile <1s, reload 37ms. Pending: David's layer-4 sampling review |
 | **M3** | Authored reference data, Wave 1 | 🟡 authored + conformance-tested — segregation (173 cells + meta), LQ/EQ/small-lithium packaging rules (8 + 117 stubs), PG criteria (§173.121/.137), chem incompatibility + tags, synonyms (1313). **Pending David's cell-by-cell review** |
-| M4 | Engine core | pending |
+| **M4** | Engine core | ✅ DoD green — phase 0 (all 400 paths), tiers 1–5, suppression, determinations, trace, digest, evaluateAllModes, cross-package notes; 34 goldens + property tests pass; p99 ≈0.3 ms (budget 50 ms) |
 | M5 | Classifier | pending |
 | M6 | API layer (FastAPI) | pending |
 | M7 | Demo assets | pending |

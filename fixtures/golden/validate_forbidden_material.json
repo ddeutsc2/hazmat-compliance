@@ -1,0 +1,191 @@
+{
+  "name": "validate_forbidden_material",
+  "endpoint": "validate",
+  "description": "Forbidden §172.101 row (blank ID, hazmatId='') resolved by exact PSN → blocking FORBIDDEN_MATERIAL; downstream rules suppressed (D-0018).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "",
+              "properShippingName": "Acetyl acetone peroxide with more than 9 percent by mass active oxygen",
+              "hazardClass": null,
+              "packingGroup": null,
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          }
+        ]
+      }
+    ],
+    "options": {
+      "includeEvaluationTrace": true
+    }
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:f08bb52f91d501fae1d29cebaeae00aa4c48acac9333c55d8ba3cc16ff4e64e7",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "FORBIDDEN_MATERIAL",
+            "severity": "blocking",
+            "regulation": "49 CFR §172.101 column (3)",
+            "message": "'Acetyl acetone peroxide with more than 9 percent by mass active oxygen' is designated Forbidden in the §172.101 table and may not be offered for transportation.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "This material may not be shipped in any quantity or packaging.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "forbidden_material",
+              "appliesTo": {
+                "hazmatId": null
+              },
+              "sourceRecordId": "hmt__pgnone"
+            }
+          }
+        ],
+        "warnings": [],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 1.0 kg by even division across 1 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "No evaluable hazmat items in package."
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "No evaluable hazmat items in package."
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "trace": [
+      {
+        "ruleId": "rule_not_forbidden",
+        "tier": "material",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "violation",
+        "recordsConsumed": [
+          "hmt__pgnone"
+        ],
+        "findingCode": "FORBIDDEN_MATERIAL"
+      },
+      {
+        "ruleId": "rule_lq_inner_limit",
+        "tier": "quantity",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "suppressed",
+        "suppressedBy": "rule_not_forbidden"
+      },
+      {
+        "ruleId": "rule_lq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination"
+      },
+      {
+        "ruleId": "rule_eq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination",
+        "recordsConsumed": [
+          "psr_173_4_smallq"
+        ]
+      },
+      {
+        "ruleId": "rule_small_lithium_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination"
+      }
+    ],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "name": "validate_mode_quantity_limit_exceeded",
+  "endpoint": "validate",
+  "description": "UN1219 aggregate 6 L on passenger aircraft exceeds the 5 L column 9A limit → blocking MODE_QUANTITY_LIMIT_EXCEEDED.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 3,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "passenger_and_cargo_aircraft",
+              "quantity": 2.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true,
+          "packagingCertificationCode": "4G/Y25/S/26/USA/+AB123"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:ad478068dad3e42f0e19caabb4b1d00047836918f9cc8eca55a5ebc3042bbf53",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "MODE_QUANTITY_LIMIT_EXCEEDED",
+            "severity": "blocking",
+            "regulation": "49 CFR §172.101 column (9A); §173.27",
+            "message": "Package aggregate 6 l of UN1219 exceeds the 5 l per-package limit for passenger and cargo aircraft.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Reduce per-package quantity or ship by ground.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "mode_package_quantity_max",
+              "limit": {
+                "quantity": 5.0,
+                "unit": "l"
+              },
+              "observed": {
+                "quantity": 6.0,
+                "unit": "l",
+                "derivation": "declared"
+              },
+              "excess": {
+                "quantity": 1.0,
+                "unit": "l"
+              },
+              "appliesTo": {
+                "hazmatId": "UN1219",
+                "packingGroup": "II",
+                "scope": "per_package_aggregate"
+              },
+              "sourceRecordId": "hmt_un1219_pgii",
+              "mode": "passenger_and_cargo_aircraft"
+            }
+          }
+        ],
+        "warnings": [
+          {
+            "code": "AIR_EVALUATION_PARTIAL_V1",
+            "severity": "warning",
+            "regulation": "49 CFR Part 175",
+            "message": "Air-mode evaluation in v1 covers the HMT column 9A/9B limits only; air packaging and air LQ rules (§173.27, Part 175) are not encoded. Findings for this mode are necessary but not sufficient.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_scope_partial_v1",
+              "mode": "passenger_and_cargo_aircraft"
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 1.0 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": true,
+            "basis": "49 CFR §173.150(b)",
+            "constraintsSatisfied": [
+              "per-inner ≤ 1 l for PG II Class 3",
+              "package gross ≤ 30 kg"
+            ],
+            "markingRequired": "LQ_ground_mark",
+            "modeRestrictions": [
+              "ground_only"
+            ]
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 1 l exceeds 30 ml EQ inner limit for PG II; §173.4 applies to domestic highway/rail only"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 2.0,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 6.0,
+              "units": "l"
+            },
+            "totalInnerPackagings": 6
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

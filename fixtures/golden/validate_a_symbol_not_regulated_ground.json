@@ -1,0 +1,133 @@
+{
+  "name": "validate_a_symbol_not_regulated_ground",
+  "endpoint": "validate",
+  "description": "UN1841 (symbol A, aircraft-only regulation) on a ground lane → info NOT_REGULATED_FOR_MODE; no other findings.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1841",
+              "properShippingName": "Acetaldehyde ammonia",
+              "hazardClass": "class_9_miscellaneous",
+              "packingGroup": "III",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "compliant",
+    "validationId": null,
+    "validationDigest": "sha256:a61d58248952c023e71b951bf683ca76cb6f0bce58c55090dfa07f96b6e1211e",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant",
+        "violations": [],
+        "warnings": [],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 1.0 kg by even division across 1 inner packagings."
+          },
+          {
+            "code": "NOT_REGULATED_FOR_MODE",
+            "severity": "info",
+            "regulation": "49 CFR §172.101(b)(4) (symbol A)",
+            "message": "'Acetaldehyde ammonia' carries symbol A (regulated for aircraft only); it is not subject to HMR requirements for ground transport unless it is a hazardous substance, hazardous waste, or marine pollutant.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "symbol_scope",
+              "sourceRecordId": "hmt_un1841_pgiii",
+              "symbol": "A",
+              "mode": "ground"
+            }
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "No evaluable hazmat items in package."
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "No evaluable hazmat items in package."
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1841",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

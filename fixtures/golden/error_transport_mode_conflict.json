@@ -1,0 +1,87 @@
+{
+  "name": "error_transport_mode_conflict",
+  "endpoint": "validate",
+  "description": "Two items in one package declaring ground vs cargo_aircraft_only → 400 TRANSPORT_MODE_CONFLICT.",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1090",
+              "properShippingName": "Acetone",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "cargo_aircraft_only",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "errors": [
+      {
+        "code": "TRANSPORT_MODE_CONFLICT",
+        "fieldPath": "packages[0]",
+        "message": "Items within package 'pkg-001' declare conflicting transportMode values: cargo_aircraft_only: ['line-2']; ground: ['line-1']"
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "name": "validate_lq_inner_quantity_exceeded",
+  "endpoint": "validate",
+  "description": "Contract §3.3 threshold-finding example: 1.4 L declared inners exceed the 1.0 L §173.150(b)(2) PG II limit; no UN-spec attestation → blocking LQ_INNER_QUANTITY_EXCEEDED with full details block (D-0016).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 2.8,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2,
+              "perInnerPackagingQuantity": 1.4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:ebb11f594b73c69968244a7c065159f8207427ba3924f9bfed0b1d4d555fa7d4",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "LQ_INNER_QUANTITY_EXCEEDED",
+            "severity": "blocking",
+            "regulation": "49 CFR §173.150(b)",
+            "message": "Per-inner-packaging quantity 1.4 l exceeds the 1 l limited quantity limit for a PG II liquid (Class 3).",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Reduce inner-packaging size, or attest UN-spec packaging to ship fully regulated.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "per_inner_packaging_max",
+              "limit": {
+                "quantity": 1.0,
+                "unit": "l"
+              },
+              "observed": {
+                "quantity": 1.4,
+                "unit": "l",
+                "derivation": "declared"
+              },
+              "excess": {
+                "quantity": 0.4,
+                "unit": "l"
+              },
+              "appliesTo": {
+                "hazmatId": "UN1219",
+                "packingGroup": "II",
+                "scope": "per_inner_packaging"
+              },
+              "sourceRecordId": "psr_173_150_b_lq"
+            }
+          }
+        ],
+        "warnings": [],
+        "infos": [],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.150(b)",
+            "reason": "line-1: per-inner 1.4 l exceeds 1 l (49 CFR §173.150(b))"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 1.4 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 2.8,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.4,
+              "units": "l"
+            },
+            "lineAggregate": {
+              "quantity": 2.8,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

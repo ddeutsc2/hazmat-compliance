@@ -1,0 +1,148 @@
+{
+  "name": "validate_lq_happy_path",
+  "endpoint": "validate",
+  "description": "Contract §3.1 example (sans fabricated classificationId): PG II flammable liquid, 0.25 L inners → compliant, LQ eligible per §173.150(b)(2), EQ ineligible per §173.4(a)(1)(i), evaluateAllModes map.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": true,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 3,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "productId": "SKU-456",
+            "quantity": 1,
+            "hazmat": false
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true,
+          "packagingCertificationCode": "4G/Y25/S/26/USA/+AB123"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "compliant",
+    "validationId": null,
+    "validationDigest": "sha256:e614fe7ef27b396db9eb1eb1171ea8fc96b9d2e7d8164645efb546b88effe051",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant",
+        "violations": [],
+        "warnings": [],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.25 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": true,
+            "basis": "49 CFR §173.150(b)",
+            "constraintsSatisfied": [
+              "per-inner ≤ 1 l for PG II Class 3",
+              "package gross ≤ 30 kg"
+            ],
+            "markingRequired": "LQ_ground_mark",
+            "modeRestrictions": [
+              "ground_only"
+            ]
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.25 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "modeCompliance": {
+          "ground": {
+            "status": "compliant"
+          },
+          "cargo_aircraft_only": {
+            "status": "not_evaluated",
+            "reason": "IATA_REGIME_OUT_OF_SCOPE_V1"
+          },
+          "passenger_and_cargo_aircraft": {
+            "status": "not_evaluated",
+            "reason": "IATA_REGIME_OUT_OF_SCOPE_V1"
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.25,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 6
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "error_unknown_hazmat_id",
+  "endpoint": "validate",
+  "description": "UN0000 not in edition → 400 UNKNOWN_HAZMAT_ID.",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN0000",
+              "properShippingName": "Mystery",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "errors": [
+      {
+        "code": "UNKNOWN_HAZMAT_ID",
+        "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo.hazmatId",
+        "message": "hazmatId 'UN0000' is not present in HMT edition 49CFR-2026-07-01.",
+        "received": "UN0000"
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}

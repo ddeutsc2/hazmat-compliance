@@ -24,11 +24,11 @@ Re-fetch a new edition: `python -m compiler.fetch_source --date <YYYY-MM-DD> --p
 | M | State | Notes |
 |---|---|---|
 | M0 Scaffold + models | ✅ done | `models/` mirrors the contract; round-trip test green |
-| M1 Executable spec | 🟡 smoke drafted | 46 smoke fixtures (layer 3 green); **awaiting David's ecfr.gov review**. Golden scenarios NOT yet authored (they need the engine to produce expected output — author alongside M4) |
+| M1 Executable spec | 🟡 authored | 46 smoke fixtures + 34 validate golden scenarios, all passing; **awaiting David's review**; ~10 classify goldens authored with M5 |
 | M2 Compiler | 🟡 code-complete | HMT 3260 + SPs 426 + appendices; layers 1–4 green; **awaiting David's layer-4 sampling review** |
 | M3 Authored data | 🟡 authored | all tables in `data/curated/` + conformance tests green; **awaiting David's cell-by-cell review** (segregation 173 cells; packaging rules record-by-record) |
-| M4 Engine core | ⬜ next | golden suite is its acceptance test; author golden scenarios alongside |
-| M5 Classifier | ⬜ | |
+| M4 Engine core | ✅ DoD green | phase 0 (all 400 paths incl. stale-edition), tiers 1–5, dependency suppression, determinations w/ producer/consumer links, mandatory details, trace, digest, evaluateAllModes, cross-package notes. Property tests (determinism, unit invariance, suppression soundness) green; p99 ≈0.3 ms vs 50 ms budget. Key decisions D-0016..D-0019 |
+| M5 Classifier | ⬜ next | matcher pipeline + indexes; classify goldens + adversarial set; classificationId round-trip against /validate |
 | M6 API layer | ⬜ | FastAPI over the pure core |
 | M7 Demo assets | ⬜ | synthetic only (no real PII/customer data) |
 

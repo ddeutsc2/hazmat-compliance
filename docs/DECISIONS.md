@@ -240,3 +240,54 @@ alternate names split from PSNs ("Isopropyl alcohol"→UN1219). matchType
 `hmt_cross_reference` replaces the doc's `hmt_italicized_synonym` as the
 table-sourced tier; weights preserved from the doc's hierarchy.
 **Doc-edit proposed:** schema §8 matchType list + sourcing description.
+
+## D-0016 — LQ threshold findings are blocking only when the package depends on the relief
+
+**Milestone:** M4
+**Context:** Exceeding an LQ inner limit is not per se a violation — a shipper
+with UN-spec packaging attested ships fully regulated and never invokes §173.150.
+But the contract's example finding (`LQ_INNER_QUANTITY_EXCEEDED`, blocking)
+implies threshold failures do block. Reconciliation: they block exactly when the
+package *needs* the relief.
+**Decision:** Tier-2 threshold evaluation emits blocking `LQ_INNER_QUANTITY_
+EXCEEDED` / `LQ_GROSS_WEIGHT_EXCEEDED` only when `attestations.unSpecPackaging`
+is false (no relief ⇒ no lawful packaging basis). When attested, thresholds
+surface only through the tier-3 determinations (`eligible: false` with reasons)
+plus the stub-section warning. The generic `UN_SPEC_PACKAGING_NOT_ATTESTED`
+finding is dependency-suppressed when a quantitative threshold failure already
+explains the package, so the response names the actionable root cause.
+
+## D-0017 — Division 2.3 / 6.1 inhalation-zone qualifiers assumed most-restrictive — ⚠ REVIEW FLAG
+
+**Milestone:** M4
+**Context:** §177.848(d) rows/columns qualify 2.3 by hazard zone (A/B) and 6.1 by
+"liquids PG I Zone A"; the request schema does not carry hazard zones.
+**Decision:** Fail-closed direction: 2.3 items are evaluated as Zone A (most
+restrictive) with an explicit info `SEGREGATION_ZONE_ASSUMED`; 6.1 items map to
+the "liquids PG I Zone A" row only when PG I + liquid (zone assumed). May
+over-block borderline 2.3-Zone-B packages — flagged for David; the fix is a
+request-schema zone field (phase 2), not silent relaxation.
+
+## D-0018 — Forbidden materials are referenced by empty hazmatId + exact PSN
+
+**Milestone:** M4
+**Context:** Forbidden §172.101 rows have no identification number, but
+`hazmatInfo.hazmatId` is required and identity resolution is ID-first. A
+forbidden material must be referenceable or /validate can never block it.
+**Decision:** `hazmatInfo.hazardClass` became Optional; a request with
+`hazmatId: ""` resolves against the (real) empty-ID group of forbidden entries by
+exact PSN match → `FORBIDDEN_MATERIAL` blocking + downstream suppression. The
+classifier (M5) emits forbidden candidates with `hazmatId: ""` accordingly.
+
+## D-0019 — evaluateAllModes air entries return not_evaluated: IATA_REGIME_OUT_OF_SCOPE_V1
+
+**Milestone:** M4
+**Context:** v1 encodes air only where the HMT models it (9A/9B). The contract
+§3.3 example shows air modes in the mode map as `not_evaluated` with reason
+`IATA_REGIME_OUT_OF_SCOPE_V1`.
+**Decision:** The mode map reproduces the contract example exactly (air →
+not_evaluated). A *declared* air mode is still evaluated for what IS encoded
+(9A/9B forbidden + numeric limits) and always carries a blanket
+`AIR_EVALUATION_PARTIAL_V1` warning — necessary-but-not-sufficient, loud.
+International lanes skip rule evaluation entirely and warn
+(`INTERNATIONAL_REGIME_NOT_EVALUATED`) — no false 49 CFR assurance (contract §6.2).

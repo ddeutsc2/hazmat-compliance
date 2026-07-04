@@ -1,0 +1,186 @@
+{
+  "name": "validate_unspec_packaging_not_attested",
+  "endpoint": "validate",
+  "description": "UN1830 sulfuric acid: col 8A §173.154 is not an encoded LQ relief in v1 and unSpecPackaging is not attested → blocking UN_SPEC_PACKAGING_NOT_ATTESTED.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1830",
+              "properShippingName": "Sulfuric acid with more than 51 percent acid",
+              "hazardClass": "class_8_corrosive_material",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:be0013c78d54c98e48f7b69e0c7304fa09f4b7c0f091278beab58a950c4d86f8",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "UN_SPEC_PACKAGING_NOT_ATTESTED",
+            "severity": "blocking",
+            "regulation": "49 CFR §173.202",
+            "message": "No relief (LQ/EQ) applies to this package, so UN performance-tested packaging per the HMT column 8B authorization is required — but attestations.unSpecPackaging is not set.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Package per the authorized non-bulk section and attest unSpecPackaging, or repackage to qualify for limited/excepted quantity relief.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "un_spec_packaging_required",
+              "sourceRecordId": "173.202",
+              "requiredBy": [
+                "173.202"
+              ],
+              "attested": false
+            }
+          }
+        ],
+        "warnings": [
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A3)",
+            "message": "HMT entry carries special provision A3, which is not encoded in this engine version. Manual review recommended. Text: A3 For combination packagings, if glass inner packagings (including ampoules) are used, they must be packed with absorbent material in tightly closed rigid and leakproof receptacle…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A3",
+              "spCode": "A3",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A7)",
+            "message": "HMT entry carries special provision A7, which is not encoded in this engine version. Manual review recommended. Text: A7 Steel packagings must be corrosion-resistant or have protection against corrosion.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A7",
+              "spCode": "A7",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: N34)",
+            "message": "HMT entry carries special provision N34, which is not encoded in this engine version. Manual review recommended. Text: N34 Aluminum construction materials are not authorized for any part of a packaging which is normally in contact with the hazardous material.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_N34",
+              "spCode": "N34",
+              "affectsParcelValidation": true
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.5 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "UN1830: no limited-quantity exception section in HMT column 8A (173.154)"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.5 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1830",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.5,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

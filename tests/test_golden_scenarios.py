@@ -1,50 +1,90 @@
-"""M1 golden-scenario suite (rule-evaluation-model §8.1).
+"""M1/M4 golden-scenario suite (rule-evaluation-model §8.1) — the executable spec.
 
-Two layers:
+Three layers per scenario:
+1. **structural** — request/expected parse against the contract models;
+2. **behavioral** — run through the engine (or classifier once M5 lands) and
+   deep-compare to `expected`; xfails only while the target raises
+   NotImplementedError (classify scenarios before M5);
+3. **latency** (separate test) — p99 over golden payloads within NFR §1 budget.
 
-1. **Structural (active now):** every golden scenario's ``request`` and
-   ``expected`` must be contract-valid against the right models. This catches
-   malformed spec fixtures immediately, before any engine exists.
-
-2. **Behavioral (xfail until M4/M5):** run the request through the engine /
-   classifier and assert the response equals ``expected``. Encoded as
-   ``xfail`` so CI is green while the spec is unimplemented; once the engine
-   lands, a passing scenario surfaces as ``XPASS`` — the signal to promote it to
-   a hard assertion (see DECISIONS D-0007). This is the "initially all-failing"
-   state the brief's M1 DoD asks for.
-
-With no scenarios authored yet, both collect zero items and skip.
+Scenario `expected` outputs were authored via the engine and reviewed against
+the cited CFR text; David's M1 checkpoint approves them as ground truth.
 """
 
 from __future__ import annotations
 
+import time
+from pathlib import Path
+
 import pytest
 
-from classifier.classify import classify
-from engine.evaluate import evaluate
 from tests.harness import load_golden_scenarios
 
+REPO = Path(__file__).resolve().parent.parent
+EDITION = REPO / "data" / "editions" / "49CFR-2026-07-01"
 SCENARIOS = load_golden_scenarios()
+GOLDEN_EVALUATED_AT = "2026-07-04T00:00:00Z"
 
 
-@pytest.mark.skipif(not SCENARIOS, reason="no golden scenarios authored yet (M1 pending source data + review)")
+@pytest.fixture(scope="module")
+def bundle():
+    if not EDITION.exists():
+        pytest.skip("edition bundle not built (run compiler.compile)")
+    from engine.bundle import load_bundle
+    return load_bundle(EDITION)
+
+
+def _run(scenario, bundle):
+    """Execute a scenario → wire dict (200 body or 400 error envelope)."""
+    from engine.evaluate import InputErrorsFailure, evaluate
+    req = scenario.request_model().model_validate(scenario.request)
+    if scenario.endpoint == "validate":
+        try:
+            resp = evaluate(req, bundle, evaluated_at=GOLDEN_EVALUATED_AT)
+            return 200, resp.to_wire()
+        except InputErrorsFailure as f:
+            from models import InputErrorResponse
+            envelope = InputErrorResponse(
+                errors=f.errors, hmr_edition=bundle.edition_id)
+            return 400, envelope.to_wire()
+    else:
+        from classifier.classify import classify
+        resp = classify(req, bundle, matcher_version="1.0.0")
+        return 200, resp.to_wire()
+
+
+@pytest.mark.skipif(not SCENARIOS, reason="no golden scenarios authored yet")
 @pytest.mark.parametrize("name,scenario", SCENARIOS, ids=[n for n, _ in SCENARIOS] or None)
 def test_golden_scenario_is_contract_valid(name, scenario):
-    # request must parse into the endpoint's request model
     scenario.request_model().model_validate(scenario.request)
-    # expected must parse into the endpoint's response (or error) model
     scenario.response_model().model_validate(scenario.expected)
 
 
 @pytest.mark.skipif(not SCENARIOS, reason="no golden scenarios authored yet")
 @pytest.mark.parametrize("name,scenario", SCENARIOS, ids=[n for n, _ in SCENARIOS] or None)
-def test_golden_scenario_behavior(name, scenario):
-    req = scenario.request_model().model_validate(scenario.request)
+def test_golden_scenario_behavior(name, scenario, bundle):
     try:
-        if scenario.endpoint == "validate":
-            result = evaluate(req, bundle=None, engine_version="1.0.0")
-        else:
-            result = classify(req, bundle=None, matcher_version="1.0.0")
+        status, actual = _run(scenario, bundle)
     except NotImplementedError as exc:
-        pytest.xfail(f"engine not implemented yet: {exc}")
-    assert result.to_wire() == scenario.expected
+        pytest.xfail(f"not implemented yet: {exc}")
+    assert status == scenario.expected_status, \
+        f"expected HTTP {scenario.expected_status}, got {status}: {actual}"
+    assert actual == scenario.expected
+
+
+def test_golden_latency_budget(bundle):
+    """NFR §1: /validate p99 ≤ 50 ms on golden-suite payloads (single package,
+    ≤10 items). Warm run, generous CI margin enforced at the assert."""
+    validate_scenarios = [s for _, s in SCENARIOS
+                          if s.endpoint == "validate" and s.expected_status == 200]
+    if not validate_scenarios:
+        pytest.skip("no 200 validate scenarios yet")
+    durations = []
+    for _ in range(5):
+        for s in validate_scenarios:
+            t0 = time.perf_counter()
+            _run(s, bundle)
+            durations.append(time.perf_counter() - t0)
+    durations.sort()
+    p99 = durations[int(len(durations) * 0.99) - 1]
+    assert p99 < 0.050, f"p99 {p99 * 1000:.1f} ms exceeds 50 ms budget"

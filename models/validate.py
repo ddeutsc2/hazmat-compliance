@@ -68,7 +68,9 @@ class HazmatInfo(CamelModel):
     classification_id: Optional[str] = None
     hazmat_id: str
     proper_shipping_name: str
-    hazard_class: str
+    # null for Forbidden materials, which have no class or ID in the §172.101
+    # table and are referenced by exact PSN (DECISIONS D-0018)
+    hazard_class: Optional[str] = None
     packing_group: Optional[str] = None  # null is legitimate (e.g. Class 9)
     subsidiary_classes: list[str] = Field(default_factory=list)
     # transportMode is validated against TransportMode by the engine; kept as
@@ -258,4 +260,6 @@ class ValidateResponse(CamelModel):
     regime: str
     packages: list[PackageResult] = Field(default_factory=list)
     cross_package_notes: list[CrossPackageNote] = Field(default_factory=list)
+    # rule model §7/§9.1: present only when options.includeEvaluationTrace
+    trace: Optional[list[dict[str, Any]]] = None
     disclaimer: str

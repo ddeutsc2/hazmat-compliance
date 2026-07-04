@@ -1,0 +1,68 @@
+{
+  "name": "error_schema_unknown_unit",
+  "endpoint": "validate",
+  "description": "Unknown quantityUnits → 400 SCHEMA_VALIDATION_FAILED.",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "hogsheads",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "errors": [
+      {
+        "code": "SCHEMA_VALIDATION_FAILED",
+        "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo.quantityUnits",
+        "message": "Unknown unit 'hogsheads'.",
+        "received": "hogsheads"
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}

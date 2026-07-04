@@ -1,0 +1,73 @@
+{
+  "name": "error_ambiguous_hmt_entry",
+  "endpoint": "validate",
+  "description": "UN1993 with packingGroup omitted spans PG I/II/III → 400 AMBIGUOUS_HMT_ENTRY (schema §11.1 delta).",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1993",
+              "properShippingName": "Flammable liquids, n.o.s.",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": null,
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1,
+              "technicalName": "toluene mixture"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "errors": [
+      {
+        "code": "AMBIGUOUS_HMT_ENTRY",
+        "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo",
+        "message": "Identity tuple for UN1993 resolves to 3 HMT entries. Supply packingGroup and the exact proper shipping name, or use /classify.",
+        "candidates": [
+          "hmt_un1993_pgi",
+          "hmt_un1993_pgii",
+          "hmt_un1993_pgiii"
+        ]
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}

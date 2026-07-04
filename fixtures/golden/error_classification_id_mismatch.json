@@ -1,0 +1,70 @@
+{
+  "name": "error_classification_id_mismatch",
+  "endpoint": "validate",
+  "description": "Tampered identity: classificationId minted for PG II presented with PG III entry data → 400 CLASSIFICATION_ID_MISMATCH.",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1170",
+              "properShippingName": "Ethanol or Ethyl alcohol or Ethanol solutions or Ethyl alcohol solutions",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "III",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1,
+              "classificationId": "cls_089a27c21376"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "errors": [
+      {
+        "code": "CLASSIFICATION_ID_MISMATCH",
+        "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo.classificationId",
+        "message": "classificationId does not match the recomputed hash of the identity fields — the tuple was mutated after classification.",
+        "expected": "cls_976202a99c41",
+        "received": "cls_089a27c21376"
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}

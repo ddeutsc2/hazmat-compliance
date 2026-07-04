@@ -1,0 +1,144 @@
+{
+  "name": "validate_technical_name_missing",
+  "endpoint": "validate",
+  "description": "G-symbol n.o.s. entry without technicalName → warning TECHNICAL_NAME_MISSING (§172.203(k); matcher §7 delta).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1993",
+              "properShippingName": "Flammable liquids, n.o.s.",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "compliant_with_warnings",
+    "validationId": null,
+    "validationDigest": "sha256:2ee066df8be49bbb2fb27d223ba231da9e2176481d417182e93c7b81042deee5",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant_with_warnings",
+        "violations": [],
+        "warnings": [
+          {
+            "code": "TECHNICAL_NAME_MISSING",
+            "severity": "warning",
+            "regulation": "49 CFR §172.203(k)",
+            "message": "'Flammable liquids, n.o.s.' is a G-symbol (n.o.s.) entry; the technical name of the hazardous material must supplement the proper shipping name.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Supply hazmatInfo.technicalName.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "technical_name_required",
+              "appliesTo": {
+                "hazmatId": "UN1993"
+              },
+              "sourceRecordId": "hmt_un1993_pgii"
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.25 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": true,
+            "basis": "49 CFR §173.150(b)",
+            "constraintsSatisfied": [
+              "per-inner ≤ 1 l for PG II Class 3",
+              "package gross ≤ 30 kg"
+            ],
+            "markingRequired": "LQ_ground_mark",
+            "modeRestrictions": [
+              "ground_only"
+            ]
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.25 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1993",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.25,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

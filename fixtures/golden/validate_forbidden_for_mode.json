@@ -1,0 +1,156 @@
+{
+  "name": "validate_forbidden_for_mode",
+  "endpoint": "validate",
+  "description": "UN1541 (9A/9B Forbidden) declared cargo_aircraft_only → blocking FORBIDDEN_FOR_MODE + AIR_EVALUATION_PARTIAL_V1 warning.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1541",
+              "properShippingName": "Acetone cyanohydrin, stabilized",
+              "hazardClass": "class_6_1_toxic",
+              "packingGroup": "I",
+              "subsidiaryClasses": [],
+              "transportMode": "cargo_aircraft_only",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:8cece8689dd9e9abcbed8033ee0602b0bd3c1d488ba3e7f218513f23ceb61c9a",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "FORBIDDEN_FOR_MODE",
+            "severity": "blocking",
+            "regulation": "49 CFR §172.101 column (9B)",
+            "message": "'Acetone cyanohydrin, stabilized' (UN1541) is Forbidden for transport by cargo aircraft only.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Ship by ground, or select a mode this material is authorized for.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "forbidden_for_mode",
+              "appliesTo": {
+                "hazmatId": "UN1541",
+                "packingGroup": "I"
+              },
+              "sourceRecordId": "hmt_un1541_pgi",
+              "mode": "cargo_aircraft_only"
+            }
+          }
+        ],
+        "warnings": [
+          {
+            "code": "AIR_EVALUATION_PARTIAL_V1",
+            "severity": "warning",
+            "regulation": "49 CFR Part 175",
+            "message": "Air-mode evaluation in v1 covers the HMT column 9A/9B limits only; air packaging and air LQ rules (§173.27, Part 175) are not encoded. Findings for this mode are necessary but not sufficient.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_scope_partial_v1",
+              "mode": "cargo_aircraft_only"
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 1.0 kg by even division across 1 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "No evaluable hazmat items in package."
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "No evaluable hazmat items in package."
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1541",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

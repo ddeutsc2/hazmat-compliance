@@ -1,0 +1,281 @@
+{
+  "name": "validate_suppression_cascade",
+  "endpoint": "validate",
+  "description": "Forbidden material + a compliant item in one package: only the root-cause FORBIDDEN_MATERIAL violation appears; suppressed rules visible in trace only (rule model §3).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "",
+              "properShippingName": "Acetyl acetone peroxide with more than 9 percent by mass active oxygen",
+              "hazardClass": null,
+              "packingGroup": null,
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ]
+      }
+    ],
+    "options": {
+      "includeEvaluationTrace": true
+    }
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:16c25e28eab4af5132de00fb6f25e667b248b065f9fac0d1ec7b97f1e9ddf8b7",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "FORBIDDEN_MATERIAL",
+            "severity": "blocking",
+            "regulation": "49 CFR §172.101 column (3)",
+            "message": "'Acetyl acetone peroxide with more than 9 percent by mass active oxygen' is designated Forbidden in the §172.101 table and may not be offered for transportation.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "This material may not be shipped in any quantity or packaging.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "forbidden_material",
+              "appliesTo": {
+                "hazmatId": null
+              },
+              "sourceRecordId": "hmt__pgnone"
+            }
+          }
+        ],
+        "warnings": [],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-2 derived as 0.25 l by even division across 2 inner packagings."
+          },
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 1.0 kg by even division across 1 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": true,
+            "basis": "49 CFR §173.150(b)",
+            "constraintsSatisfied": [
+              "per-inner ≤ 1 l for PG II Class 3",
+              "package gross ≤ 30 kg"
+            ],
+            "markingRequired": "LQ_ground_mark",
+            "modeRestrictions": [
+              "ground_only"
+            ]
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.25 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.25,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "trace": [
+      {
+        "ruleId": "rule_not_forbidden",
+        "tier": "material",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "violation",
+        "recordsConsumed": [
+          "hmt__pgnone"
+        ],
+        "findingCode": "FORBIDDEN_MATERIAL"
+      },
+      {
+        "ruleId": "rule_not_forbidden",
+        "tier": "material",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-2"
+        },
+        "outcome": "pass",
+        "recordsConsumed": [
+          "hmt_un1219_pgii"
+        ]
+      },
+      {
+        "ruleId": "rule_lq_inner_limit",
+        "tier": "quantity",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "suppressed",
+        "suppressedBy": "rule_not_forbidden"
+      },
+      {
+        "ruleId": "rule_lq_inner_limit",
+        "tier": "quantity",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-2"
+        },
+        "outcome": "pass",
+        "recordsConsumed": [
+          "psr_173_150_b_lq",
+          "hmt_un1219_pgii"
+        ]
+      },
+      {
+        "ruleId": "rule_lq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination",
+        "recordsConsumed": [
+          "psr_173_150_b_lq"
+        ]
+      },
+      {
+        "ruleId": "rule_eq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination",
+        "recordsConsumed": [
+          "psr_173_4_smallq"
+        ]
+      },
+      {
+        "ruleId": "rule_small_lithium_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination"
+      },
+      {
+        "ruleId": "rule_attestation_check",
+        "tier": "packaging",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "pass",
+        "determinationsConsumed": [
+          "limitedQuantity@pkg-001"
+        ]
+      }
+    ],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

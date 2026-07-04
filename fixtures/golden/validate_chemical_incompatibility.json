@@ -1,0 +1,259 @@
+{
+  "name": "validate_chemical_incompatibility",
+  "endpoint": "validate",
+  "description": "Cyanide solution (UN1935) with hydrochloric acid (UN1789): §177.848(c)/§173.24(e)(2) curated pair → blocking CHEMICAL_INCOMPATIBILITY (sourceBasis: curated).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1935",
+              "properShippingName": "Cyanide solutions, n.o.s.",
+              "hazardClass": "class_6_1_toxic",
+              "packingGroup": "III",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1,
+              "technicalName": "sodium cyanide solution"
+            }
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1789",
+              "properShippingName": "Hydrochloric acid",
+              "hazardClass": "class_8_corrosive_material",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true,
+          "packagingCertificationCode": "4G/Y25/S/26/USA/+AB123"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:a061fdd7249331bd7c9a206f913f8dcdc93aeffdd469d9d3e06b034e59a887f9",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "CHEMICAL_INCOMPATIBILITY",
+            "severity": "blocking",
+            "regulation": "49 CFR §177.848(c); 49 CFR §173.24(e)(2)",
+            "message": "'Cyanide solutions, n.o.s.' (UN1935) and 'Hydrochloric acid' (UN1789) may not share an outer packaging: mixing acid and cyanide materials generates hydrogen cyanide gas.",
+            "itemsInvolved": [
+              "line-1",
+              "line-2"
+            ],
+            "remediation": "Ship these items in separate packages.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "chemical_incompatibility",
+              "sourceRecordId": "chem_acids_cyanides",
+              "groupA": "acid",
+              "groupB": "cyanide",
+              "hazard": "generates_hydrogen_cyanide_gas",
+              "itemsInvolved": [
+                "line-1",
+                "line-2"
+              ]
+            },
+            "sourceBasis": "curated"
+          }
+        ],
+        "warnings": [
+          {
+            "code": "PACKAGING_SECTION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §173.202; 49 CFR §173.203",
+            "message": "Authorized non-bulk packaging combinations under §173.202, §173.203 are not encoded in this engine version; inner/outer combination validity was not checked.",
+            "itemsInvolved": [
+              "line-1",
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "psr_173_202_stub",
+              "sections": [
+                "173.202",
+                "173.203"
+              ]
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 386)",
+            "message": "HMT entry carries special provision 386, which is not encoded in this engine version. Manual review recommended. Text: 386 When transported by private motor carrier only, the following corrosive liquids may be packaged in polyethylene bottles with a capacity no greater than 3.785 L (one gallon), fu…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_386",
+              "spCode": "386",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A3)",
+            "message": "HMT entry carries special provision A3, which is not encoded in this engine version. Manual review recommended. Text: A3 For combination packagings, if glass inner packagings (including ampoules) are used, they must be packed with absorbent material in tightly closed rigid and leakproof receptacle…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A3",
+              "spCode": "A3",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: N41)",
+            "message": "HMT entry carries special provision N41, which is not encoded in this engine version. Manual review recommended. Text: N41 Metal construction materials are not authorized for any part of a packaging which is normally in contact with the hazardous material.…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_N41",
+              "spCode": "N41",
+              "affectsParcelValidation": true
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-2 derived as 0.5 l by even division across 2 inner packagings."
+          },
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.5 l by even division across 1 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.153(b)",
+            "reason": "UN1789: no limited-quantity exception section in HMT column 8A (173.154)"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.5 l exceeds 30 ml EQ inner limit for PG III; Per-inner quantity 0.5 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1935",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.5,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 1
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "hazmatId": "UN1789",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.5,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

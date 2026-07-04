@@ -1,0 +1,69 @@
+{
+  "name": "error_identity_mismatch_class",
+  "endpoint": "validate",
+  "description": "Contract §3.4 example: UN1219 declared class_8 → 400 IDENTITY_MISMATCH.",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_8_corrosive_material",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "errors": [
+      {
+        "code": "IDENTITY_MISMATCH",
+        "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo.hazardClass",
+        "message": "hazardClass 'class_8_corrosive_material' contradicts HMT entry for UN1219 (Class 3). Correct the upstream classification data.",
+        "expected": "class_3_flammable_liquid",
+        "received": "class_8_corrosive_material"
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}
