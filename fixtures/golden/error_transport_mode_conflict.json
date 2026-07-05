@@ -75,6 +75,7 @@
     ]
   },
   "expected": {
+    "status": "input_error",
     "errors": [
       {
         "code": "TRANSPORT_MODE_CONFLICT",

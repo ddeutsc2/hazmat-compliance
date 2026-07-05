@@ -31,3 +31,8 @@ class InputErrorResponse(CamelModel):
     # Canonical field is hmrEdition (schema §11.2 rename, DECISIONS D-0004);
     # hmtEdition accepted as a read alias on input.
     hmr_edition: Optional[str] = Field(default=None, alias="hmrEdition")
+
+    def model_post_init(self, __context) -> None:
+        # `to_wire()` serializes with exclude_unset; the contract §3.4 envelope
+        # always carries "status", so mark it set on every construction.
+        self.__pydantic_fields_set__.add("status")

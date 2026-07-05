@@ -55,6 +55,7 @@
     ]
   },
   "expected": {
+    "status": "input_error",
     "errors": [
       {
         "code": "IDENTITY_MISMATCH",

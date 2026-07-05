@@ -54,6 +54,7 @@
     ]
   },
   "expected": {
+    "status": "input_error",
     "errors": [
       {
         "code": "INNER_PACKAGING_UNDERSPECIFIED",
