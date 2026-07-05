@@ -22,9 +22,9 @@ milestone by milestone (each DoD green before the next):
 | **M2** | Compiler + verification layers | 🟡 code-complete — HMT (3260), §172.102 SPs (426), appendices A/B; layers 1/2/3/4 green, compile <1s, reload 37ms. Pending: David's layer-4 sampling review |
 | **M3** | Authored reference data, Wave 1 | 🟡 authored + conformance-tested — segregation (173 cells + meta), LQ/EQ/small-lithium packaging rules (8 + 117 stubs), PG criteria (§173.121/.137), chem incompatibility + tags, synonyms (1313). **Pending David's cell-by-cell review** |
 | **M4** | Engine core | ✅ DoD green — phase 0 (all 400 paths), tiers 1–5, suppression, determinations, trace, digest, evaluateAllModes, cross-package notes; 34 goldens + property tests pass; p99 ≈0.3 ms (budget 50 ms) |
-| M5 | Classifier | pending |
-| M6 | API layer (FastAPI) | pending |
-| M7 | Demo assets | pending |
+| **M5** | Classifier | ✅ DoD green — matcher pipeline + indexes; 14 classify goldens + adversarial set; classificationId round-trip verifies vs /validate |
+| **M6** | API layer (FastAPI) | ✅ DoD green — contract examples execute verbatim; fail-closed startup verified; auth/limits/rate/edition pinning |
+| **M7** | Demo assets | ✅ DoD green — 50-SKU synthetic catalog, 6 scripted flows (`python demo/run_demo.py`), Postman collection, clean-clone <10 min |
 
 ## Layout
 

@@ -18,15 +18,17 @@ from engine.versions import ID_SCHEME_VERSION, MATCHER_VERSION
 
 
 def mint(hazmat_id: str, proper_shipping_name: str, packing_group: str | None,
-         hazard_class: str, subsidiary_classes: list[str] | None,
+         hazard_class: str | None, subsidiary_classes: list[str] | None,
          hmr_edition: str,
          id_scheme_version: int = ID_SCHEME_VERSION,
          matcher_version: str = MATCHER_VERSION) -> str:
+    # None fields normalize to "" so Forbidden materials (no class, no PG) mint
+    # and re-verify identically on both sides of the classify→validate loop.
     material = "|".join([
-        hazmat_id,
+        hazmat_id or "",
         proper_shipping_name,
         packing_group or "",
-        hazard_class,
+        hazard_class or "",
         ",".join(sorted(subsidiary_classes or [])),
         hmr_edition,
         str(id_scheme_version),
