@@ -1,0 +1,175 @@
+{
+  "name": "validate_performance_level_insufficient",
+  "endpoint": "validate",
+  "description": "PG I contents with a Y-level UN marking → blocking PACKAGING_PERFORMANCE_LEVEL_INSUFFICIENT (§178.503(a)(3) syntax-level check).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN2015",
+              "properShippingName": "Hydrogen peroxide, stabilized or Hydrogen peroxide aqueous solutions, stabilized with more than 60 percent hydrogen peroxide",
+              "hazardClass": "class_5_1_oxidizer",
+              "packingGroup": "I",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true,
+          "packagingCertificationCode": "4G/Y25/S/26/USA/+AB123"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:e67beb25d7a33905b98c3037e1ecbd18f9d38deed54c263559a29bd578118c84",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "PACKAGING_PERFORMANCE_LEVEL_INSUFFICIENT",
+            "severity": "blocking",
+            "regulation": "49 CFR §178.503(a)(3)",
+            "message": "Attested packaging performance level 'Y' is not authorized for Packing Group I contents (requires X).",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Use packaging certified to the required performance level.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "performance_level_vs_pg",
+              "appliesTo": {
+                "packingGroup": "I"
+              },
+              "required": "X",
+              "attested": "Y"
+            }
+          }
+        ],
+        "warnings": [
+          {
+            "code": "PACKAGING_SECTION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §173.201",
+            "message": "Authorized non-bulk packaging combinations under §173.201 are not encoded in this engine version; inner/outer combination validity was not checked.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "psr_173_201_stub",
+              "sections": [
+                "173.201"
+              ]
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 12)",
+            "message": "HMT entry carries special provision 12, which is not encoded in this engine version. Manual review recommended. Text: 12 In concentrations greater than 40 percent, this material has strong oxidizing properties and is capable of starting fires in contact with combustible materials. If appropriate, …",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_12",
+              "spCode": "12",
+              "affectsParcelValidation": true
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.25 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "UN2015: no limited-quantity exception section in HMT column 8A (none)"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.25 l exceeds 30 ml EQ inner limit for PG I"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN2015",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.25,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

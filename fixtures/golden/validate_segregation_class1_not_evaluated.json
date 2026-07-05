@@ -1,0 +1,255 @@
+{
+  "name": "validate_segregation_class1_not_evaluated",
+  "endpoint": "validate",
+  "description": "Two Class 1 items: cell * → §177.848(f) compatibility groups not encoded in v1 → warning SEGREGATION_CLASS1_NOT_EVALUATED, never silence.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN0335",
+              "properShippingName": "Fireworks",
+              "hazardClass": "class_1_explosive",
+              "packingGroup": null,
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN0336",
+              "properShippingName": "Fireworks",
+              "hazardClass": "class_1_explosive",
+              "packingGroup": null,
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "compliant_with_warnings",
+    "validationId": null,
+    "validationDigest": "sha256:7d1e9f09d2f386f64eefa3f407a50c45a1b15b9aa085bcaadbccb0d49261dbaa",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant_with_warnings",
+        "violations": [],
+        "warnings": [
+          {
+            "code": "SEGREGATION_CLASS1_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §177.848(f)",
+            "message": "Segregation between Class 1 materials is governed by the compatibility-group table in §177.848(f), which is not encoded in v1. Manual review required for Class 1.3G (UN0335) and Class 1.4G (UN0336).",
+            "itemsInvolved": [
+              "line-1",
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "segregation_matrix",
+              "sourceRecordId": "seg_1_3_vs_1_4",
+              "matrixCell": "*",
+              "meaning": "see_class_1_compatibility_table_848_f",
+              "classA": "1.3",
+              "classAQualifier": null,
+              "classB": "1.4",
+              "classBQualifier": null,
+              "itemsInvolved": [
+                "line-1",
+                "line-2"
+              ]
+            }
+          },
+          {
+            "code": "PACKAGING_SECTION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §173.62",
+            "message": "Authorized non-bulk packaging combinations under §173.62 are not encoded in this engine version; inner/outer combination validity was not checked.",
+            "itemsInvolved": [
+              "line-1",
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "psr_173_62_stub",
+              "sections": [
+                "173.62"
+              ]
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 108)",
+            "message": "HMT entry carries special provision 108, which is not encoded in this engine version. Manual review recommended. Text: 108 Fireworks must be so constructed and packaged that loose pyrotechnic composition will not be present in packages during transportation.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_108",
+              "spCode": "108",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 108)",
+            "message": "HMT entry carries special provision 108, which is not encoded in this engine version. Manual review recommended. Text: 108 Fireworks must be so constructed and packaged that loose pyrotechnic composition will not be present in packages during transportation.…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_108",
+              "spCode": "108",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 200)",
+            "message": "HMT entry carries special provision 200, which is not encoded in this engine version. Manual review recommended. Text: 200 Division 1.4G consumer fireworks may be certified for transportation by a DOT-approved Fireworks Certification Agency in accordance with the provisions of § 173.65 of this subc…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_200",
+              "spCode": "200",
+              "affectsParcelValidation": true
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-2 derived as 1.0 kg by even division across 1 inner packagings."
+          },
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 1.0 kg by even division across 1 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "UN0335: no limited-quantity exception section in HMT column 8A (none); UN0336: no limited-quantity exception section in HMT column 8A (none)"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "UN0335: Class 1.3G not within §173.4(a) authorized classes; UN0336: Class 1.4G not within §173.4(a) authorized classes"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN0335",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "hazmatId": "UN0336",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

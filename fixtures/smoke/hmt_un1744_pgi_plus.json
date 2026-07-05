@@ -1,0 +1,40 @@
+{
+  "entryId": "hmt_un1744_pgi_plus",
+  "symbolScope": [
+    "plus"
+  ],
+  "properShippingName": "Bromine",
+  "psnItalicizedTerms": [],
+  "hazardClass": "8",
+  "forbidden": false,
+  "identificationNumber": "UN1744",
+  "packingGroup": "I",
+  "labelCodes": [
+    "8",
+    "6.1"
+  ],
+  "specialProvisions": [
+    "1",
+    "B9",
+    "B85",
+    "N34",
+    "N43",
+    "T22",
+    "TP2",
+    "TP10",
+    "TP13"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Bromine"
+}

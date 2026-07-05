@@ -1,0 +1,36 @@
+{
+  "entryId": "hmt_un1203_pgii",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Gasoline includes gasoline mixed with ethyl alcohol, with not more than 10% alcohol",
+  "psnItalicizedTerms": [],
+  "hazardClass": "3",
+  "forbidden": false,
+  "identificationNumber": "UN1203",
+  "packingGroup": "II",
+  "labelCodes": [
+    "3"
+  ],
+  "specialProvisions": [
+    "144",
+    "177",
+    "B1",
+    "B33",
+    "IB2",
+    "T4"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Gasoline includes gasoline mixed with ethyl alcohol, with not more than 10% alcohol"
+}

@@ -1,0 +1,25 @@
+{
+  "entryId": "hmt_forbidden_acetyl_acetone_peroxide_with_more_than_9_percent",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Acetyl acetone peroxide with more than 9 percent by mass active oxygen",
+  "psnItalicizedTerms": [],
+  "forbidden": true,
+  "identificationNumber": "",
+  "labelCodes": [],
+  "specialProvisions": [],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Acetyl acetone peroxide with more than 9 percent by mass active oxygen"
+}

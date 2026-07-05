@@ -1,0 +1,78 @@
+{
+  "status": "non_compliant",
+  "validationId": null,
+  "validationDigest": "sha256:7c1e9a...",
+  "engineVersion": "1.0.0",
+  "hmrEdition": "49CFR-2025-10-01",
+  "evaluatedAt": "2026-07-03T14:22:09Z",
+  "regime": "US_DOMESTIC_49CFR",
+  "packages": [
+    {
+      "packageReferenceIdentifier": "pkg-001",
+      "status": "non_compliant",
+      "violations": [
+        {
+          "code": "SEGREGATION_PROHIBITED",
+          "severity": "blocking",
+          "regulation": "49 CFR §177.848(d)",
+          "message": "Class 8 (UN1755, PG II) may not be packed in the same package as Class 4.3 (UN1428) — segregation table prohibits co-loading.",
+          "itemsInvolved": ["line-1", "line-3"],
+          "remediation": "Ship these items in separate packages.",
+          "ruleSource": "regulatory"
+        }
+      ],
+      "warnings": [
+        {
+          "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+          "severity": "warning",
+          "regulation": "49 CFR §172.102 (SP: IB3)",
+          "message": "HMT entry carries special provision IB3, which is not encoded in this engine version. Manual review recommended.",
+          "itemsInvolved": ["line-1"],
+          "ruleSource": "regulatory"
+        }
+      ],
+      "infos": [
+        {
+          "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+          "severity": "info",
+          "message": "Per-inner-packaging quantity for line-1 derived as 0.25 L by even division across 2 inner packagings."
+        }
+      ],
+      "reliefDeterminations": {
+        "limitedQuantity": {
+          "eligible": true,
+          "basis": "49 CFR §173.150(b)",
+          "constraintsSatisfied": [
+            "per-inner ≤ 1.0 L for PG II flammable liquid",
+            "package gross ≤ 30 kg"
+          ],
+          "markingRequired": "LQ_ground_mark",
+          "modeRestrictions": ["ground_only"]
+        },
+        "exceptedQuantity": {
+          "eligible": false,
+          "basis": "49 CFR §173.4",
+          "reason": "Per-inner quantity 0.25 L exceeds 30 mL EQ inner limit for PG II"
+        },
+        "smallLithiumBattery": { "applicable": false }
+      },
+      "modeCompliance": {
+        "ground": { "status": "non_compliant", "violationCodes": ["SEGREGATION_PROHIBITED"] },
+        "passenger_and_cargo_aircraft": { "status": "not_evaluated", "reason": "IATA_REGIME_OUT_OF_SCOPE_V1" },
+        "cargo_aircraft_only": { "status": "not_evaluated", "reason": "IATA_REGIME_OUT_OF_SCOPE_V1" }
+      },
+      "derivedQuantities": [
+        {
+          "orderItemReferenceIdentifier": "line-1",
+          "hazmatId": "UN1219",
+          "perUnit": { "quantity": 0.5, "units": "l" },
+          "perInnerPackaging": { "quantity": 0.25, "units": "l", "derived": true },
+          "lineAggregate": { "quantity": 1.5, "units": "l" },
+          "totalInnerPackagings": 6
+        }
+      ]
+    }
+  ],
+  "crossPackageNotes": [],
+  "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+}

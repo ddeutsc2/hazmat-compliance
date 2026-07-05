@@ -1,0 +1,59 @@
+{
+  "name": "classify_declaration_conflict",
+  "endpoint": "classify",
+  "description": "Repair mode: declared hazardClass contradicts UN/description evidence → declaration_conflict with a corrections[] block naming the field.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "isopropyl alcohol 70%",
+    "declared": {
+      "hazmatId": "UN1219",
+      "hazardClass": "class_8_corrosive_material"
+    }
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_0234151708ab",
+        "hazmatId": "UN1219",
+        "properShippingName": "Isopropanol or Isopropyl alcohol",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.97,
+        "matchBasis": [
+          "declared hazmatId: UN1219",
+          "synonym (hmt_cross_reference): Isopropyl alcohol",
+          "synonym (psn_alternate_name): Isopropyl alcohol",
+          "partial token match (64% of PSN token weight)"
+        ],
+        "requiresConfirmation": true,
+        "corrections": [
+          {
+            "field": "hazardClass",
+            "declaredValue": "class_8_corrosive_material",
+            "proposedValue": "class_3_flammable_liquid",
+            "evidence": "declared hazmatId: UN1219; synonym (hmt_cross_reference): Isopropyl alcohol"
+          }
+        ]
+      },
+      {
+        "classificationId": "cls_c93805e8b467",
+        "hazmatId": "UN1098",
+        "properShippingName": "Allyl alcohol",
+        "hazardClass": "class_6_1_toxic",
+        "packingGroup": "I",
+        "subsidiaryClasses": [
+          "3"
+        ],
+        "confidence": 0.4354,
+        "matchBasis": [
+          "partial token match (79% of PSN token weight)"
+        ],
+        "requiresConfirmation": true
+      }
+    ],
+    "matchStatus": "declaration_conflict",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

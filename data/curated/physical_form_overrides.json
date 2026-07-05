@@ -1,0 +1,27 @@
+[
+  {
+    "identificationNumber": "UN1789",
+    "psnContains": "Hydrochloric acid",
+    "physicalForm": "liquid",
+    "provenance": "curated",
+    "citation": "49 CFR §172.101 entry: Hydrochloric acid (aqueous solution by definition)",
+    "encodingStatus": "encoded",
+    "notes": "PSN carries no liquid cue; heuristic left it indeterminate. Hydrochloric acid as shipped under UN1789 is an aqueous solution."
+  },
+  {
+    "identificationNumber": "UN1830",
+    "psnContains": "Sulfuric acid",
+    "physicalForm": "liquid",
+    "provenance": "curated",
+    "citation": "49 CFR §172.101 entry: Sulfuric acid with more than 51 percent acid",
+    "encodingStatus": "encoded"
+  },
+  {
+    "identificationNumber": "UN1744",
+    "psnContains": "Bromine",
+    "physicalForm": "liquid",
+    "provenance": "curated",
+    "citation": "49 CFR §172.101 entries: Bromine / Bromine solutions (elemental bromine is liquid at ambient conditions)",
+    "encodingStatus": "encoded"
+  }
+]

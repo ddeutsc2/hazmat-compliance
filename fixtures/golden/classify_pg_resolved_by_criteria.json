@@ -1,0 +1,115 @@
+{
+  "name": "classify_pg_resolved_by_criteria",
+  "endpoint": "classify",
+  "description": "Multi-PG UN1993 + flash point/IBP hints → single PG II candidate citing §173.121(a) (pg_assignment_criteria).",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "Flammable liquids, n.o.s.",
+    "hints": {
+      "flashPointCelsius": 12,
+      "initialBoilingPointCelsius": 80
+    }
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_7d4c4daa47bb",
+        "hazmatId": "UN1993",
+        "properShippingName": "Flammable liquids, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.92,
+        "matchBasis": [
+          "exact proper shipping name match",
+          "exact proper shipping name match",
+          "token match: all significant PSN tokens present",
+          "PG II per 49 CFR §173.121(a): flash point 12°C, IBP 80°C"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true
+      },
+      {
+        "classificationId": "cls_8656ae10f59e",
+        "hazmatId": "UN1992",
+        "properShippingName": "Flammable liquids, toxic, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "6.1"
+        ],
+        "confidence": 0.4418,
+        "matchBasis": [
+          "partial token match (80% of PSN token weight)",
+          "PG II per 49 CFR §173.121(a): flash point 12°C, IBP 80°C"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true
+      },
+      {
+        "classificationId": "cls_0c6a4a8f17be",
+        "hazmatId": "UN2920",
+        "properShippingName": "Corrosive liquids, flammable, n.o.s.",
+        "hazardClass": "class_8_corrosive_material",
+        "packingGroup": "I",
+        "subsidiaryClasses": [
+          "3"
+        ],
+        "confidence": 0.4106,
+        "matchBasis": [
+          "partial token match (75% of PSN token weight)"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true,
+        "disambiguation": {
+          "missingHints": [
+            "skinCorrosionTestData"
+          ],
+          "reason": "criteria_not_hint_resolvable"
+        }
+      },
+      {
+        "classificationId": "cls_a83b1cba774b",
+        "hazmatId": "UN2920",
+        "properShippingName": "Corrosive liquids, flammable, n.o.s.",
+        "hazardClass": "class_8_corrosive_material",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "3"
+        ],
+        "confidence": 0.4106,
+        "matchBasis": [
+          "partial token match (75% of PSN token weight)"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true,
+        "disambiguation": {
+          "missingHints": [
+            "skinCorrosionTestData"
+          ],
+          "reason": "criteria_not_hint_resolvable"
+        }
+      },
+      {
+        "classificationId": "cls_a112842ebf07",
+        "hazmatId": "UN2924",
+        "properShippingName": "Flammable liquids, corrosive, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.4106,
+        "matchBasis": [
+          "partial token match (75% of PSN token weight)",
+          "PG II per 49 CFR §173.121(a): flash point 12°C, IBP 80°C"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true
+      }
+    ],
+    "matchStatus": "ambiguous",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

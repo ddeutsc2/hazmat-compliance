@@ -1,0 +1,44 @@
+{
+  "entryId": "hmt_un2014_pgii",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Hydrogen peroxide, aqueous solutions with more than 40 percent but not more than 60 percent hydrogen peroxide (stabilized as necessary)",
+  "psnItalicizedTerms": [],
+  "hazardClass": "5.1",
+  "forbidden": false,
+  "identificationNumber": "UN2014",
+  "packingGroup": "II",
+  "labelCodes": [
+    "5.1",
+    "8"
+  ],
+  "specialProvisions": [
+    "12",
+    "A60",
+    "B53",
+    "B80",
+    "B81",
+    "B85",
+    "IB2",
+    "IP5",
+    "T7",
+    "TP2",
+    "TP6",
+    "TP24",
+    "TP37"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Hydrogen peroxide, aqueous solutions with more than 40 percent but not more than 60 percent hydrogen peroxide (stabilized as necessary)"
+}

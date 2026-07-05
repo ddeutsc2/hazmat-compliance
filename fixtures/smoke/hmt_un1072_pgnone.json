@@ -1,0 +1,32 @@
+{
+  "entryId": "hmt_un1072_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Oxygen, compressed",
+  "psnItalicizedTerms": [],
+  "hazardClass": "2.2",
+  "forbidden": false,
+  "identificationNumber": "UN1072",
+  "labelCodes": [
+    "2.2",
+    "5.1"
+  ],
+  "specialProvisions": [
+    "110",
+    "A14"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Oxygen, compressed"
+}

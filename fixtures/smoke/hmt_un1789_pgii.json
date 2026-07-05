@@ -1,0 +1,39 @@
+{
+  "entryId": "hmt_un1789_pgii",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Hydrochloric acid",
+  "psnItalicizedTerms": [],
+  "hazardClass": "8",
+  "forbidden": false,
+  "identificationNumber": "UN1789",
+  "packingGroup": "II",
+  "labelCodes": [
+    "8"
+  ],
+  "specialProvisions": [
+    "386",
+    "A3",
+    "B3",
+    "B15",
+    "B133",
+    "IB2",
+    "N41",
+    "T8",
+    "TP2"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Hydrochloric acid"
+}

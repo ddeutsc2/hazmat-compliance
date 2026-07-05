@@ -1,0 +1,33 @@
+{
+  "entryId": "hmt_na9260_pgiii_d",
+  "symbolScope": [
+    "D"
+  ],
+  "properShippingName": "Aluminum, molten",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "NA9260",
+  "packingGroup": "III",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "IB3",
+    "T1",
+    "TP3"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Aluminum, molten"
+}

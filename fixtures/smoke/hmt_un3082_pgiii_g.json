@@ -1,0 +1,39 @@
+{
+  "entryId": "hmt_un3082_pgiii_g",
+  "symbolScope": [
+    "G"
+  ],
+  "properShippingName": "Environmentally hazardous substance, liquid, n.o.s.",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN3082",
+  "packingGroup": "III",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "8",
+    "146",
+    "173",
+    "335",
+    "441",
+    "IB3",
+    "T4",
+    "TP1",
+    "TP29"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Environmentally hazardous substance, liquid, n.o.s."
+}

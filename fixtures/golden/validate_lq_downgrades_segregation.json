@@ -1,0 +1,374 @@
+{
+  "name": "validate_lq_downgrades_segregation",
+  "endpoint": "validate",
+  "description": "Class 3 (UN1219) + Class 5.1 (UN2014 peroxide 40-60%): cell O, but both LQ-eligible → §177.848(a) labeling exemption downgrades to info SEGREGATION_DOWNGRADED_LQ_EXEMPT (relief→segregation dependency).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN2014",
+              "properShippingName": "Hydrogen peroxide, aqueous solutions with more than 40 percent but not more than 60 percent hydrogen peroxide (stabilized as necessary)",
+              "hazardClass": "class_5_1_oxidizer",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ]
+      }
+    ],
+    "options": {
+      "includeEvaluationTrace": true
+    }
+  },
+  "expected": {
+    "status": "compliant_with_warnings",
+    "validationId": null,
+    "validationDigest": "sha256:edf4601b9fb77e773ebc29314fde711a8f48a00ba5a211552f82491a9facc7de",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant_with_warnings",
+        "violations": [],
+        "warnings": [
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 12)",
+            "message": "HMT entry carries special provision 12, which is not encoded in this engine version. Manual review recommended. Text: 12 In concentrations greater than 40 percent, this material has strong oxidizing properties and is capable of starting fires in contact with combustible materials. If appropriate, …",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_12",
+              "spCode": "12",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A60)",
+            "message": "HMT entry carries special provision A60, which is not encoded in this engine version. Manual review recommended. Text: A60 Sterilization devices, when containing less than 30 mL per inner packaging with not more than 150 mL per outer packaging, may be transported in accordance with the provisions i…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A60",
+              "spCode": "A60",
+              "affectsParcelValidation": true
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-2 derived as 0.25 l by even division across 2 inner packagings."
+          },
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.25 l by even division across 2 inner packagings."
+          },
+          {
+            "code": "SEGREGATION_DOWNGRADED_LQ_EXEMPT",
+            "severity": "info",
+            "regulation": "49 CFR §177.848(a)",
+            "message": "The §177.848(d) segregation table would prohibit co-packing Class 3 (UN1219, PG II) and Class 5.1 (UN2014, PG II) (cell 'O'), but all items in this package qualify for limited-quantity relief, which excepts them from labeling — the segregation table's §177.848(a)(1) applicability condition is not met.",
+            "itemsInvolved": [
+              "line-1",
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "segregation_matrix",
+              "sourceRecordId": "seg_3_vs_5_1",
+              "matrixCell": "O",
+              "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+              "classA": "3",
+              "classAQualifier": null,
+              "classB": "5.1",
+              "classBQualifier": null,
+              "itemsInvolved": [
+                "line-1",
+                "line-2"
+              ],
+              "downgradedFrom": "blocking",
+              "determinationConsumed": "limitedQuantity"
+            }
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": true,
+            "basis": "49 CFR §173.150(b)",
+            "constraintsSatisfied": [
+              "per-inner ≤ 1 l for PG II Class 3",
+              "per-inner ≤ 1 l for PG II Class 5.1",
+              "package gross ≤ 30 kg"
+            ],
+            "markingRequired": "LQ_ground_mark",
+            "modeRestrictions": [
+              "ground_only"
+            ]
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.25 l exceeds 30 ml EQ inner limit for PG II; Per-inner quantity 0.25 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.25,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "hazmatId": "UN2014",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.25,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "trace": [
+      {
+        "ruleId": "rule_not_forbidden",
+        "tier": "material",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "pass",
+        "recordsConsumed": [
+          "hmt_un1219_pgii"
+        ]
+      },
+      {
+        "ruleId": "rule_not_forbidden",
+        "tier": "material",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-2"
+        },
+        "outcome": "pass",
+        "recordsConsumed": [
+          "hmt_un2014_pgii"
+        ]
+      },
+      {
+        "ruleId": "rule_lq_inner_limit",
+        "tier": "quantity",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "pass",
+        "recordsConsumed": [
+          "psr_173_150_b_lq",
+          "hmt_un1219_pgii"
+        ]
+      },
+      {
+        "ruleId": "rule_lq_inner_limit",
+        "tier": "quantity",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-2"
+        },
+        "outcome": "pass",
+        "recordsConsumed": [
+          "psr_173_152_b_lq_51",
+          "hmt_un2014_pgii"
+        ]
+      },
+      {
+        "ruleId": "rule_lq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination",
+        "recordsConsumed": [
+          "psr_173_150_b_lq",
+          "psr_173_152_b_lq_51"
+        ]
+      },
+      {
+        "ruleId": "rule_eq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination",
+        "recordsConsumed": [
+          "psr_173_4_smallq"
+        ]
+      },
+      {
+        "ruleId": "rule_small_lithium_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination"
+      },
+      {
+        "ruleId": "rule_segregation_matrix",
+        "tier": "segregation",
+        "scope": {
+          "package": "pkg-001",
+          "pair": [
+            "line-1",
+            "line-2"
+          ]
+        },
+        "outcome": "downgraded_info",
+        "recordsConsumed": [
+          "seg_3_vs_5_1",
+          "segregation_matrix_meta"
+        ],
+        "determinationsConsumed": [
+          "limitedQuantity@pkg-001"
+        ],
+        "findingCode": "SEGREGATION_DOWNGRADED_LQ_EXEMPT"
+      },
+      {
+        "ruleId": "rule_attestation_check",
+        "tier": "packaging",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "pass",
+        "determinationsConsumed": [
+          "limitedQuantity@pkg-001"
+        ]
+      },
+      {
+        "ruleId": "rule_sp_overlay",
+        "tier": "packaging",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-2",
+          "sp": "12"
+        },
+        "outcome": "warning",
+        "recordsConsumed": [
+          "sp_12"
+        ],
+        "findingCode": "SPECIAL_PROVISION_NOT_EVALUATED"
+      },
+      {
+        "ruleId": "rule_sp_overlay",
+        "tier": "packaging",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-2",
+          "sp": "A60"
+        },
+        "outcome": "warning",
+        "recordsConsumed": [
+          "sp_A60"
+        ],
+        "findingCode": "SPECIAL_PROVISION_NOT_EVALUATED"
+      }
+    ],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

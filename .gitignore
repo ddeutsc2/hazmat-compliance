@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+
+# Built edition bundles are generated artifacts (schema §2); source-controlled
+# curated overlays under data/curated/ are NOT ignored. Built bundles under
+# data/editions/ are regenerable from fixtures/source/ + curated overlays, so
+# they are ignored here and produced by the compiler.
+data/editions/*/

@@ -1,0 +1,30 @@
+{
+  "entryId": "hmt_un2794_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Batteries, wet, filled with acid, electric storage",
+  "psnItalicizedTerms": [],
+  "hazardClass": "8",
+  "forbidden": false,
+  "identificationNumber": "UN2794",
+  "labelCodes": [
+    "8"
+  ],
+  "specialProvisions": [
+    "A51"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Batteries, wet, filled with acid, electric storage"
+}

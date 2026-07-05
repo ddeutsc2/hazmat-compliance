@@ -1,0 +1,44 @@
+{
+  "entryId": "hmt_un3077_pgiii_g",
+  "symbolScope": [
+    "G"
+  ],
+  "properShippingName": "Environmentally hazardous substance, solid, n.o.s.",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN3077",
+  "packingGroup": "III",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "8",
+    "146",
+    "335",
+    "384",
+    "441",
+    "A112",
+    "B54",
+    "B120",
+    "IB8",
+    "IP3",
+    "N20",
+    "N91",
+    "T1",
+    "TP33"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Environmentally hazardous substance, solid, n.o.s."
+}

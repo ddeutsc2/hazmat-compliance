@@ -1,0 +1,10 @@
+[
+  { "term": "rubbing alcohol", "matchType": "common_name", "target": { "identificationNumber": "UN1219" }, "weight": 0.8, "source": "curated", "encodingStatus": "encoded" },
+  { "term": "IPA", "matchType": "trade_name", "target": { "identificationNumber": "UN1219" }, "weight": 0.75, "source": "curated", "encodingStatus": "encoded", "notes": "Common industrial abbreviation for isopropyl alcohol; ambiguous with the beer style in consumer text — weight kept below common_name default." },
+  { "term": "nail polish remover", "matchType": "common_name", "target": { "identificationNumber": "UN1090" }, "weight": 0.8, "source": "curated", "encodingStatus": "encoded", "notes": "Consumer acetone products; part of the matcher adversarial set." },
+  { "term": "bleach", "matchType": "common_name", "target": { "identificationNumber": "UN1791" }, "weight": 0.8, "source": "curated", "encodingStatus": "encoded", "notes": "Household bleach = sodium hypochlorite solution." },
+  { "term": "muriatic acid", "matchType": "common_name", "target": { "identificationNumber": "UN1789" }, "weight": 0.85, "source": "curated", "encodingStatus": "encoded" },
+  { "term": "hand sanitizer", "matchType": "common_name", "target": { "identificationNumber": "UN1170" }, "weight": 0.7, "source": "curated", "encodingStatus": "encoded", "notes": "Ethanol-based sanitizers; isopropanol-based products exist (UN1219) — weight reflects the ambiguity, candidate never auto-confirms at this tier." },
+  { "term": "dry ice", "matchType": "common_name", "target": { "identificationNumber": "UN1845" }, "weight": 0.9, "source": "curated", "encodingStatus": "encoded", "notes": "Also a roman alternate name in the PSN itself; seed guarantees the lookup independent of PSN splitting." },
+  { "term": "peroxide", "matchType": "token_alias", "target": { "identificationNumber": "UN2014" }, "weight": 0.5, "source": "curated", "encodingStatus": "encoded", "notes": "Bare 'peroxide' most often means consumer hydrogen peroxide; low weight, never auto-confirms, concentration bands drive final selection." }
+]

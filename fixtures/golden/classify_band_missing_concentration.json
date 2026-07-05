@@ -1,0 +1,125 @@
+{
+  "name": "classify_band_missing_concentration",
+  "endpoint": "classify",
+  "description": "Banded family without a concentration hint → all band entries, requiresConfirmation, disambiguation requests concentrationPercent.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "hydrogen peroxide solution"
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_a89d23989eb9",
+        "hazmatId": "UN2014",
+        "properShippingName": "Hydrogen peroxide, aqueous solutions with more than 40 percent but not more than 60 percent hydrogen peroxide (stabilized as necessary)",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.71,
+        "matchBasis": [
+          "synonym (token_alias): peroxide",
+          "banded-family name match: 'hydrogen peroxide'",
+          "physical form 'liquid' consistent with entry"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "concentrationPercent"
+          ],
+          "reason": "concentration_banded_family"
+        }
+      },
+      {
+        "classificationId": "cls_0dcdc6f939cd",
+        "hazmatId": "UN2014",
+        "properShippingName": "Hydrogen peroxide, aqueous solutions with not less than 20 percent but not more than 40 percent hydrogen peroxide (stabilized as necessary)",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.71,
+        "matchBasis": [
+          "synonym (token_alias): peroxide",
+          "banded-family name match: 'hydrogen peroxide'",
+          "physical form 'liquid' consistent with entry"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "concentrationPercent"
+          ],
+          "reason": "concentration_banded_family"
+        }
+      },
+      {
+        "classificationId": "cls_84be71f7ef30",
+        "hazmatId": "UN2015",
+        "properShippingName": "Hydrogen peroxide, stabilized or Hydrogen peroxide aqueous solutions, stabilized with more than 60 percent hydrogen peroxide",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "I",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.71,
+        "matchBasis": [
+          "banded-family name match: 'hydrogen peroxide'",
+          "physical form 'liquid' consistent with entry"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "concentrationPercent"
+          ],
+          "reason": "concentration_banded_family"
+        }
+      },
+      {
+        "classificationId": "cls_a3fbfb444ca3",
+        "hazmatId": "UN2984",
+        "properShippingName": "Hydrogen, peroxide, aqueous solutions with not less than 8 percent but less than 20 percent hydrogen peroxide (stabilized as necessary)",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "III",
+        "subsidiaryClasses": [],
+        "confidence": 0.71,
+        "matchBasis": [
+          "banded-family name match: 'hydrogen peroxide'",
+          "physical form 'liquid' consistent with entry"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "concentrationPercent"
+          ],
+          "reason": "concentration_banded_family"
+        }
+      },
+      {
+        "classificationId": "cls_44fecffb6e29",
+        "hazmatId": "UN3149",
+        "properShippingName": "Hydrogen peroxide and peroxyacetic acid mixtures, stabilized with acids, water, and not more than 5 percent peroxyacetic acid",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.68,
+        "matchBasis": [
+          "banded-family name match: 'hydrogen peroxide'"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "concentrationPercent"
+          ],
+          "reason": "concentration_banded_family"
+        }
+      }
+    ],
+    "matchStatus": "ambiguous",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

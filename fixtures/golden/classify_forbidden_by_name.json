@@ -1,0 +1,62 @@
+{
+  "name": "classify_forbidden_by_name",
+  "endpoint": "classify",
+  "description": "Forbidden material classified and returned prominently (forbidden: true) — stopping the shipment before packout is the classifier's highest-value output (matcher §7).",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "acetyl acetone peroxide 10% active oxygen"
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_d8e280f1aa73",
+        "hazmatId": "",
+        "properShippingName": "Acetyl acetone peroxide with more than 9 percent by mass active oxygen",
+        "hazardClass": null,
+        "packingGroup": null,
+        "subsidiaryClasses": [],
+        "confidence": 0.71,
+        "matchBasis": [
+          "banded-family name match: 'acetyl acetone peroxide'",
+          "banded-family name match: 'acetyl acetone'",
+          "partial token match (63% of PSN token weight)",
+          "concentration 10% within entry band (more than 9 percent)"
+        ],
+        "requiresConfirmation": true,
+        "forbidden": true
+      },
+      {
+        "classificationId": "cls_09aca781153f",
+        "hazmatId": "UN1090",
+        "properShippingName": "Acetone",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.55,
+        "matchBasis": [
+          "single-token PSN overlap (capped at fuzzy tier)"
+        ],
+        "requiresConfirmation": true
+      },
+      {
+        "classificationId": "cls_0dcdc6f939cd",
+        "hazmatId": "UN2014",
+        "properShippingName": "Hydrogen peroxide, aqueous solutions with not less than 20 percent but not more than 40 percent hydrogen peroxide (stabilized as necessary)",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.5,
+        "matchBasis": [
+          "concentration 10% is below the lowest regulated band (≥20%) of this family — not regulated under this HMT family"
+        ],
+        "requiresConfirmation": true,
+        "notRegulated": true
+      }
+    ],
+    "matchStatus": "ambiguous",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

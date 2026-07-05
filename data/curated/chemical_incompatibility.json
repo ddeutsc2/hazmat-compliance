@@ -1,0 +1,35 @@
+[
+  {
+    "incompatibilityId": "chem_acids_cyanides",
+    "groupA": { "selector": "tag", "value": "acid" },
+    "groupB": { "selector": "tag", "value": "cyanide" },
+    "hazard": "generates_hydrogen_cyanide_gas",
+    "severity": "blocking",
+    "citation": "49 CFR §177.848(c); 49 CFR §173.24(e)(2)",
+    "curated": true,
+    "sourceBasis": "Explicit regulatory prohibition: §177.848(c) forbids storing/loading/transporting cyanides with acids where a mixture would generate hydrogen cyanide; §173.24(e)(2) prohibits same-outer-packaging combinations that could react dangerously.",
+    "encodingStatus": "encoded"
+  },
+  {
+    "incompatibilityId": "chem_acids_hypochlorites",
+    "groupA": { "selector": "tag", "value": "acid" },
+    "groupB": { "selector": "tag", "value": "hypochlorite" },
+    "hazard": "generates_chlorine_gas",
+    "severity": "blocking",
+    "citation": "49 CFR §173.24(e)(2)",
+    "curated": true,
+    "sourceBasis": "PHMSA guidance; standard chemical incompatibility references (acid + hypochlorite liberates chlorine gas). High-confidence, well-documented pair per reference-data-schema §6 conservative-coverage policy.",
+    "encodingStatus": "encoded"
+  },
+  {
+    "incompatibilityId": "chem_ammonia_hypochlorites",
+    "groupA": { "selector": "tag", "value": "ammonia" },
+    "groupB": { "selector": "tag", "value": "hypochlorite" },
+    "hazard": "generates_chloramine_gas",
+    "severity": "blocking",
+    "citation": "49 CFR §173.24(e)(2)",
+    "curated": true,
+    "sourceBasis": "PHMSA guidance; standard chemical incompatibility references (ammonia + hypochlorite forms chloramine vapors). High-confidence, well-documented pair.",
+    "encodingStatus": "encoded"
+  }
+]

@@ -1,0 +1,3586 @@
+[
+  {
+    "matrixId": "seg_1_1_1_2_vs_1_1_1_2",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_1_3",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_1_4",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_1_5",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_1_6",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "1.6",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.6"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_2_1",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_2_2",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "2.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_2_3_gas_zone_a",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_2_3_gas_zone_b",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_3",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_4_1",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "4.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_4_2",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_4_3",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "4.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_5_1",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_5_2",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "5.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_7",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "7",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "7"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_1_1_2_vs_8_liquids_only",
+    "classA": "1.1-1.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.1 and 1.2",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_1_1_1_2",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_1_3",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_1_4",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_1_5",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_1_6",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "1.6",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.6"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_2_1",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_2_3_gas_zone_a",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_2_3_gas_zone_b",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_3",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_4_2",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_4_3",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "4.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_5_1",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_5_2",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "5.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_3_vs_8_liquids_only",
+    "classA": "1.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.3"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Explosives 1.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_1_1_1_2",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_1_3",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_1_4",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_1_5",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_1_6",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "1.6",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.6"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_2_1",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_2_3_gas_zone_a",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_2_3_gas_zone_b",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_3",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_4_2",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_4_vs_8_liquids_only",
+    "classA": "1.4",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.4"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Explosives 1.4",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_1_1_1_2",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_1_3",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_1_4",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_1_5",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_1_6",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "1.6",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.6"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_2_1",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_2_2",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "2.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_2_3_gas_zone_a",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_2_3_gas_zone_b",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_3",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_4_1",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "4.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_4_2",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_4_3",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "4.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_5_1",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_5_2",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "5.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_7",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "7",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "7"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_5_vs_8_liquids_only",
+    "classA": "1.5",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.5"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Very insensitive explosives 1.5",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_6_vs_1_1_1_2",
+    "classA": "1.6",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.6"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Extremely insensitive explosives 1.6",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_6_vs_1_3",
+    "classA": "1.6",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.6"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Extremely insensitive explosives 1.6",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_6_vs_1_4",
+    "classA": "1.6",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.6"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Extremely insensitive explosives 1.6",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_6_vs_1_5",
+    "classA": "1.6",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.6"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Extremely insensitive explosives 1.6",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_1_6_vs_1_6",
+    "classA": "1.6",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "1.6"
+    ],
+    "classB": "1.6",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.6"
+    ],
+    "value": "*",
+    "meaning": "see_class_1_compatibility_table_848_f",
+    "rowLabelPrinted": "Extremely insensitive explosives 1.6",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_1_1_1_2",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_1_3",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_1_4",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_1_5",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_2_3_gas_zone_a",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_2_3_gas_zone_b",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_1_vs_7",
+    "classA": "2.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.1"
+    ],
+    "classB": "7",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "7"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable gases 2.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_2_vs_1_1_1_2",
+    "classA": "2.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.2"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Non-toxic, non-flammable gases 2.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_2_vs_1_5",
+    "classA": "2.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "2.2"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Non-toxic, non-flammable gases 2.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_1_1_1_2",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_1_3",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_1_4",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_1_5",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_2_1",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_3",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_4_1",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "4.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_4_2",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_4_3",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "4.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_5_1",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_5_2",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "5.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_a_vs_8_liquids_only",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_a",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone A 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_1_1_1_2",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_1_3",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_1_4",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_1_5",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_2_1",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_3",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_4_1",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "4.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_4_2",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_4_3",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "4.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_5_1",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_5_2",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "5.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.2"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_2_3_gas_zone_b_vs_8_liquids_only",
+    "classA": "2.3",
+    "classAQualifier": "gas_zone_b",
+    "classAExpandsToDivisions": [
+      "2.3"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous gas Zone B 2.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_1_1_1_2",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_1_3",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_1_4",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_1_5",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_2_3_gas_zone_a",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_2_3_gas_zone_b",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_5_1",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_3_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "3"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable liquids 3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_1_vs_1_1_1_2",
+    "classA": "4.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.1"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable solids 4.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_1_vs_1_5",
+    "classA": "4.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.1"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable solids 4.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_1_vs_2_3_gas_zone_a",
+    "classA": "4.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.1"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable solids 4.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_1_vs_2_3_gas_zone_b",
+    "classA": "4.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.1"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable solids 4.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_1_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "4.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.1"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Flammable solids 4.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_1_vs_8_liquids_only",
+    "classA": "4.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.1"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Flammable solids 4.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_1_1_1_2",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_1_3",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_1_4",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_1_5",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_2_3_gas_zone_a",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_2_3_gas_zone_b",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_2_vs_8_liquids_only",
+    "classA": "4.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.2"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Spontaneously combustible materials 4.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_3_vs_1_1_1_2",
+    "classA": "4.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.3"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Dangerous when wet materials 4.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_3_vs_1_3",
+    "classA": "4.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.3"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Dangerous when wet materials 4.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_3_vs_1_5",
+    "classA": "4.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.3"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Dangerous when wet materials 4.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_3_vs_2_3_gas_zone_a",
+    "classA": "4.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.3"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Dangerous when wet materials 4.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_3_vs_2_3_gas_zone_b",
+    "classA": "4.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.3"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Dangerous when wet materials 4.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_3_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "4.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.3"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Dangerous when wet materials 4.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_4_3_vs_8_liquids_only",
+    "classA": "4.3",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "4.3"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Dangerous when wet materials 4.3",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_1_1_1_2",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_1_3",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_1_5",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_2_3_gas_zone_a",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_2_3_gas_zone_b",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_3",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_1_vs_8_liquids_only",
+    "classA": "5.1",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.1"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Oxidizers 5.1",
+    "notes": [
+      "A"
+    ],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_2_vs_1_1_1_2",
+    "classA": "5.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.2"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Organic peroxides 5.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_2_vs_1_3",
+    "classA": "5.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.2"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Organic peroxides 5.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_2_vs_1_5",
+    "classA": "5.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.2"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Organic peroxides 5.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_2_vs_2_3_gas_zone_a",
+    "classA": "5.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.2"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Organic peroxides 5.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_2_vs_2_3_gas_zone_b",
+    "classA": "5.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.2"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Organic peroxides 5.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_2_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "5.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.2"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Organic peroxides 5.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_5_2_vs_8_liquids_only",
+    "classA": "5.2",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "5.2"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Organic peroxides 5.2",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_1_1_1_2",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_1_3",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_1_4",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_1_5",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_2_1",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_3",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_4_1",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "4.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_4_2",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_4_3",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "4.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_5_1",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_5_2",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "5.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_6_1_liquids_pg_i_zone_a_vs_8_liquids_only",
+    "classA": "6.1",
+    "classAQualifier": "liquids_pg_i_zone_a",
+    "classAExpandsToDivisions": [
+      "6.1"
+    ],
+    "classB": "8",
+    "classBQualifier": "liquids_only",
+    "classBExpandsToDivisions": [
+      "8"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Poisonous liquids PG I Zone A 6.1",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_7_vs_1_1_1_2",
+    "classA": "7",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "7"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Radioactive materials 7",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_7_vs_1_5",
+    "classA": "7",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "7"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Radioactive materials 7",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_7_vs_2_1",
+    "classA": "7",
+    "classAQualifier": null,
+    "classAExpandsToDivisions": [
+      "7"
+    ],
+    "classB": "2.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "2.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Radioactive materials 7",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_1_1_1_2",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "1.1-1.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.1",
+      "1.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_1_3",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "1.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_1_4",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "1.4",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.4"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_1_5",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "1.5",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "1.5"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_2_3_gas_zone_a",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_a",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_2_3_gas_zone_b",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "2.3",
+    "classBQualifier": "gas_zone_b",
+    "classBExpandsToDivisions": [
+      "2.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_4_1",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "4.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_4_2",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "4.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.2"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_4_3",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "4.3",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "4.3"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_5_1",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "5.1",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.1"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_5_2",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "5.2",
+    "classBQualifier": null,
+    "classBExpandsToDivisions": [
+      "5.2"
+    ],
+    "value": "O",
+    "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  },
+  {
+    "matrixId": "seg_8_liquids_only_vs_6_1_liquids_pg_i_zone_a",
+    "classA": "8",
+    "classAQualifier": "liquids_only",
+    "classAExpandsToDivisions": [
+      "8"
+    ],
+    "classB": "6.1",
+    "classBQualifier": "liquids_pg_i_zone_a",
+    "classBExpandsToDivisions": [
+      "6.1"
+    ],
+    "value": "X",
+    "meaning": "may_not_be_loaded_transported_or_stored_together",
+    "rowLabelPrinted": "Corrosive liquids 8",
+    "notes": [],
+    "citation": "49 CFR §177.848(d)",
+    "packageLevelApplicable": true,
+    "encodingStatus": "encoded"
+  }
+]

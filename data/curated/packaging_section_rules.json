@@ -1,0 +1,231 @@
+[
+  {
+    "ruleId": "psr_173_150_b_lq",
+    "citation": "49 CFR §173.150(b)",
+    "sectionKind": "exception_limited_quantity",
+    "appliesTo": { "hazardClasses": ["3", "Comb liq"], "physicalForms": ["liquid"] },
+    "reliefType": "limited_quantity",
+    "thresholds": [
+      { "packingGroup": "I", "perInnerPackagingMax": { "quantity": 0.5, "unit": "l" }, "textBasis": "§173.150(b)(1): inner packagings not over 0.5 L net capacity each" },
+      { "packingGroup": "II", "perInnerPackagingMax": { "quantity": 1.0, "unit": "l" }, "textBasis": "§173.150(b)(2): inner packagings not over 1.0 L net capacity each" },
+      { "packingGroup": "III", "perInnerPackagingMax": { "quantity": 5.0, "unit": "l" }, "textBasis": "§173.150(b)(3): PG III and combustible liquids, inner packagings not over 5.0 L net capacity each" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "combinationPackagingRequired": true,
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "requires_additional_air_rules",
+      "cargo_aircraft_only": "requires_additional_air_rules"
+    },
+    "markingRequired": "LQ_ground_mark",
+    "reliefsGranted": ["labeling_exception_ground", "spec_packaging_exception", "shipping_paper_exception_ground", "placarding_exception"],
+    "reliefCaveats": [
+      "labeling exception does not apply for transport by aircraft (§173.150(b))",
+      "shipping-paper exception does not apply if the material is a hazardous substance, hazardous waste, or marine pollutant, or moves by aircraft or vessel (§173.150(b))"
+    ],
+    "encodingStatus": "encoded",
+    "notes": "Current §173.150(b)(1) grants PG I an LQ at 0.5 L per inner; the reference-data-schema §4 example note ('PG I not eligible') does not match the 2026-07-01 regulation text — see DECISIONS D-0014."
+  },
+  {
+    "ruleId": "psr_173_151_b_lq",
+    "citation": "49 CFR §173.151(b)(1)",
+    "sectionKind": "exception_limited_quantity",
+    "appliesTo": { "hazardClasses": ["4.1"], "physicalForms": ["solid"] },
+    "reliefType": "limited_quantity",
+    "thresholds": [
+      { "packingGroup": "II", "perInnerPackagingMax": { "quantity": 1.0, "unit": "kg" }, "perInnerPackagingMaxAlt": { "quantity": 1.0, "unit": "l" }, "textBasis": "§173.151(b)(1)(i): not over 1.0 kg or 1 L net capacity each" },
+      { "packingGroup": "III", "perInnerPackagingMax": { "quantity": 5.0, "unit": "kg" }, "perInnerPackagingMaxAlt": { "quantity": 5.0, "unit": "l" }, "textBasis": "§173.151(b)(1)(ii): not over 5.0 kg or 5.0 L net capacity each" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "combinationPackagingRequired": true,
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "requires_additional_air_rules",
+      "cargo_aircraft_only": "requires_additional_air_rules"
+    },
+    "markingRequired": "LQ_ground_mark",
+    "reliefsGranted": ["labeling_exception_ground", "spec_packaging_exception", "shipping_paper_exception_ground", "placarding_exception"],
+    "encodingStatus": "encoded",
+    "notes": "PG I not covered by §173.151(b) (Division 4.1 LQ is PG II/III only). Charcoal briquettes (NA1361, Division 4.2 PG III) authorized per §173.151(b)(2) where the HMT references this section."
+  },
+  {
+    "ruleId": "psr_173_151_d_lq",
+    "citation": "49 CFR §173.151(d)",
+    "sectionKind": "exception_limited_quantity",
+    "appliesTo": { "hazardClasses": ["4.3"], "physicalForms": ["solid"] },
+    "reliefType": "limited_quantity",
+    "thresholds": [
+      { "packingGroup": "II", "perInnerPackagingMax": { "quantity": 0.5, "unit": "kg" }, "textBasis": "§173.151(d)(1): dangerous when wet solids PG II, not over 0.5 kg net capacity each" },
+      { "packingGroup": "III", "perInnerPackagingMax": { "quantity": 1.0, "unit": "kg" }, "textBasis": "§173.151(d)(2): dangerous when wet solids PG III, not over 1.0 kg net capacity each" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "combinationPackagingRequired": true,
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "requires_additional_air_rules",
+      "cargo_aircraft_only": "requires_additional_air_rules"
+    },
+    "markingRequired": "LQ_ground_mark",
+    "reliefsGranted": ["labeling_exception_ground", "spec_packaging_exception", "shipping_paper_exception_ground", "placarding_exception"],
+    "encodingStatus": "encoded",
+    "notes": "Division 4.3 liquids: §173.151(d) authorizes solids only in the transcribed subparagraphs; liquids in the section intro are constrained to the same combination-packaging pattern — v1 encodes the printed solid thresholds and treats 4.3 liquids as not-encoded scope."
+  },
+  {
+    "ruleId": "psr_173_152_b_lq_51",
+    "citation": "49 CFR §173.152(b)(1)-(2)",
+    "sectionKind": "exception_limited_quantity",
+    "appliesTo": { "hazardClasses": ["5.1"], "physicalForms": ["liquid", "solid"] },
+    "reliefType": "limited_quantity",
+    "thresholds": [
+      { "packingGroup": "II", "perInnerPackagingMax": { "quantity": 1.0, "unit": "l" }, "perInnerPackagingMaxSolid": { "quantity": 1.0, "unit": "kg" }, "textBasis": "§173.152(b)(1): PG II oxidizers, 1.0 L liquids / 1.0 kg solids per inner" },
+      { "packingGroup": "III", "perInnerPackagingMax": { "quantity": 5.0, "unit": "l" }, "perInnerPackagingMaxSolid": { "quantity": 5.0, "unit": "kg" }, "textBasis": "§173.152(b)(2): PG III oxidizers, 5 L liquids / 5.0 kg solids per inner" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "combinationPackagingRequired": true,
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "requires_additional_air_rules",
+      "cargo_aircraft_only": "requires_additional_air_rules"
+    },
+    "markingRequired": "LQ_ground_mark",
+    "reliefsGranted": ["labeling_exception_ground", "spec_packaging_exception", "shipping_paper_exception_ground", "placarding_exception"],
+    "encodingStatus": "encoded",
+    "notes": "Division 5.1 PG I not eligible (section covers PG II and III)."
+  },
+  {
+    "ruleId": "psr_173_152_b3_lq_52",
+    "citation": "49 CFR §173.152(b)(3)",
+    "sectionKind": "exception_limited_quantity",
+    "appliesTo": { "hazardClasses": ["5.2"], "physicalForms": ["liquid", "solid"] },
+    "reliefType": "limited_quantity",
+    "thresholds": [
+      { "organicPeroxideType": "B_or_C", "perInnerPackagingMax": { "quantity": 0.025, "unit": "l" }, "perInnerPackagingMaxSolid": { "quantity": 0.1, "unit": "kg" }, "textBasis": "§173.152(b)(3)(i): Type B or C, 25 mL liquids / 100 g solids per inner (not for aircraft)" },
+      { "organicPeroxideType": "D_E_or_F", "perInnerPackagingMax": { "quantity": 0.125, "unit": "l" }, "perInnerPackagingMaxSolid": { "quantity": 0.5, "unit": "kg" }, "textBasis": "§173.152(b)(3)(ii): Type D, E, or F, 125 mL liquids / 500 g solids per inner" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "combinationPackagingRequired": true,
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "requires_additional_air_rules",
+      "cargo_aircraft_only": "requires_additional_air_rules"
+    },
+    "markingRequired": "LQ_ground_mark",
+    "reliefsGranted": ["labeling_exception_ground", "spec_packaging_exception", "shipping_paper_exception_ground", "placarding_exception"],
+    "encodingStatus": "partial",
+    "encodedScope": "Thresholds keyed by organic peroxide type (B/C vs D/E/F) and temperature-control status, neither of which is carried in the v1 request schema. Engine cannot select a threshold; LQ determination for Division 5.2 items returns not-evaluable with a warning naming the missing data.",
+    "notes": "Applies only to organic peroxides not requiring temperature control (§173.152(b)(3) chapeau)."
+  },
+  {
+    "ruleId": "psr_173_153_b_lq",
+    "citation": "49 CFR §173.153(b)",
+    "sectionKind": "exception_limited_quantity",
+    "appliesTo": { "hazardClasses": ["6.1"], "physicalForms": ["liquid", "solid"], "excludes": "poison_by_inhalation_materials" },
+    "reliefType": "limited_quantity",
+    "thresholds": [
+      { "packingGroup": "II", "perInnerPackagingMax": { "quantity": 0.1, "unit": "l" }, "perInnerPackagingMaxSolid": { "quantity": 0.5, "unit": "kg" }, "conditionalAllowance": { "condition": "liquid is a drug or medicine", "perInnerPackagingMax": { "quantity": 0.25, "unit": "l" }, "evaluable": false }, "textBasis": "§173.153(b)(1): PG II, 100 mL liquids / 0.5 kg solids per inner; drugs/medicines may increase to 250 mL" },
+      { "packingGroup": "III", "perInnerPackagingMax": { "quantity": 5.0, "unit": "l" }, "perInnerPackagingMaxSolid": { "quantity": 5.0, "unit": "kg" }, "textBasis": "§173.153(b)(2): PG III, 5 L liquids / 5.0 kg solids per inner" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "combinationPackagingRequired": true,
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "requires_additional_air_rules",
+      "cargo_aircraft_only": "requires_additional_air_rules"
+    },
+    "markingRequired": "LQ_ground_mark",
+    "reliefsGranted": ["labeling_exception_ground", "spec_packaging_exception", "shipping_paper_exception_ground", "placarding_exception"],
+    "encodingStatus": "encoded",
+    "notes": "PIH materials excluded (§173.153(b) chapeau). The 250 mL drug/medicine allowance is recorded but not evaluable (product-type not in request schema); engine applies the base 100 mL limit and emits an info naming the conditional allowance when between 100-250 mL."
+  },
+  {
+    "ruleId": "psr_173_4_smallq",
+    "citation": "49 CFR §173.4",
+    "sectionKind": "exception_excepted_quantity",
+    "appliesTo": {
+      "hazardClasses": ["2.2", "3", "4.1", "4.2", "4.3", "5.1", "5.2", "6.1", "7", "8", "9"],
+      "packingGroupRestrictions": { "4.2": ["II", "III"], "4.3": ["II", "III"] },
+      "excludes": "aerosols_with_no_subsidiary_hazard_for_2.2; lithium cells and batteries per §173.4(d)"
+    },
+    "reliefType": "excepted_quantity",
+    "thresholds": [
+      { "form": "liquid", "perInnerPackagingMax": { "quantity": 0.03, "unit": "l" }, "textBasis": "§173.4(a)(1)(i): 30 mL per inner receptacle for authorized liquids" },
+      { "form": "solid", "perInnerPackagingMax": { "quantity": 0.03, "unit": "kg" }, "textBasis": "§173.4(a)(1)(ii): 30 g per inner receptacle for authorized solids" },
+      { "form": "liquid", "appliesToSubset": "6.1 PG I Hazard Zone A or B", "perInnerPackagingMax": { "quantity": 0.001, "unit": "kg" }, "textBasis": "§173.4(a)(1)(iii): 1 g per inner receptacle", "evaluable": false },
+      { "form": "gas", "appliesToSubset": "2.2", "perInnerPackagingMax": { "quantity": 0.03, "unit": "l" }, "textBasis": "§173.4(a)(1)(v): 30 mL water capacity for authorized Division 2.2 materials" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 29, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "innerReceptacleConstruction": "plastic >=0.2 mm, or earthenware/glass/metal (§173.4(a)(2))",
+      "absorbentCushioningRequired": true,
+      "prototypeDropTestRequired": true,
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "not_eligible",
+      "cargo_aircraft_only": "not_eligible"
+    },
+    "markingRequired": "statement_conforms_49CFR_173_4_domestic_highway_rail_only",
+    "reliefsGranted": ["full_exception_from_other_HMR_requirements_when_conforming"],
+    "encodingStatus": "encoded",
+    "notes": "Domestic highway/rail only (§173.4(a)). Lithium cells/batteries not eligible (§173.4(d)). Class 7 additional conditions (§173.4(b)) and the (c) approval path are out of v1 scope; hazard-zone A/B sub-threshold recorded but not evaluable (zone not in request schema). The engine's exceptedQuantity determination cites this section, matching the contract example."
+  },
+  {
+    "ruleId": "psr_173_185_c_small_lithium",
+    "citation": "49 CFR §173.185(c)",
+    "sectionKind": "exception_other",
+    "appliesTo": { "identificationNumbers": ["UN3480", "UN3090", "UN3481", "UN3091"], "hazardClasses": ["9"] },
+    "reliefType": "small_lithium_battery",
+    "thresholds": [
+      { "batteryKind": "lithium_ion_cell", "wattHourMax": 20, "textBasis": "§173.185(c)(1)(i): Wh rating <= 20 Wh per lithium ion cell" },
+      { "batteryKind": "lithium_ion_battery", "wattHourMax": 100, "textBasis": "§173.185(c)(1)(i): Wh rating <= 100 Wh per lithium ion battery" },
+      { "batteryKind": "lithium_metal_cell", "lithiumContentMaxG": 1, "textBasis": "§173.185(c)(1)(ii): lithium content <= 1 g per lithium metal cell" },
+      { "batteryKind": "lithium_metal_battery", "lithiumContentMaxG": 2, "textBasis": "§173.185(c)(1)(ii): lithium content <= 2 g per lithium metal battery" },
+      { "batteryKind": "lithium_metal_cell", "modeRestriction": "ground_only_with_marking", "lithiumContentMaxG": 5, "textBasis": "§173.185(c)(1)(iv): highway/rail only, marked 'FORBIDDEN FOR TRANSPORT ABOARD AIRCRAFT AND VESSEL'" },
+      { "batteryKind": "lithium_metal_battery", "modeRestriction": "ground_only_with_marking", "lithiumContentMaxG": 25, "textBasis": "§173.185(c)(1)(iv)" },
+      { "batteryKind": "lithium_ion_cell", "modeRestriction": "ground_only_with_marking", "wattHourMax": 60, "textBasis": "§173.185(c)(1)(iv)" },
+      { "batteryKind": "lithium_ion_battery", "modeRestriction": "ground_only_with_marking", "wattHourMax": 300, "textBasis": "§173.185(c)(1)(iv)" }
+    ],
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "grossWeightMaxScope": "except when packed with or contained in equipment (§173.185(c)(1)(vii))",
+      "outerPackagingRequirement": "strong_rigid_outer_packaging",
+      "unSpecPackagingRequired": false
+    },
+    "modeApplicability": {
+      "ground": "eligible",
+      "passenger_and_cargo_aircraft": "requires_additional_air_rules",
+      "cargo_aircraft_only": "requires_additional_air_rules"
+    },
+    "markingRequired": "lithium_battery_mark_UN_number",
+    "reliefsGranted": ["exception_from_subparts_C_through_H_of_part_172", "un_performance_packaging_exception"],
+    "encodingStatus": "partial",
+    "encodedScope": "Watt-hour rating and lithium content are not carried in the v1 request schema (Mega Method HazmatInfo), so eligibility cannot be computed; the engine marks smallLithiumBattery applicable=true for these UN numbers and reports the governing thresholds with a warning naming the missing data. Full evaluation requires request-schema extension (phase 2).",
+    "notes": "Ground-enhanced limits (c)(1)(iv) permit larger cells/batteries with the aircraft/vessel-forbidden marking — a mode restriction the determination surfaces."
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Hazmat Validation API (demo)",
+    "description": "Synthetic demo requests against the v1 hazmat engine. Set {{baseUrl}} (default http://localhost:8080) and {{token}} (a value from HAZMAT_API_TOKENS). Decision-support output only — the shipper of record retains responsibility under 49 CFR 171.2.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "demo-token" }
+  ],
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "item": [
+    {
+      "name": "health / served editions",
+      "request": { "method": "GET", "url": "{{baseUrl}}/healthz" }
+    },
+    {
+      "name": "classify — contract example (auto-confirm)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/hazmat/classify",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"materialDescription\": \"70% isopropyl rubbing alcohol, 16oz bottles\",\n  \"productId\": \"DEMO-0001\",\n  \"hints\": { \"physicalForm\": \"liquid\", \"concentrationPercent\": 70, \"casNumber\": \"67-63-0\" }\n}" }
+      }
+    },
+    {
+      "name": "classify — concentration-banded peroxide (50%)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/hazmat/classify",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"materialDescription\": \"hydrogen peroxide solution\",\n  \"hints\": { \"concentrationPercent\": 50 }\n}" }
+      }
+    },
+    {
+      "name": "classify — declaration conflict (repair loop)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/hazmat/classify",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"materialDescription\": \"isopropyl alcohol 70%\",\n  \"declared\": { \"hazmatId\": \"UN1219\", \"hazardClass\": \"class_8_corrosive_material\" }\n}" }
+      }
+    },
+    {
+      "name": "validate — LQ happy path + all-modes map",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/hazmat/validate",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"shipFromAddress\": { \"countryCode\": \"US\", \"state\": \"OH\", \"postalCode\": \"43004\" },\n  \"destinationAddress\": { \"countryCode\": \"US\", \"state\": \"TN\", \"postalCode\": \"37122\" },\n  \"evaluateAllModes\": true,\n  \"packages\": [{\n    \"packageReferenceIdentifier\": \"pkg-001\",\n    \"totalWeight\": { \"weightUnit\": \"lb\", \"weight\": 11.5 },\n    \"orderItemQuantities\": [{\n      \"orderItemReferenceIdentifier\": \"line-1\", \"productId\": \"DEMO-0001\", \"quantity\": 3, \"hazmat\": true,\n      \"hazmatInfo\": {\n        \"hazmatId\": \"UN1219\", \"properShippingName\": \"Isopropanol\",\n        \"hazardClass\": \"class_3_flammable_liquid\", \"packingGroup\": \"II\",\n        \"transportMode\": \"ground\", \"quantity\": 0.5, \"quantityType\": \"net\",\n        \"quantityUnits\": \"l\", \"numberOfInnerPackagings\": 2\n      }\n    }]\n  }]\n}" }
+      }
+    },
+    {
+      "name": "validate — segregation violation (4.2 + 8 liquid)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/hazmat/validate",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"shipFromAddress\": { \"countryCode\": \"US\", \"state\": \"OH\", \"postalCode\": \"43004\" },\n  \"destinationAddress\": { \"countryCode\": \"US\", \"state\": \"TN\", \"postalCode\": \"37122\" },\n  \"packages\": [{\n    \"packageReferenceIdentifier\": \"pkg-001\",\n    \"totalWeight\": { \"weightUnit\": \"lb\", \"weight\": 10 },\n    \"attestations\": { \"unSpecPackaging\": true, \"packagingCertificationCode\": \"4G/X25/S/26/USA/+AB123\" },\n    \"orderItemQuantities\": [\n      { \"orderItemReferenceIdentifier\": \"line-1\", \"quantity\": 1, \"hazmat\": true,\n        \"hazmatInfo\": { \"hazmatId\": \"UN1381\", \"properShippingName\": \"Phosphorus, white, under water\", \"hazardClass\": \"class_4_2_spontaneously_combustible\", \"packingGroup\": \"I\", \"transportMode\": \"ground\", \"quantity\": 1.0, \"quantityUnits\": \"kg\", \"numberOfInnerPackagings\": 1 } },\n      { \"orderItemReferenceIdentifier\": \"line-2\", \"quantity\": 1, \"hazmat\": true,\n        \"hazmatInfo\": { \"hazmatId\": \"UN1789\", \"properShippingName\": \"Hydrochloric acid\", \"hazardClass\": \"class_8_corrosive_material\", \"packingGroup\": \"II\", \"transportMode\": \"ground\", \"quantity\": 1.0, \"quantityUnits\": \"l\", \"numberOfInnerPackagings\": 2 } }\n    ]\n  }]\n}" }
+      }
+    },
+    {
+      "name": "validate — forbidden material (blocked)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/hazmat/validate",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"shipFromAddress\": { \"countryCode\": \"US\", \"state\": \"OH\", \"postalCode\": \"43004\" },\n  \"destinationAddress\": { \"countryCode\": \"US\", \"state\": \"TN\", \"postalCode\": \"37122\" },\n  \"packages\": [{\n    \"packageReferenceIdentifier\": \"pkg-001\",\n    \"totalWeight\": { \"weightUnit\": \"lb\", \"weight\": 5 },\n    \"orderItemQuantities\": [{\n      \"orderItemReferenceIdentifier\": \"line-1\", \"quantity\": 1, \"hazmat\": true,\n      \"hazmatInfo\": { \"hazmatId\": \"\", \"properShippingName\": \"Acetyl acetone peroxide with more than 9 percent by mass active oxygen\", \"hazardClass\": null, \"packingGroup\": null, \"transportMode\": \"ground\", \"quantity\": 1.0, \"quantityUnits\": \"kg\", \"numberOfInnerPackagings\": 1 }\n    }]\n  }]\n}" }
+      }
+    }
+  ]
+}

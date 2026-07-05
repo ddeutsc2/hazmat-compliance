@@ -1,0 +1,119 @@
+{
+  "name": "validate_international_not_evaluated",
+  "endpoint": "validate",
+  "description": "Destination CA → regime INTERNATIONAL_NOT_EVALUATED; warning instead of false 49 CFR assurance (contract §3.3 regime semantics).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "CA",
+      "state": "ON",
+      "postalCode": "M5V 3L9"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "compliant_with_warnings",
+    "validationId": null,
+    "validationDigest": "sha256:0fc91d013c39ad11d8e1dfaabc7fe7d8146f67c22899854d9da125f0ba38f2a2",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "INTERNATIONAL_NOT_EVALUATED",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant_with_warnings",
+        "violations": [],
+        "warnings": [
+          {
+            "code": "INTERNATIONAL_REGIME_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §171.22–171.26 (IATA DGR / IMDG out of scope v1)",
+            "message": "This lane is international; IATA DGR / IMDG requirements govern and are not evaluated in v1. No 49 CFR compliance assurance is expressed for this package.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "regime_not_evaluated",
+              "regime": "INTERNATIONAL_NOT_EVALUATED"
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.25 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {},
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.25,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.5,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

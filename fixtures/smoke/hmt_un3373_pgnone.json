@@ -1,0 +1,28 @@
+{
+  "entryId": "hmt_un3373_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Biological substance, Category B",
+  "psnItalicizedTerms": [],
+  "hazardClass": "6.2",
+  "forbidden": false,
+  "identificationNumber": "UN3373",
+  "labelCodes": [],
+  "specialProvisions": [
+    "A82"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Biological substance, Category B"
+}

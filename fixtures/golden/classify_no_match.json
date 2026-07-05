@@ -1,0 +1,15 @@
+{
+  "name": "classify_no_match",
+  "endpoint": "classify",
+  "description": "Non-hazmat description → no_match; the classifier makes no 'not hazmat' claims (matcher §7).",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "ergonomic blue office chair"
+  },
+  "expected": {
+    "candidates": [],
+    "matchStatus": "no_match",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

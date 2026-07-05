@@ -1,0 +1,54 @@
+{
+  "name": "classify_declared_verification_agreement",
+  "endpoint": "classify",
+  "description": "Verification mode (matcher §2): full declared tuple agrees with the evidence → confirmed candidate, matched; declared PSN may be any alternate roman name.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "isopropyl alcohol 70%",
+    "declared": {
+      "hazmatId": "UN1219",
+      "properShippingName": "Isopropanol",
+      "packingGroup": "II",
+      "hazardClass": "class_3_flammable_liquid"
+    }
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_0234151708ab",
+        "hazmatId": "UN1219",
+        "properShippingName": "Isopropanol or Isopropyl alcohol",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.97,
+        "matchBasis": [
+          "declared hazmatId: UN1219",
+          "declared properShippingName exact match",
+          "synonym (hmt_cross_reference): Isopropyl alcohol",
+          "synonym (psn_alternate_name): Isopropyl alcohol",
+          "partial token match (64% of PSN token weight)"
+        ],
+        "requiresConfirmation": false
+      },
+      {
+        "classificationId": "cls_c93805e8b467",
+        "hazmatId": "UN1098",
+        "properShippingName": "Allyl alcohol",
+        "hazardClass": "class_6_1_toxic",
+        "packingGroup": "I",
+        "subsidiaryClasses": [
+          "3"
+        ],
+        "confidence": 0.4354,
+        "matchBasis": [
+          "partial token match (79% of PSN token weight)"
+        ],
+        "requiresConfirmation": true
+      }
+    ],
+    "matchStatus": "matched",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

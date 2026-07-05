@@ -1,0 +1,31 @@
+{
+  "entryId": "hmt_un3363_pgnone",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Dangerous goods in articles or Dangerous goods in machinery or Dangerous goods in apparatus",
+  "psnItalicizedTerms": [],
+  "hazardClass": "9",
+  "forbidden": false,
+  "identificationNumber": "UN3363",
+  "labelCodes": [
+    "9"
+  ],
+  "specialProvisions": [
+    "136",
+    "A105"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Dangerous goods in articles or Dangerous goods in machinery or Dangerous goods in apparatus"
+}

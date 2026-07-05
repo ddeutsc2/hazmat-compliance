@@ -1,0 +1,59 @@
+{
+  "shipFromAddress": {
+    "countryCode": "US",
+    "state": "OH",
+    "postalCode": "43004"
+  },
+  "destinationAddress": {
+    "countryCode": "US",
+    "state": "TN",
+    "postalCode": "37122"
+  },
+  "evaluateAllModes": true,
+  "packages": [
+    {
+      "packageReferenceIdentifier": "pkg-001",
+      "packagingType": {
+        "packagingMaterial": "box",
+        "linearDimensions": { "linearUnit": "in", "length": 14, "width": 12, "height": 10 },
+        "packagingWeight": { "weightUnit": "lb", "weight": 1.2 }
+      },
+      "totalWeight": { "weightUnit": "lb", "weight": 11.5 },
+      "attestations": {
+        "unSpecPackaging": true,
+        "packagingCertificationCode": "4G/Y25/S/26/USA/+AB123"
+      },
+      "orderItemQuantities": [
+        {
+          "orderItemReferenceIdentifier": "line-1",
+          "productId": "SKU-123",
+          "quantity": 3,
+          "hazmat": true,
+          "hazmatInfo": {
+            "category": "defined",
+            "classificationId": "cls_9f2ab3e1c44d",
+            "hazmatId": "UN1219",
+            "properShippingName": "Isopropanol",
+            "hazardClass": "class_3_flammable_liquid",
+            "packingGroup": "II",
+            "subsidiaryClasses": [],
+            "transportMode": "ground",
+            "quantity": 0.5,
+            "quantityType": "net",
+            "quantityUnits": "l",
+            "containerType": "fiberboard_box",
+            "numberOfInnerPackagings": 2,
+            "innerPackagingType": "glass bottle",
+            "perInnerPackagingQuantity": null
+          }
+        },
+        {
+          "orderItemReferenceIdentifier": "line-2",
+          "productId": "SKU-456",
+          "quantity": 1,
+          "hazmat": false
+        }
+      ]
+    }
+  ]
+}

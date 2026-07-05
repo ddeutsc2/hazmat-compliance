@@ -1,0 +1,356 @@
+{
+  "name": "validate_segregation_separation_required",
+  "endpoint": "validate",
+  "description": "Class 4.3 (UN1428 Sodium) with Class 8 liquid (UN1789): cell O — separation impossible within one outer packaging → blocking SEGREGATION_SEPARATION_REQUIRED (schema §5 semantics).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1428",
+              "properShippingName": "Sodium",
+              "hazardClass": "class_4_3_dangerous_when_wet",
+              "packingGroup": "I",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1
+            }
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1789",
+              "properShippingName": "Hydrochloric acid",
+              "hazardClass": "class_8_corrosive_material",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true,
+          "packagingCertificationCode": "4G/X25/S/26/USA/+AB123"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:3ac6a795f24d35fab959e3494c896bfd91091ef2ba73c4c056bdca1434c70665",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "SEGREGATION_SEPARATION_REQUIRED",
+            "severity": "blocking",
+            "regulation": "49 CFR §177.848(d), (e)(3)",
+            "message": "Class 4.3 (UN1428, PG I) and Class 8 (UN1789, PG II) may not be transported together unless physically separated (cell 'O'); within a single outer packaging the §177.848(e)(3) separation requirement cannot be met, so this is blocking at package level.",
+            "itemsInvolved": [
+              "line-1",
+              "line-2"
+            ],
+            "remediation": "Ship these items in separate packages.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "segregation_matrix",
+              "sourceRecordId": "seg_4_3_vs_8_liquids_only",
+              "matrixCell": "O",
+              "meaning": "may_not_be_loaded_together_unless_separated_per_848_e3",
+              "classA": "4.3",
+              "classAQualifier": null,
+              "classB": "8",
+              "classBQualifier": "liquids_only",
+              "itemsInvolved": [
+                "line-1",
+                "line-2"
+              ]
+            }
+          }
+        ],
+        "warnings": [
+          {
+            "code": "PACKAGING_SECTION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §173.202; 49 CFR §173.211",
+            "message": "Authorized non-bulk packaging combinations under §173.202, §173.211 are not encoded in this engine version; inner/outer combination validity was not checked.",
+            "itemsInvolved": [
+              "line-1",
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "psr_173_202_stub",
+              "sections": [
+                "173.202",
+                "173.211"
+              ]
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A7)",
+            "message": "HMT entry carries special provision A7, which is not encoded in this engine version. Manual review recommended. Text: A7 Steel packagings must be corrosion-resistant or have protection against corrosion.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A7",
+              "spCode": "A7",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A8)",
+            "message": "HMT entry carries special provision A8, which is not encoded in this engine version. Manual review recommended. Text: A8 For combination packagings, if glass inner packagings (including ampoules) are used, they must be packed with cushioning material in tightly closed metal receptacles before pack…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A8",
+              "spCode": "A8",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A19)",
+            "message": "HMT entry carries special provision A19, which is not encoded in this engine version. Manual review recommended. Text: A19 Combination packagings consisting of outer fiber drums or plywood drums, with inner plastic packagings, are not authorized for transportation by aircraft.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A19",
+              "spCode": "A19",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A20)",
+            "message": "HMT entry carries special provision A20, which is not encoded in this engine version. Manual review recommended. Text: A20 Plastic bags as inner receptacles of combination packagings are not authorized for transportation by aircraft.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A20",
+              "spCode": "A20",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: N34)",
+            "message": "HMT entry carries special provision N34, which is not encoded in this engine version. Manual review recommended. Text: N34 Aluminum construction materials are not authorized for any part of a packaging which is normally in contact with the hazardous material.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_N34",
+              "spCode": "N34",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: W31)",
+            "message": "HMT entry carries special provision W31, which is not encoded in this engine version. Manual review recommended. Text: W31 Non-bulk packagings must be hermetically sealed.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_W31",
+              "spCode": "W31",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 386)",
+            "message": "HMT entry carries special provision 386, which is not encoded in this engine version. Manual review recommended. Text: 386 When transported by private motor carrier only, the following corrosive liquids may be packaged in polyethylene bottles with a capacity no greater than 3.785 L (one gallon), fu…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_386",
+              "spCode": "386",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A3)",
+            "message": "HMT entry carries special provision A3, which is not encoded in this engine version. Manual review recommended. Text: A3 For combination packagings, if glass inner packagings (including ampoules) are used, they must be packed with absorbent material in tightly closed rigid and leakproof receptacle…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A3",
+              "spCode": "A3",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: N41)",
+            "message": "HMT entry carries special provision N41, which is not encoded in this engine version. Manual review recommended. Text: N41 Metal construction materials are not authorized for any part of a packaging which is normally in contact with the hazardous material.…",
+            "itemsInvolved": [
+              "line-2"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_N41",
+              "spCode": "N41",
+              "affectsParcelValidation": true
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-2 derived as 0.5 l by even division across 2 inner packagings."
+          },
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 1.0 kg by even division across 1 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.151(b)(1)",
+            "reason": "UN1428: PG I has no LQ threshold under 49 CFR §173.151(b)(1); UN1789: no limited-quantity exception section in HMT column 8A (173.154)"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "UN1428: PG I not authorized for Class 4.3 under §173.4(a); Per-inner quantity 0.5 l exceeds 30 ml EQ inner limit for PG II"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1428",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 1.0,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          },
+          {
+            "orderItemReferenceIdentifier": "line-2",
+            "hazmatId": "UN1789",
+            "perUnit": {
+              "quantity": 1.0,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.5,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 1.0,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

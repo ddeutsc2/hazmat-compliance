@@ -1,0 +1,25 @@
+{
+  "entryId": "hmt_forbidden_acetyl_benzoyl_peroxide_solid_or_with_more_than_",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Acetyl benzoyl peroxide, solid, or with more than 40 percent in solution",
+  "psnItalicizedTerms": [],
+  "forbidden": true,
+  "identificationNumber": "",
+  "labelCodes": [],
+  "specialProvisions": [],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Acetyl benzoyl peroxide, solid, or with more than 40 percent in solution"
+}

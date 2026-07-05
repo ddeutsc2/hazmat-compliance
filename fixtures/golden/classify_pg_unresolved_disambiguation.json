@@ -1,0 +1,131 @@
+{
+  "name": "classify_pg_unresolved_disambiguation",
+  "endpoint": "classify",
+  "description": "Multi-PG number, hints insufficient → one candidate per PG row, each requiresConfirmation with disambiguation naming the resolving hints.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "Flammable liquids, n.o.s."
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_0dcd8c7787e5",
+        "hazmatId": "UN1993",
+        "properShippingName": "Flammable liquids, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "I",
+        "subsidiaryClasses": [],
+        "confidence": 0.92,
+        "matchBasis": [
+          "exact proper shipping name match",
+          "exact proper shipping name match",
+          "token match: all significant PSN tokens present"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true,
+        "disambiguation": {
+          "missingHints": [
+            "flashPointCelsius",
+            "initialBoilingPointCelsius"
+          ],
+          "reason": "insufficient_hints"
+        }
+      },
+      {
+        "classificationId": "cls_7d4c4daa47bb",
+        "hazmatId": "UN1993",
+        "properShippingName": "Flammable liquids, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.92,
+        "matchBasis": [
+          "exact proper shipping name match",
+          "exact proper shipping name match",
+          "token match: all significant PSN tokens present"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true,
+        "disambiguation": {
+          "missingHints": [
+            "flashPointCelsius",
+            "initialBoilingPointCelsius"
+          ],
+          "reason": "insufficient_hints"
+        }
+      },
+      {
+        "classificationId": "cls_5623fb585bb5",
+        "hazmatId": "UN1993",
+        "properShippingName": "Flammable liquids, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "III",
+        "subsidiaryClasses": [],
+        "confidence": 0.92,
+        "matchBasis": [
+          "exact proper shipping name match",
+          "exact proper shipping name match",
+          "token match: all significant PSN tokens present"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true,
+        "disambiguation": {
+          "missingHints": [
+            "flashPointCelsius",
+            "initialBoilingPointCelsius"
+          ],
+          "reason": "insufficient_hints"
+        }
+      },
+      {
+        "classificationId": "cls_2dbdab05623d",
+        "hazmatId": "UN1992",
+        "properShippingName": "Flammable liquids, toxic, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "I",
+        "subsidiaryClasses": [
+          "6.1"
+        ],
+        "confidence": 0.4418,
+        "matchBasis": [
+          "partial token match (80% of PSN token weight)"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true,
+        "disambiguation": {
+          "missingHints": [
+            "flashPointCelsius",
+            "initialBoilingPointCelsius"
+          ],
+          "reason": "insufficient_hints"
+        }
+      },
+      {
+        "classificationId": "cls_8656ae10f59e",
+        "hazmatId": "UN1992",
+        "properShippingName": "Flammable liquids, toxic, n.o.s.",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "6.1"
+        ],
+        "confidence": 0.4418,
+        "matchBasis": [
+          "partial token match (80% of PSN token weight)"
+        ],
+        "requiresConfirmation": true,
+        "technicalNameRequired": true,
+        "disambiguation": {
+          "missingHints": [
+            "flashPointCelsius",
+            "initialBoilingPointCelsius"
+          ],
+          "reason": "insufficient_hints"
+        }
+      }
+    ],
+    "matchStatus": "ambiguous",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

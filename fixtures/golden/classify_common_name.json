@@ -1,0 +1,29 @@
+{
+  "name": "classify_common_name",
+  "endpoint": "classify",
+  "description": "Curated common name (E5, 0.80 < autoConfirm) → ambiguous, confirmation required.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "nail polish remover"
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_09aca781153f",
+        "hazmatId": "UN1090",
+        "properShippingName": "Acetone",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.8,
+        "matchBasis": [
+          "synonym (common_name): nail polish remover"
+        ],
+        "requiresConfirmation": true
+      }
+    ],
+    "matchStatus": "ambiguous",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

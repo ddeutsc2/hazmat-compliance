@@ -1,0 +1,32 @@
+{
+  "entryId": "hmt_un1005_pgnone_d",
+  "symbolScope": [
+    "D"
+  ],
+  "properShippingName": "Ammonia, anhydrous",
+  "psnItalicizedTerms": [],
+  "hazardClass": "2.2",
+  "forbidden": false,
+  "identificationNumber": "UN1005",
+  "labelCodes": [
+    "2.2"
+  ],
+  "specialProvisions": [
+    "13",
+    "379",
+    "T50"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Ammonia, anhydrous"
+}

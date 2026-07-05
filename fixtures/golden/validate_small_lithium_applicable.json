@@ -1,0 +1,191 @@
+{
+  "name": "validate_small_lithium_applicable",
+  "endpoint": "validate",
+  "description": "UN3480 lithium ion batteries: smallLithiumBattery applicable, eligibility not evaluable in v1 (no Wh in schema) → warning; EQ excluded per §173.4(d).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN3480",
+              "properShippingName": "Lithium ion batteries including lithium ion polymer batteries",
+              "hazardClass": "class_9_miscellaneous",
+              "packingGroup": null,
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 2.0,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box"
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "compliant_with_warnings",
+    "validationId": null,
+    "validationDigest": "sha256:872c79d0724d550cb390a04562bb65548337c0197961a6536afa0f814ae6b820",
+    "engineVersion": "1.0.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant_with_warnings",
+        "violations": [],
+        "warnings": [
+          {
+            "code": "RELIEF_ELIGIBILITY_NOT_EVALUABLE",
+            "severity": "warning",
+            "regulation": "49 CFR §173.185(c)",
+            "message": "Small lithium battery exception applies to this material but eligibility cannot be computed: Watt-hour rating / lithium content are not in the request schema (v1).",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "relief_not_evaluable",
+              "appliesTo": {
+                "hazmatId": "UN3480"
+              },
+              "sourceRecordId": "psr_173_185_c_small_lithium"
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 388)",
+            "message": "HMT entry carries special provision 388, which is not encoded in this engine version. Manual review recommended. Text: 388 a. Lithium batteries containing both primary lithium metal cells and rechargeable lithium ion cells that are not designed to be externally charged, must meet the following cond…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_388",
+              "spCode": "388",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: 422)",
+            "message": "HMT entry carries special provision 422, which is not encoded in this engine version. Manual review recommended. Text: 422 When labelling is required, the label to be used must be the label shown in § 172.447. When a placard is displayed, the placard must be the placard shown in § 172.560.…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_422",
+              "spCode": "422",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A54)",
+            "message": "HMT entry carries special provision A54, which is not encoded in this engine version. Manual review recommended. Text: A54 Irrespective of the quantity limits in Column 9B of the § 172.101 table, a lithium battery, including a lithium battery packed with, or contained in, equipment that otherwise m…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A54",
+              "spCode": "A54",
+              "affectsParcelValidation": true
+            }
+          },
+          {
+            "code": "SPECIAL_PROVISION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §172.102 (SP: A100)",
+            "message": "HMT entry carries special provision A100, which is not encoded in this engine version. Manual review recommended. Text: A100 Lithium ion cells and batteries must be offered for transport at a state of charge not exceeding 30 percent of their rated capacity. Lithium ion cells and batteries at a state…",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "sp_A100",
+              "spCode": "A100",
+              "affectsParcelValidation": true
+            }
+          }
+        ],
+        "infos": [],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "UN3480: no limited-quantity exception section in HMT column 8A (173.185)"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "UN3480: lithium cells/batteries are not eligible (§173.4(d))"
+          },
+          "smallLithiumBattery": {
+            "applicable": true,
+            "basis": "49 CFR §173.185(c)",
+            "reason": "Eligibility not evaluable in v1: Watt-hour rating / lithium content are not carried in the request schema. Governing limits: 20 Wh/cell, 100 Wh/battery (ion); 1 g/cell, 2 g/battery (metal); ground-only enhanced limits per §173.185(c)(1)(iv)."
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN3480",
+            "perUnit": {
+              "quantity": 2.0,
+              "units": "kg"
+            },
+            "lineAggregate": {
+              "quantity": 2.0,
+              "units": "kg"
+            }
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "citation": "49 CFR §177.848(a)-(e)",
+  "appliesOnlyWhen": "package_must_be_labeled_or_placarded_per_part_172",
+  "exemptions": [
+    {
+      "condition": "limited_quantity_relief_active",
+      "citation": "49 CFR §177.848(a)(1) via §173.150(b) labeling exception",
+      "effect": "matrix_not_applicable",
+      "note": "LQ packages are excepted from labeling; a package whose items all have active LQ relief does not meet the (a)(1) applicability trigger."
+    }
+  ],
+  "valueLegend": {
+    "X": "may_not_be_loaded_transported_or_stored_together",
+    "O": "may_not_be_loaded_together_unless_separated_per_848_e3",
+    "*": "see_class_1_compatibility_table_848_f",
+    "blank": "no_restriction"
+  },
+  "noteA": {
+    "citation": "49 CFR §177.848(e)(5)",
+    "text": "Notwithstanding 'X', ammonium nitrate (UN1942) and ammonium nitrate fertilizer may be loaded or stored with Division 1.1 or 1.5 materials.",
+    "appliesToRows": [
+      "1.1-1.2",
+      "1.5",
+      "5.1"
+    ],
+    "encodingStatus": "not_encoded",
+    "engineBehavior": "emit_not_evaluated_warning_when_note_A_pair_with_ammonium_nitrate_detected"
+  },
+  "subsidiaryHazardRule": {
+    "citation": "49 CFR §177.848(e)(6)",
+    "text": "When a package bears a subsidiary hazard label, segregation appropriate to the subsidiary hazard applies when more restrictive than the primary.",
+    "encodingStatus": "encoded",
+    "engineBehavior": "evaluate_pairs_over_primary_and_subsidiary_classes_take_most_restrictive"
+  },
+  "cyanideAcidRule": {
+    "citation": "49 CFR §177.848(c)",
+    "text": "Cyanides, cyanide mixtures or solutions may not be stored, loaded and transported with acids if a mixture would generate hydrogen cyanide.",
+    "encodedVia": "chemical_incompatibility table (chem_acids_cyanides)"
+  },
+  "withinPackageSemantics": {
+    "X": "blocking_violation",
+    "O": "blocking_violation_at_package_level — the (e)(3) separation requirement cannot be satisfied within a single outer packaging (schema §5)",
+    "*": "not_evaluated_warning (Class 1 compatibility groups deferred in v1)"
+  },
+  "encodingStatus": "encoded"
+}

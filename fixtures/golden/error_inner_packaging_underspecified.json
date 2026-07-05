@@ -1,0 +1,67 @@
+{
+  "name": "error_inner_packaging_underspecified",
+  "endpoint": "validate",
+  "description": "LQ per-inner rules apply (col 8A → §173.150) but no numberOfInnerPackagings/perInnerPackagingQuantity → 400 INNER_PACKAGING_UNDERSPECIFIED.",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 0.5,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "input_error",
+    "errors": [
+      {
+        "code": "INNER_PACKAGING_UNDERSPECIFIED",
+        "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo.numberOfInnerPackagings",
+        "message": "Per-inner-packaging rules apply to hmt_un1219_pgii (via 173.4b, 173.150) but numberOfInnerPackagings is absent."
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}

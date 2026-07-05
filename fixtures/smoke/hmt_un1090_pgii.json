@@ -1,0 +1,33 @@
+{
+  "entryId": "hmt_un1090_pgii",
+  "symbolScope": [
+    "none"
+  ],
+  "properShippingName": "Acetone",
+  "psnItalicizedTerms": [],
+  "hazardClass": "3",
+  "forbidden": false,
+  "identificationNumber": "UN1090",
+  "packingGroup": "II",
+  "labelCodes": [
+    "3"
+  ],
+  "specialProvisions": [
+    "IB2",
+    "T4",
+    "TP1"
+  ],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Acetone"
+}

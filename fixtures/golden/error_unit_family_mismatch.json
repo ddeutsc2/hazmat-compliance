@@ -1,0 +1,71 @@
+{
+  "name": "error_unit_family_mismatch",
+  "endpoint": "validate",
+  "description": "Volume units for a solid-form entry (UN3077, derived_psn solid) → 400 UNIT_FAMILY_MISMATCH.",
+  "expectedStatus": 400,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN3077",
+              "properShippingName": "Environmentally hazardous substance, solid, n.o.s.",
+              "hazardClass": "class_9_miscellaneous",
+              "packingGroup": "III",
+              "subsidiaryClasses": [],
+              "transportMode": "ground",
+              "quantity": 1.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1,
+              "technicalName": "copper sulfate"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "input_error",
+    "errors": [
+      {
+        "code": "UNIT_FAMILY_MISMATCH",
+        "fieldPath": "packages[0].orderItemQuantities[0].hazmatInfo.quantityUnits",
+        "message": "Volume units ('l') for solid-form entry hmt_un3077_pgiii (Environmentally hazardous substance, solid, n.o.s.).",
+        "expected": "mass units",
+        "received": "l"
+      }
+    ],
+    "hmrEdition": "49CFR-2026-07-01"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "editionId": "49CFR-2026-07-01",
+  "sourceEcfrSnapshotDate": "2026-07-01",
+  "generatedAt": "2026-07-04T14:06:00Z",
+  "generator": "compiler.fetch_source",
+  "sources": {
+    "ecfr": {
+      "apiBase": "https://www.ecfr.gov/api/versioner/v1/full",
+      "title": 49,
+      "scope": "parts 170-180",
+      "files": [
+        {
+          "part": 171,
+          "file": "ecfr-title49-2026-07-01-part171.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=171",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:c9ee8ec0da824ef976ab6024e05e8eab69e7dd6cc0202a49cdd7a4313740b8ba",
+          "bytes": 240970
+        },
+        {
+          "part": 172,
+          "file": "ecfr-title49-2026-07-01-part172.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=172",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:d3f8e97fe5f2114f7773bb430c8a0ef854b3b4e48288cb8dd48d5657ba79fe8a",
+          "bytes": 3408272
+        },
+        {
+          "part": 173,
+          "file": "ecfr-title49-2026-07-01-part173.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=173",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:8636b25b30364d5f8fe0de08be300d6d47c819f1530191ff9e4b5400cefdea48",
+          "bytes": 2084695
+        },
+        {
+          "part": 174,
+          "file": "ecfr-title49-2026-07-01-part174.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=174",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:0501afafbc23989f6c0cc0681cb1421c4a2f68bc0ea948fc1931260ee8f06e16",
+          "bytes": 160809
+        },
+        {
+          "part": 175,
+          "file": "ecfr-title49-2026-07-01-part175.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=175",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:1ea77b8fbb15e00d573463969b3345e2b10c01013b430fec91d8ab56b537c9b0",
+          "bytes": 120350
+        },
+        {
+          "part": 176,
+          "file": "ecfr-title49-2026-07-01-part176.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=176",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:1fe454df918fda9f145933c9eaf810b7b9a4abf662fc2fa8e45394a3e5ccc4f3",
+          "bytes": 354799
+        },
+        {
+          "part": 177,
+          "file": "ecfr-title49-2026-07-01-part177.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=177",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:b6fa1b995af1cfec4f43756d44f80e833c27ce7b339bd703a455f3be65480fc5",
+          "bytes": 132851
+        },
+        {
+          "part": 178,
+          "file": "ecfr-title49-2026-07-01-part178.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=178",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:391945392d6644186a449f34677c74b9136bc1d31f780558500ef8d4d9e9446b",
+          "bytes": 1174764
+        },
+        {
+          "part": 179,
+          "file": "ecfr-title49-2026-07-01-part179.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=179",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:50e3ee6f1c623af46b27e175cfb64a1d1e74f6f1a18c09c8281e4c203eab2045",
+          "bytes": 345997
+        },
+        {
+          "part": 180,
+          "file": "ecfr-title49-2026-07-01-part180.xml",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-49.xml?part=180",
+          "retrievedAt": "2026-07-04T14:06:00Z",
+          "sha256": "sha256:9f5bb9856ba39c484cf42ab78c5a7aa7c04658769c95606b0831e5ef39efb958",
+          "bytes": 303076
+        }
+      ]
+    },
+    "govinfo": {
+      "status": "not_fetched",
+      "note": "Second independent source for verification layer 2 (dual-source cross-check, reference-data-schema \u00a710.2). Per DECISIONS D-0009, v1 compiles single-source (eCFR) and layer 2 is warning-only; supplying a govinfo snapshot later upgrades layer 2 to the designed blocking gate."
+    }
+  },
+  "partsRequested": [
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180
+  ],
+  "partsFetched": [
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180
+  ],
+  "partsMissing": [
+    170
+  ],
+  "partsErrored": [],
+  "totalBytes": 8326583
+}

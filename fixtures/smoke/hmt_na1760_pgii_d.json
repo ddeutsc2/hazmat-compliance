@@ -1,0 +1,29 @@
+{
+  "entryId": "hmt_na1760_pgii_d",
+  "symbolScope": [
+    "D"
+  ],
+  "properShippingName": "Chemical kit",
+  "psnItalicizedTerms": [],
+  "hazardClass": "8",
+  "forbidden": false,
+  "identificationNumber": "NA1760",
+  "packingGroup": "II",
+  "labelCodes": [
+    "8"
+  ],
+  "specialProvisions": [],
+  "packagingAuthorizations": {
+    "exceptions": "none",
+    "nonBulk": "none",
+    "bulk": "none"
+  },
+  "quantityLimits": {},
+  "physicalForm": "indeterminate",
+  "physicalFormProvenance": "indeterminate",
+  "isNos": false,
+  "requiresTechnicalName": false,
+  "preferOverEntries": [],
+  "materialTags": [],
+  "citation": "49 CFR §172.101, entry: Chemical kit"
+}
