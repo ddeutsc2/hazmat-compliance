@@ -64,7 +64,8 @@ class Candidate(CamelModel):
     classification_id: str
     hazmat_id: str
     proper_shipping_name: str
-    hazard_class: str
+    # None for Forbidden materials (no class in §172.101) and notRegulated outcomes
+    hazard_class: Optional[str] = None
     packing_group: Optional[str] = None
     subsidiary_classes: Optional[list[str]] = None
     confidence: float

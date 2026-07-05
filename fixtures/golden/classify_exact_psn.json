@@ -1,0 +1,32 @@
+{
+  "name": "classify_exact_psn",
+  "endpoint": "classify",
+  "description": "Exact proper-shipping-name match (E3) → matched, auto-confirmed.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "Isopropanol"
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_0234151708ab",
+        "hazmatId": "UN1219",
+        "properShippingName": "Isopropanol or Isopropyl alcohol",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.92,
+        "matchBasis": [
+          "exact proper shipping name match",
+          "synonym (psn_alternate_name): Isopropanol",
+          "partial token match (51% of PSN token weight)",
+          "trigram similarity 1.00 (fuzzy)"
+        ],
+        "requiresConfirmation": false
+      }
+    ],
+    "matchStatus": "matched",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

@@ -291,3 +291,46 @@ not_evaluated). A *declared* air mode is still evaluated for what IS encoded
 `AIR_EVALUATION_PARTIAL_V1` warning — necessary-but-not-sufficient, loud.
 International lanes skip rule evaluation entirely and warn
 (`INTERNATIONAL_REGIME_NOT_EVALUATED`) — no false 49 CFR assurance (contract §6.2).
+
+## D-0020 — Matcher precision guards beyond the doc's tier table
+
+**Milestone:** M5
+**Context:** The matcher doc fixes evidence tiers E1–E7 but leaves three
+precision holes discovered against the real corpus.
+**Decisions:**
+  1. **Single-significant-token entries cap at E7.** "Cotton" sharing one word
+     with "cotton t-shirt" is not a strong token match; E6 (0.68) requires ≥2
+     significant PSN tokens all present. Exact-PSN/synonym tiers still catch
+     single-word materials typed alone ("Acetone" → E3).
+  2. **`token_alias` seeds score at the fuzzy tier** (min(0.55, seed weight)),
+     not E5 — a bare "peroxide" hint must never combine with modifiers into an
+     auto-confirm.
+  3. **Generic " or "-fragments are not alternate names**: "Nicotine
+     hydrochloride, liquid or solution" must not index "solution" as a synonym
+     (it produced 0.91 false candidates). Curated stoplist in the compiler.
+
+## D-0021 — Concentration bands: only bands with a real lower bound decide family selection — ⚠ REVIEW FLAG
+
+**Milestone:** M5
+**Context:** Parsed PSN bands measure different things: the peroxide ladder's
+"more than 40% but not more than 60%" grades the primary substance, while
+UN3149's "with not more than X% peroxyacetic acid" caps a *secondary*
+constituent (min=0). Treating cap-qualifiers as deciding bands made a 3% H2O2
+query select UN3149 and blocked the not-regulated outcome.
+**Decision:** Family selection and the below-lowest-band → `notRegulated` path
+use only bands with min > 0; min=0 cap bands neither win selection nor set the
+regulatory floor. When notRegulated fires, family members whose only evidence is
+the family-name match are dropped with it. Band substance attribution (which
+constituent a band measures) is a phase-2 parser upgrade; flagged since a min>0
+band about a secondary constituent would still be treated as deciding.
+
+## D-0022 — Golden suite caught cross-process nondeterminism (set-order tiebreak)
+
+**Milestone:** M5
+**Context:** Token-index candidate ties were ordered by Python set iteration,
+which is hash-randomized per process. Single-process property tests passed;
+the frozen goldens failed on re-run — exactly the class of defect the
+executable-spec design exists to catch.
+**Decision:** All candidate orderings tie-break on entryId. CI-verified across
+multiple PYTHONHASHSEED values. Determinism claims for the matcher now mean
+cross-process, not just within-process.

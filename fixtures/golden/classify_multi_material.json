@@ -1,0 +1,35 @@
+{
+  "name": "classify_multi_material",
+  "endpoint": "classify",
+  "description": "Kit/bundle cues → multi_material_suspected, per-component candidates (never merges two materials into one entry).",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "cleaning kit: bleach + ammonia solution"
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_3ce6147234ba",
+        "hazmatId": "UN1791",
+        "properShippingName": "Hypochlorite solutions",
+        "hazardClass": "class_8_corrosive_material",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.8,
+        "matchBasis": [
+          "synonym (common_name): bleach"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "skinCorrosionTestData"
+          ],
+          "reason": "criteria_not_hint_resolvable"
+        }
+      }
+    ],
+    "matchStatus": "multi_material_suspected",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "classify_contract_example",
+  "endpoint": "classify",
+  "description": "Contract §4.1 example: CAS + common-name + concentration evidence → UN1219 auto-confirmed (matched); n.o.s. sibling demoted.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "70% isopropyl rubbing alcohol, 16oz bottles",
+    "productId": "SKU-123",
+    "hints": {
+      "physicalForm": "liquid",
+      "concentrationPercent": 70,
+      "casNumber": "67-63-0",
+      "flashPointCelsius": null
+    }
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_0234151708ab",
+        "hazmatId": "UN1219",
+        "properShippingName": "Isopropanol or Isopropyl alcohol",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.98,
+        "matchBasis": [
+          "CAS 67-63-0 exact match",
+          "synonym (common_name): rubbing alcohol",
+          "partial token match (64% of PSN token weight)",
+          "physical form 'liquid' consistent with entry"
+        ],
+        "requiresConfirmation": false
+      },
+      {
+        "classificationId": "cls_c93805e8b467",
+        "hazmatId": "UN1098",
+        "properShippingName": "Allyl alcohol",
+        "hazardClass": "class_6_1_toxic",
+        "packingGroup": "I",
+        "subsidiaryClasses": [
+          "3"
+        ],
+        "confidence": 0.4354,
+        "matchBasis": [
+          "partial token match (79% of PSN token weight)"
+        ],
+        "requiresConfirmation": true
+      },
+      {
+        "classificationId": "cls_cb492c8b5c41",
+        "hazmatId": "NA1987",
+        "properShippingName": "Denatured alcohol",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.3651,
+        "matchBasis": [
+          "partial token match (61% of PSN token weight)",
+          "physical form 'liquid' consistent with entry"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "flashPointCelsius",
+            "initialBoilingPointCelsius"
+          ],
+          "reason": "insufficient_hints"
+        }
+      },
+      {
+        "classificationId": "cls_54d265b42f37",
+        "hazmatId": "NA1987",
+        "properShippingName": "Denatured alcohol",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "III",
+        "subsidiaryClasses": [],
+        "confidence": 0.3651,
+        "matchBasis": [
+          "partial token match (61% of PSN token weight)",
+          "physical form 'liquid' consistent with entry"
+        ],
+        "requiresConfirmation": true,
+        "disambiguation": {
+          "missingHints": [
+            "flashPointCelsius",
+            "initialBoilingPointCelsius"
+          ],
+          "reason": "insufficient_hints"
+        }
+      }
+    ],
+    "matchStatus": "matched",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "classify_band_selects_entry",
+  "endpoint": "classify",
+  "description": "Concentration 50% falls in exactly one band → the UN2014 40–60% entry selected; family siblings dropped (matcher §6).",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "hydrogen peroxide solution",
+    "hints": {
+      "concentrationPercent": 50
+    }
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_a89d23989eb9",
+        "hazmatId": "UN2014",
+        "properShippingName": "Hydrogen peroxide, aqueous solutions with more than 40 percent but not more than 60 percent hydrogen peroxide (stabilized as necessary)",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.74,
+        "matchBasis": [
+          "synonym (token_alias): peroxide",
+          "banded-family name match: 'hydrogen peroxide'",
+          "physical form 'liquid' consistent with entry",
+          "concentration 50% within entry band (more than 40 percent but not more than 60 percent)"
+        ],
+        "requiresConfirmation": true
+      },
+      {
+        "classificationId": "cls_44fecffb6e29",
+        "hazmatId": "UN3149",
+        "properShippingName": "Hydrogen peroxide and peroxyacetic acid mixtures, stabilized with acids, water, and not more than 5 percent peroxyacetic acid",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.68,
+        "matchBasis": [
+          "banded-family name match: 'hydrogen peroxide'"
+        ],
+        "requiresConfirmation": true
+      }
+    ],
+    "matchStatus": "ambiguous",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

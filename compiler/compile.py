@@ -86,7 +86,8 @@ def compile_edition(date: str, source_dir: Path = DEFAULT_SOURCE,
     curated = load_curated()
     tag_counts = apply_material_tags(entries, curated["material_tag_rules"])
     forms_applied = apply_form_overrides(entries, curated["physical_form_overrides"])
-    synonyms, syn_stats = build_synonyms(entries, cross_refs, curated["synonyms_seed"])
+    synonyms, syn_stats = build_synonyms(entries, cross_refs, curated["synonyms_seed"],
+                                         curated.get("cas_numbers"))
     packaging_rules = curated["packaging_section_rules"] + \
         build_packaging_stubs(entries, curated["packaging_section_rules"])
 

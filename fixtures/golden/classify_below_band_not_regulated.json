@@ -1,0 +1,62 @@
+{
+  "name": "classify_below_band_not_regulated",
+  "endpoint": "classify",
+  "description": "3% peroxide is below the lowest regulated band (≥8%) → explicit notRegulated candidate, never silence (matcher §6/§7).",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "3% hydrogen peroxide first aid antiseptic",
+    "hints": {
+      "concentrationPercent": 3
+    }
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_44fecffb6e29",
+        "hazmatId": "UN3149",
+        "properShippingName": "Hydrogen peroxide and peroxyacetic acid mixtures, stabilized with acids, water, and not more than 5 percent peroxyacetic acid",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "II",
+        "subsidiaryClasses": [
+          "8"
+        ],
+        "confidence": 0.71,
+        "matchBasis": [
+          "banded-family name match: 'hydrogen peroxide'",
+          "concentration 3% within entry band (not more than 5 percent)"
+        ],
+        "requiresConfirmation": true
+      },
+      {
+        "classificationId": "cls_a3fbfb444ca3",
+        "hazmatId": "UN2984",
+        "properShippingName": "Hydrogen, peroxide, aqueous solutions with not less than 8 percent but less than 20 percent hydrogen peroxide (stabilized as necessary)",
+        "hazardClass": "class_5_1_oxidizer",
+        "packingGroup": "III",
+        "subsidiaryClasses": [],
+        "confidence": 0.68,
+        "matchBasis": [
+          "concentration 3% is below the lowest regulated band (≥8%) of this family — not regulated under this HMT family"
+        ],
+        "requiresConfirmation": true,
+        "notRegulated": true
+      },
+      {
+        "classificationId": "cls_4b658a662e3c",
+        "hazmatId": "UN3316",
+        "properShippingName": "First aid kit",
+        "hazardClass": "class_9_miscellaneous",
+        "packingGroup": null,
+        "subsidiaryClasses": [],
+        "confidence": 0.3927,
+        "matchBasis": [
+          "partial token match (71% of PSN token weight)"
+        ],
+        "requiresConfirmation": true
+      }
+    ],
+    "matchStatus": "ambiguous",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

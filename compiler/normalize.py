@@ -12,6 +12,7 @@ import re
 
 from compiler.parse_ecfr import RawHmtRow
 from compiler.schema import (
+    ConcentrationBand,
     HmtEntry,
     ModeQuantityLimit,
     PackagingAuthorizations,
@@ -42,6 +43,49 @@ _CLASS_ENUM = {
 _UNIT_TO_SI = {"l": ("l", 1.0), "ml": ("l", 0.001), "kg": ("kg", 1.0), "g": ("kg", 0.001)}
 _QTY_RE = re.compile(r"^([\d.]+)\s*([A-Za-z]+)$")
 _SECTION_TOKEN_RE = re.compile(r"^\d+[a-z]?$")
+
+# concentration-band qualifiers in PSN text (matcher §6). Ordered: two-bound
+# phrasings first so a single-bound pattern never truncates them.
+_PCT = r"([\d.]+)\s*(?:percent|%)"
+_BAND_PATTERNS: list[tuple[re.Pattern, str]] = [
+    (re.compile(rf"more than {_PCT} but not more than {_PCT}"), "excl_incl"),
+    (re.compile(rf"not less than {_PCT} but not more than {_PCT}"), "incl_incl"),
+    (re.compile(rf"not less than {_PCT} but less than {_PCT}"), "incl_excl"),
+    (re.compile(rf"at least {_PCT} but not more than {_PCT}"), "incl_incl"),
+    (re.compile(rf"not more than {_PCT}"), "zero_incl"),
+    (re.compile(rf"more than {_PCT}"), "excl_hundred"),
+    (re.compile(rf"less than {_PCT}"), "zero_excl"),
+    (re.compile(rf"at least {_PCT}"), "incl_hundred"),
+]
+
+
+def _parse_concentration_bands(psn: str):
+    """Parse the first concentration qualifier from a PSN → ConcentrationBand,
+    or None. Heuristic by design: unparsed prose simply yields no band (matcher
+    behavior degrades to per-entry candidates + disambiguation, never a guess).
+    """
+    low = psn.lower()
+    for rx, kind in _BAND_PATTERNS:
+        m = rx.search(low)
+        if not m:
+            continue
+        g = [float(x) for x in m.groups() if x is not None]
+        if kind == "excl_incl":
+            band = dict(min_percent=g[0], min_inclusive=False, max_percent=g[1], max_inclusive=True)
+        elif kind == "incl_incl":
+            band = dict(min_percent=g[0], min_inclusive=True, max_percent=g[1], max_inclusive=True)
+        elif kind == "incl_excl":
+            band = dict(min_percent=g[0], min_inclusive=True, max_percent=g[1], max_inclusive=False)
+        elif kind == "zero_incl":
+            band = dict(min_percent=0.0, min_inclusive=True, max_percent=g[0], max_inclusive=True)
+        elif kind == "excl_hundred":
+            band = dict(min_percent=g[0], min_inclusive=False, max_percent=100.0, max_inclusive=True)
+        elif kind == "zero_excl":
+            band = dict(min_percent=0.0, min_inclusive=True, max_percent=g[0], max_inclusive=False)
+        else:  # incl_hundred
+            band = dict(min_percent=g[0], min_inclusive=True, max_percent=100.0, max_inclusive=True)
+        return ConcentrationBand(**band, text_basis=m.group(0))
+    return None
 
 
 def _symbol_scope(raw_symbols: str) -> list[str]:
@@ -172,6 +216,8 @@ def normalize_row(raw: RawHmtRow, seq: int) -> HmtEntry:
         ),
         physical_form=form,
         physical_form_provenance=provenance,
+        concentration_bands=(
+            [band] if (band := _parse_concentration_bands(psn)) else None),
         is_nos=is_nos,
         requires_technical_name=is_g,
         citation=f"49 CFR §172.101, entry: {psn}",

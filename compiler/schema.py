@@ -55,12 +55,28 @@ class VesselStowage(CamelModel):
 
 
 class ConcentrationBand(CamelModel):
-    """Matcher §6 — banded entries (e.g. hydrogen peroxide families)."""
+    """Matcher §6 — banded entries (e.g. hydrogen peroxide families).
+
+    Inclusivity matters at boundaries: "more than 60" excludes 60; "not more
+    than 60" includes it. A concentration c is inside the band iff
+    (min < c or (min_inclusive and c == min)) and (c < max or (max_inclusive
+    and c == max)).
+    """
 
     min_percent: Optional[float] = None
     max_percent: Optional[float] = None
+    min_inclusive: bool = True
+    max_inclusive: bool = True
     packing_group: Optional[str] = None
     not_regulated: Optional[bool] = None
+    text_basis: Optional[str] = None
+
+    def contains(self, c: float) -> bool:
+        lo = self.min_percent if self.min_percent is not None else 0.0
+        hi = self.max_percent if self.max_percent is not None else 100.0
+        above = c > lo or (self.min_inclusive and c == lo)
+        below = c < hi or (self.max_inclusive and c == hi)
+        return above and below
 
 
 class HmtEntry(CamelModel):

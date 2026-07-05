@@ -1,0 +1,30 @@
+{
+  "name": "classify_un_explicit",
+  "endpoint": "classify",
+  "description": "Explicit UN number in text (E1, near-authoritative) → matched.",
+  "expectedStatus": 200,
+  "request": {
+    "materialDescription": "UN1090 acetone bulk drums"
+  },
+  "expected": {
+    "candidates": [
+      {
+        "classificationId": "cls_09aca781153f",
+        "hazmatId": "UN1090",
+        "properShippingName": "Acetone",
+        "hazardClass": "class_3_flammable_liquid",
+        "packingGroup": "II",
+        "subsidiaryClasses": [],
+        "confidence": 0.97,
+        "matchBasis": [
+          "identification number in text: UN1090",
+          "single-token PSN overlap (capped at fuzzy tier)"
+        ],
+        "requiresConfirmation": false
+      }
+    ],
+    "matchStatus": "matched",
+    "hmrEdition": "49CFR-2026-07-01",
+    "matcherVersion": "1.0.0"
+  }
+}

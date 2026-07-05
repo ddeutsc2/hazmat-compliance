@@ -1,0 +1,10 @@
+[
+  { "cas": "67-63-0", "target": { "identificationNumber": "UN1219" }, "substance": "isopropanol / isopropyl alcohol", "citation": "curated CAS mapping (schema §8: Appendix A lists + curated additions)", "encodingStatus": "encoded" },
+  { "cas": "67-64-1", "target": { "identificationNumber": "UN1090" }, "substance": "acetone", "citation": "curated CAS mapping", "encodingStatus": "encoded" },
+  { "cas": "64-17-5", "target": { "identificationNumber": "UN1170" }, "substance": "ethanol / ethyl alcohol", "citation": "curated CAS mapping", "encodingStatus": "encoded" },
+  { "cas": "7722-84-1", "target": { "identificationNumber": "UN2014" }, "substance": "hydrogen peroxide (aqueous; band selects entry)", "citation": "curated CAS mapping", "encodingStatus": "encoded" },
+  { "cas": "7647-01-0", "target": { "identificationNumber": "UN1789" }, "substance": "hydrochloric acid", "citation": "curated CAS mapping", "encodingStatus": "encoded" },
+  { "cas": "7664-93-9", "target": { "identificationNumber": "UN1830" }, "substance": "sulfuric acid (>51%)", "citation": "curated CAS mapping", "encodingStatus": "encoded" },
+  { "cas": "7726-95-6", "target": { "identificationNumber": "UN1744" }, "substance": "bromine", "citation": "curated CAS mapping", "encodingStatus": "encoded" },
+  { "cas": "7681-52-9", "target": { "identificationNumber": "UN1791" }, "substance": "sodium hypochlorite solution (bleach)", "citation": "curated CAS mapping", "encodingStatus": "encoded" }
+]
