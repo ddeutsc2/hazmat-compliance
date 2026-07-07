@@ -1,0 +1,247 @@
+{
+  "name": "validate_air_lq_not_authorized",
+  "endpoint": "validate",
+  "description": "UN2803 (Gallium) is excluded from LQ by aircraft per §173.27(f)(2)(i)(F); no UN-spec attestation → blocking AIR_LQ_NOT_AUTHORIZED; tier-5 attestation finding suppressed (root cause named).",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN2803",
+              "properShippingName": "Gallium",
+              "hazardClass": "class_8_corrosive_material",
+              "packingGroup": "III",
+              "subsidiaryClasses": [],
+              "transportMode": "cargo_aircraft_only",
+              "quantity": 0.4,
+              "quantityType": "net",
+              "quantityUnits": "kg",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 1,
+              "innerPackagingType": "plastic_jar"
+            }
+          }
+        ]
+      }
+    ],
+    "options": {
+      "includeEvaluationTrace": true
+    }
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:da8376bfda517b11d7d520cee9769f7cdac623bf1c2c8a55d5e34b104c029097",
+    "engineVersion": "1.1.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "AIR_LQ_NOT_AUTHORIZED",
+            "severity": "blocking",
+            "regulation": "49 CFR §173.27(f)(2)(i)(F)",
+            "message": "'Gallium' (UN2803) is not authorized for transport as a limited quantity by aircraft: Class 8 (corrosive) materials UN2794, UN2795, UN2803, UN2809, UN3028, UN3506. No UN-spec packaging is attested, so this package has no lawful air-transport basis.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Attest UN-spec packaging to ship fully regulated by air, or ship by ground.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_lq_not_authorized",
+              "appliesTo": {
+                "hazmatId": "UN2803",
+                "packingGroup": "III"
+              },
+              "sourceRecordId": "air_173_27_f2_lq",
+              "mode": "cargo_aircraft_only",
+              "basis": "§173.27(f)(2)(i)(F)"
+            },
+            "sourceBasis": "curated"
+          }
+        ],
+        "warnings": [
+          {
+            "code": "AIR_EVALUATION_PARTIAL_V1",
+            "severity": "warning",
+            "regulation": "49 CFR Part 175; §172.204(c)(3)",
+            "message": "Air-mode evaluation covers the HMT column 9A/9B limits and §173.27 (PG II performance bump, Tables 1–3 quantity limits, air LQ eligibility; pressure/closure/absorbent requirements surfaced as warnings). Not evaluated: Part 175 operator/acceptance duties, marking and labeling verification (incl. CARGO AIRCRAFT ONLY per §172.402(c)), the §172.204(c)(3) shipper certification statement, and kit/§173.230-referred entries. Findings remain necessary but not sufficient.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_scope_partial_v2",
+              "mode": "cargo_aircraft_only",
+              "encoded": [
+                "172.101 columns 9A/9B",
+                "173.27(a) performance bump",
+                "173.27(f) Tables 1-2",
+                "173.27(f)(2) + Table 3 (air LQ)",
+                "173.27(c)/(d)/(e) applicability warnings"
+              ],
+              "notEvaluated": [
+                "Part 175 operator/acceptance duties",
+                "marking and labeling verification",
+                "172.204(c)(3) certification statement",
+                "kit/173.230-referred entries"
+              ]
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.4 kg by even division across 1 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "reason": "UN2803: no limited-quantity exception section in HMT column 8A (173.154); air LQ (§173.27(f)(2)) additionally requires the ground LQ section to apply"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.4 kg exceeds 30 mkg EQ inner limit for PG III; §173.4 applies to domestic highway/rail only"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN2803",
+            "perUnit": {
+              "quantity": 0.4,
+              "units": "kg"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.4,
+              "units": "kg",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.4,
+              "units": "kg"
+            },
+            "totalInnerPackagings": 1
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "trace": [
+      {
+        "ruleId": "rule_not_forbidden",
+        "tier": "material",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "pass",
+        "recordsConsumed": [
+          "hmt_un2803_pgiii"
+        ]
+      },
+      {
+        "ruleId": "air_173_27_f2_lq",
+        "tier": "quantity",
+        "scope": {
+          "package": "pkg-001",
+          "item": "line-1"
+        },
+        "outcome": "violation",
+        "recordsConsumed": [
+          "air_173_27_f2_lq",
+          "hmt_un2803_pgiii"
+        ],
+        "findingCode": "AIR_LQ_NOT_AUTHORIZED"
+      },
+      {
+        "ruleId": "rule_lq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination"
+      },
+      {
+        "ruleId": "rule_eq_relief_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination",
+        "recordsConsumed": [
+          "psr_173_4_smallq"
+        ]
+      },
+      {
+        "ruleId": "rule_small_lithium_determination",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination"
+      },
+      {
+        "ruleId": "air_173_27_f2_lq",
+        "tier": "relief",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "determination",
+        "recordsConsumed": [
+          "air_173_27_f2_lq"
+        ]
+      },
+      {
+        "ruleId": "rule_attestation_check",
+        "tier": "packaging",
+        "scope": {
+          "package": "pkg-001"
+        },
+        "outcome": "suppressed",
+        "suppressedBy": "rule_lq_inner_limit"
+      }
+    ],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

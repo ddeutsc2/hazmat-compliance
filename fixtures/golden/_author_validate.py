@@ -34,7 +34,8 @@ PSN_PHOSPHORUS = "Phosphorus, white, under water"
 
 
 def item(line, hazmat_id, psn, hclass, pg, qty, units, *, inners=None, per_inner=None,
-         mode="ground", order_qty=1, cls_id=None, technical_name=None, product="SKU-X"):
+         mode="ground", order_qty=1, cls_id=None, technical_name=None, product="SKU-X",
+         inner_type=None):
     info = {
         "category": "defined", "hazmatId": hazmat_id, "properShippingName": psn,
         "hazardClass": hclass, "packingGroup": pg, "subsidiaryClasses": [],
@@ -49,6 +50,8 @@ def item(line, hazmat_id, psn, hclass, pg, qty, units, *, inners=None, per_inner
         info["classificationId"] = cls_id
     if technical_name is not None:
         info["technicalName"] = technical_name
+    if inner_type is not None:
+        info["innerPackagingType"] = inner_type
     return {"orderItemReferenceIdentifier": line, "productId": product,
             "quantity": order_qty, "hazmat": True, "hazmatInfo": info}
 
@@ -287,6 +290,61 @@ def scenarios(bundle) -> list[dict]:
                           item("line-2", "UN2014", PSN_PEROXIDE_40_60,
                                "class_5_1_oxidizer", "II", 0.5, "l", inners=2)])],
                 trace=True))
+
+    # --- §173.27 air rules (engine 1.1.0, D-0023..D-0026) ------------------------
+    add("validate_air_inner_limit_exceeded",
+        "Fully-regulated cargo-air package (UN-spec attested): 15 L glass inners of "
+        "UN1219 exceed the 5 L §173.27(f) Table 2 cap for the ≤60 L 9B bracket → "
+        "blocking AIR_INNER_QUANTITY_EXCEEDED.",
+        request([package([item("line-1", "UN1219", "Isopropanol",
+                               "class_3_flammable_liquid", "II", 30.0, "l", inners=2,
+                               mode="cargo_aircraft_only", inner_type="glass_bottle")],
+                         attest=True, cert="4G/Y25/S/26/USA/+AB123")]))
+
+    add("validate_air_inner_limit_material_dependent",
+        "Same lane with 8 L inners and no recognizable innerPackagingType: exceeds "
+        "the glass/fiber column (5 L) but not metal/plastic (10 L) → graded warning "
+        "AIR_INNER_LIMIT_MATERIAL_DEPENDENT, never over-blocks (D-0024).",
+        request([package([item("line-1", "UN1219", "Isopropanol",
+                               "class_3_flammable_liquid", "II", 16.0, "l", inners=2,
+                               mode="cargo_aircraft_only")],
+                         attest=True, cert="4G/Y25/S/26/USA/+AB123")]))
+
+    add("validate_air_lq_happy_path",
+        "Passenger-air LQ: 0.4 L plastic inners of UN1219 within §173.150(b) and "
+        "§173.27(f)(2) Table 3 (0.5 L inner / 1 L outer) → LQ eligible with "
+        "LQ_air_Y_mark; §173.27(c)/(d) capability warnings remain.",
+        request([package([item("line-1", "UN1219", "Isopropanol",
+                               "class_3_flammable_liquid", "II", 0.8, "l", inners=2,
+                               mode="passenger_and_cargo_aircraft",
+                               inner_type="plastic_bottle")])]))
+
+    add("validate_air_lq_inner_quantity_exceeded",
+        "LQ-relying passenger-air package: 0.9 L inner exceeds the 0.5 L Table 3 "
+        "PG II Class 3 inner limit → blocking AIR_LQ_INNER_QUANTITY_EXCEEDED "
+        "(D-0016 semantics extended to air).",
+        request([package([item("line-1", "UN1219", "Isopropanol",
+                               "class_3_flammable_liquid", "II", 0.9, "l", inners=1,
+                               per_inner=0.9, mode="passenger_and_cargo_aircraft",
+                               inner_type="plastic_bottle")])]))
+
+    add("validate_air_lq_not_authorized",
+        "UN2803 (Gallium) is excluded from LQ by aircraft per §173.27(f)(2)(i)(F); "
+        "no UN-spec attestation → blocking AIR_LQ_NOT_AUTHORIZED; tier-5 attestation "
+        "finding suppressed (root cause named).",
+        request([package([item("line-1", "UN2803", "Gallium",
+                               "class_8_corrosive_material", "III", 0.4, "kg", inners=1,
+                               mode="cargo_aircraft_only", inner_type="plastic_jar")])],
+                trace=True))
+
+    add("validate_air_performance_bump",
+        "PG III Class 8 liquid by cargo air with a Z-level UN marking: §173.27(a) "
+        "requires PG II performance for PG III with Class 8 risk → blocking "
+        "PACKAGING_PERFORMANCE_LEVEL_INSUFFICIENT citing §173.27(a).",
+        request([package([item("line-1", "UN1789", "Hydrochloric acid",
+                               "class_8_corrosive_material", "III", 1.0, "l", inners=2,
+                               mode="cargo_aircraft_only", inner_type="plastic_bottle")],
+                         attest=True, cert="4G/Z25/S/26/USA/+AB123")]))
 
     # --- suppression / symbols / misc -------------------------------------------
     add("validate_suppression_cascade",

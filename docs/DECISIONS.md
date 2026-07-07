@@ -334,3 +334,73 @@ executable-spec design exists to catch.
 **Decision:** All candidate orderings tie-break on entryId. CI-verified across
 multiple PYTHONHASHSEED values. Determinism claims for the matcher now mean
 cross-process, not just within-process.
+
+## D-0023 — §173.27 air rules encoded from the pinned source; engine 1.1.0 — ⚠ REVIEW FLAG
+
+**Milestone:** post-M6 (customer feedback: `AIR_EVALUATION_PARTIAL_V1`)
+**Context:** A customer whose process flow adheres to 49 CFR for air (not IATA)
+needs air packaging and air LQ evaluation. §173.27 and Part 175 are in the
+pinned 2026-07-01 snapshots (`fixtures/source/part173/175`).
+**Decision (David, full-encode option):** encode §173.27 into a new curated
+table `data/curated/air_transport_rules.json` + evaluators in `engine/air.py`:
+  - **(a)** PG III with primary/subsidiary 4.1/4.2/4.3/5.1/8 → PG II performance
+    level required by air (applied in the tier-5 cert-code check).
+  - **(b)** already encoded (9A/9B forbidden + numeric limits, v1.0).
+  - **(c)/(d)/(e)** pressure, closures, absorbent: applicability computed;
+    capability not attestable in the v1 request schema → targeted warning
+    `AIR_PACKAGING_REQUIREMENT_NOT_ATTESTABLE` (loud, never a silent pass).
+  - **(f) Tables 1/2** per-inner caps for fully-regulated (attested) combination
+    packagings, bracketed by the item's 9A/9B limit; >220 L / >200 kg carve-out.
+  - **(f)(2) + Table 3** air LQ: eligibility list (A)-(G), inner/outer limits
+    with subsidiary-risk and UN-id overrides, 30 kg gross, `LQ_air_Y_mark`.
+    Air LQ = ground-section LQ (col 8A) AND §173.27(f)(2); the tier-3
+    determination is overlaid for declared air modes. Blocking thresholds
+    follow D-0016 (fire only when the package depends on the relief).
+  - Kit/§173.230-referred rows (Class 2, 5.2, UN3316/3269/3476-3479, ID8000)
+    are `evaluable:false`/`referTo` → `AIR_LQ_SECTION_REFERRED` warning.
+  - `AIR_EVALUATION_PARTIAL_V1` **code kept** (consumer stability), message and
+    details updated (`air_scope_partial_v2`): remaining gaps are Part 175
+    operator/acceptance duties, marking/labeling verification, §172.204(c)(3)
+    certification, and referred sections. D-0019 mode-map behavior unchanged.
+**Review flag:** the Table 1/2/3 transcription
+(`data/curated/air_transport_rules.json`) needs David's cell-by-cell review
+against ecfr.gov, like the D-0013 segregation review. Golden suite regenerated
+under engine 1.1.0 (all digests shift); behavioral diffs are confined to
+air-mode scenarios + the reworded performance-level message.
+
+## D-0024 — Unknown inner-packaging material: graded enforcement, not most-restrictive
+
+**Milestone:** post-M6
+**Context:** Tables 1/2/3 split inner limits by material (glass/earthenware/
+fiber vs metal/plastic). `innerPackagingType` is free text and often absent.
+**Decision (David):** when the material family is unknown, exceeding the
+*permissive* (metal/plastic) column is blocking; exceeding only the *strict*
+column emits `AIR_INNER_LIMIT_MATERIAL_DEPENDENT` /
+`AIR_LQ_INNER_LIMIT_MATERIAL_DEPENDENT` warnings asking for a recognizable
+material. Unlike D-0017 (forced binary matrix cell), a graded option exists
+here, and over-blocking legal shipments was judged worse than a loud warning.
+The air-LQ *determination* uses the permissive column in the same case, with
+the warning as the guard.
+
+## D-0025 — innerPackagingType → material-column mapping is a curated keyword heuristic
+
+**Milestone:** post-M6
+**Context:** the request field is free text ("glass_bottle", "plastic jar").
+**Decision:** `engine.air.inner_material_family` maps by substring cues
+(glass/earthenware/ceramic/porcelain/fiber → strict column; metal/steel/
+aluminum/tin/plastic/poly/HDPE/LDPE/PET → permissive). Unrecognized → unknown
+(D-0024 graded path). Class 9 rows that split metal vs plastic (30 L vs 40 L)
+conservatively use the lower value at the family level; the exact split is
+retained in the record (`metalPlasticDetail`) for a future finer mapping.
+
+## D-0026 — Air-LQ mixed solid+liquid outer totals are not computed — ⚠ REVIEW FLAG
+
+**Milestone:** post-M6
+**Context:** §173.27(f)(2)(i): for mixed-content LQ packages the combined max
+net quantity "must be calculated in kilograms" across represented classes.
+Counting liquid litres as kilograms is a unit-bridging interpretation the
+implementer won't make silently (working-agreement #3).
+**Decision:** packages mixing solid and liquid LQ air contents emit
+`AIR_LQ_MIXED_CONTENTS_NOT_EVALUATED` (warning, manual review) instead of a
+computed total. Single-family aggregates are enforced per Table 3. If David
+confirms the 1 L ≡ 1 kg reading, this upgrades to a computed check.

@@ -45,6 +45,9 @@ class ResolvedItem:
     declared_per_unit: float
     technical_name: Optional[str]
     transport_mode: str
+    # free-text innerPackagingType, mapped to a §173.27 material column by
+    # engine.air.inner_material_family (D-0025)
+    inner_packaging_type: Optional[str] = None
 
 
 @dataclass
@@ -288,6 +291,7 @@ def run_phase0(request: ValidateRequest, bundle: EditionBundle,
                 declared_per_unit=info.quantity,
                 technical_name=info.technical_name,
                 transport_mode=info.transport_mode,
+                inner_packaging_type=info.inner_packaging_type,
             ))
 
         if len(modes_seen) > 1:

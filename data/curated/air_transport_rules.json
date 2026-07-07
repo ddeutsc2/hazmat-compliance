@@ -1,0 +1,202 @@
+[
+  {
+    "ruleId": "air_173_27_a_pg2_performance",
+    "kind": "performance_requirement",
+    "citation": "49 CFR §173.27(a)",
+    "appliesTo": {
+      "packingGroup": "III",
+      "hazardClassesPrimaryOrSubsidiary": ["4.1", "4.2", "4.3", "5.1", "8"]
+    },
+    "effect": { "requiredPerformanceLevel": "II" },
+    "textBasis": "§173.27(a): a packaging containing a Packing Group III material with a primary or subsidiary risk of Division 4.1, 4.2, 4.3, 5.1, or Class 8 must meet the Packing Group II performance level when offered for transportation by aircraft.",
+    "encodingStatus": "encoded",
+    "sourceBasis": "curated",
+    "notes": "Excepted for materials not subject to subpart E performance packaging requirements — engine applies only when a UN certification code is attested (the fully-regulated path)."
+  },
+  {
+    "ruleId": "air_173_27_c_pressure",
+    "kind": "capability_requirement",
+    "citation": "49 CFR §173.27(c)",
+    "appliesTo": {
+      "physicalForms": ["liquid"],
+      "excludeIdentificationNumbers": ["UN3082"]
+    },
+    "requirement": {
+      "summary": "Packagings for which retention of liquid is a basic function must withstand without leakage the greater of: 95 kPa gauge (75 kPa for liquids in PG III of Class 3 or Division 6.1) or the §173.27(c)(2)(ii) vapor-pressure-derived pressure.",
+      "minGaugePressureKpa": 95,
+      "reduced": { "kpa": 75, "when": "liquids in Packing Group III of Class 3 or Division 6.1" }
+    },
+    "attestable": false,
+    "encodingStatus": "applicability_only",
+    "sourceBasis": "curated",
+    "notes": "Applicability is computed; capability cannot be verified from the request schema (no pressure-test attestation field in v1). §173.27(c)(3)(i) supplementary-packaging alternative noted in finding remediation."
+  },
+  {
+    "ruleId": "air_173_27_d_closures",
+    "kind": "capability_requirement",
+    "citation": "49 CFR §173.27(d)",
+    "appliesTo": { "physicalForms": ["liquid"], "combinationPackagingOnly": true },
+    "requirement": {
+      "summary": "Inner packaging closures of combination packages containing liquids must be held securely, tightly and effectively in place by secondary means. PG I liquids: secondary closure mandatory and packed per §173.27(e). PG II/III: leakproof liner or bag acceptable where a secondary closure is impracticable."
+    },
+    "attestable": false,
+    "encodingStatus": "applicability_only",
+    "sourceBasis": "curated"
+  },
+  {
+    "ruleId": "air_173_27_e_absorbent",
+    "kind": "capability_requirement",
+    "citation": "49 CFR §173.27(e)",
+    "appliesTo": {
+      "packingGroup": "I",
+      "physicalForms": ["liquid"],
+      "hazardClassRoots": ["3", "4", "8", "5.1", "6.1"],
+      "innerPackagingMaterials": ["glass", "earthenware", "plastic", "metal"]
+    },
+    "requirement": {
+      "summary": "PG I liquids of Classes 3, 4, or 8, or Divisions 5.1 or 6.1 in combination packagings with glass, earthenware, plastic, or metal inner packagings must be packed in a rigid, leakproof receptacle or intermediate packaging with absorbent material sufficient to absorb the entire contents; absorbent must not react dangerously with the liquid (§§173.24, 173.24a)."
+    },
+    "attestable": false,
+    "encodingStatus": "applicability_only",
+    "sourceBasis": "curated"
+  },
+  {
+    "ruleId": "air_173_27_f_t1_passenger",
+    "kind": "air_inner_limit_table",
+    "citation": "49 CFR §173.27(f), Table 1",
+    "mode": "passenger_and_cargo_aircraft",
+    "hmtColumn": "9A",
+    "noInnerLimitAbove": { "liquid": { "quantity": 220, "unit": "l" }, "solid": { "quantity": 200, "unit": "kg" } },
+    "brackets": {
+      "liquid": [
+        { "maxPackageQty": 0.5, "unit": "l", "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "textBasis": "Not greater than 0.5 L → 0.5 L / 0.5 L" },
+        { "maxPackageQty": 1, "unit": "l", "glassEarthenwareFiber": 0.5, "metalPlastic": 1, "textBasis": "Greater than 0.5 L, not greater than 1 L → 0.5 L / 1 L" },
+        { "maxPackageQty": 5, "unit": "l", "glassEarthenwareFiber": 1, "metalPlastic": 5, "textBasis": "Greater than 1 L, not greater than 5 L → 1 L / 5 L" },
+        { "maxPackageQty": 60, "unit": "l", "glassEarthenwareFiber": 2.5, "metalPlastic": 10, "textBasis": "Greater than 5 L, not greater than 60 L → 2.5 L / 10 L" },
+        { "maxPackageQty": 220, "unit": "l", "glassEarthenwareFiber": 5, "metalPlastic": 25, "textBasis": "Greater than 60 L, not greater than 220 L → 5 L / 25 L" }
+      ],
+      "solid": [
+        { "maxPackageQty": 5, "unit": "kg", "glassEarthenwareFiber": 0.5, "metalPlastic": 1, "textBasis": "Not greater than 5 kg → 0.5 kg / 1 kg" },
+        { "maxPackageQty": 25, "unit": "kg", "glassEarthenwareFiber": 1, "metalPlastic": 2.5, "textBasis": "Greater than 5 kg, not greater than 25 kg → 1 kg / 2.5 kg" },
+        { "maxPackageQty": 200, "unit": "kg", "glassEarthenwareFiber": 5, "metalPlastic": 10, "textBasis": "Greater than 25 kg, not greater than 200 kg → 5 kg / 10 kg" }
+      ]
+    },
+    "class9Overrides": {
+      "liquid": {
+        "identificationNumbers": ["UN1941", "UN1990", "UN2315", "UN3082", "UN3151", "UN3334"],
+        "unit": "l", "glassEarthenwareFiber": 10, "metalPlastic": 30,
+        "metalPlasticDetail": { "plastic": 30, "metal": 40 },
+        "textBasis": "Class 9 row: 10 L / Plastic: 30 L; Metal: 40 L. metalPlastic conservatively uses the plastic (lower) value when the specific material is not distinguishable."
+      },
+      "solid": {
+        "identificationNumbers": ["UN1841", "UN1931", "UN2071", "UN2216", "UN2590", "UN2969", "UN3077", "UN3152", "UN3335", "UN3432"],
+        "unit": "kg", "glassEarthenwareFiber": 10, "metalPlastic": 50,
+        "glassEarthenwareFiberDetail": { "glassOrEarthenware": 10, "fiber": 50 },
+        "textBasis": "Class 9 row: Glass or earthenware: 10 kg; Fiber: 50 kg / 50 kg. glassEarthenwareFiber conservatively uses the glass/earthenware (lower) value when the specific material is not distinguishable."
+      }
+    },
+    "encodingStatus": "encoded",
+    "sourceBasis": "curated",
+    "notes": "Transcribed from the 2026-07-01 pinned Part 173 source. Applies to combination packagings on the fully-regulated air path; LQ packages use Table 3 (air_173_27_f2_lq)."
+  },
+  {
+    "ruleId": "air_173_27_f_t2_cargo",
+    "kind": "air_inner_limit_table",
+    "citation": "49 CFR §173.27(f), Table 2",
+    "mode": "cargo_aircraft_only",
+    "hmtColumn": "9B",
+    "noInnerLimitAbove": { "liquid": { "quantity": 220, "unit": "l" }, "solid": { "quantity": 200, "unit": "kg" } },
+    "brackets": {
+      "liquid": [
+        { "maxPackageQty": 2.5, "unit": "l", "glassEarthenwareFiber": 1, "metalPlastic": 1, "textBasis": "Not greater than 2.5 L → 1 L / 1 L" },
+        { "maxPackageQty": 30, "unit": "l", "glassEarthenwareFiber": 2.5, "metalPlastic": 2.5, "textBasis": "Greater than 2.5 L, not greater than 30 L → 2.5 L / 2.5 L" },
+        { "maxPackageQty": 60, "unit": "l", "glassEarthenwareFiber": 5, "metalPlastic": 10, "textBasis": "Greater than 30 L, not greater than 60 L → 5 L / 10 L" },
+        { "maxPackageQty": 220, "unit": "l", "glassEarthenwareFiber": 5, "metalPlastic": 25, "textBasis": "Greater than 60 L, not greater than 220 L → 5 L / 25 L" }
+      ],
+      "solid": [
+        { "maxPackageQty": 15, "unit": "kg", "glassEarthenwareFiber": 1, "metalPlastic": 2.5, "textBasis": "Not greater than 15 kg → 1 kg / 2.5 kg" },
+        { "maxPackageQty": 50, "unit": "kg", "glassEarthenwareFiber": 2.5, "metalPlastic": 5, "textBasis": "Greater than 15 kg, not greater than 50 kg → 2.5 kg / 5 kg" },
+        { "maxPackageQty": 200, "unit": "kg", "glassEarthenwareFiber": 5, "metalPlastic": 10, "textBasis": "Greater than 50 kg, not greater than 200 kg → 5 kg / 10 kg" }
+      ]
+    },
+    "class9Overrides": {
+      "liquid": {
+        "identificationNumbers": ["UN1941", "UN1990", "UN2315", "UN3082", "UN3151", "UN3334"],
+        "unit": "l", "glassEarthenwareFiber": 10, "metalPlastic": 30,
+        "metalPlasticDetail": { "plastic": 30, "metal": 40 },
+        "textBasis": "Class 9 row: 10 L / Plastic: 30 L; Metal: 40 L."
+      },
+      "solid": {
+        "identificationNumbers": ["UN1841", "UN1931", "UN2071", "UN2216", "UN2590", "UN2969", "UN3077", "UN3152", "UN3335", "UN3432"],
+        "unit": "kg", "glassEarthenwareFiber": 10, "metalPlastic": 50,
+        "glassEarthenwareFiberDetail": { "glassOrEarthenware": 10, "fiber": 50 },
+        "textBasis": "Class 9 row: Glass or earthenware: 10 kg; Fiber: 50 kg / 50 kg."
+      }
+    },
+    "encodingStatus": "encoded",
+    "sourceBasis": "curated"
+  },
+  {
+    "ruleId": "air_173_27_f2_lq",
+    "kind": "air_limited_quantity",
+    "citation": "49 CFR §173.27(f)(2), Table 3",
+    "requiresPassengerAircraftAuthorization": true,
+    "markingRequired": "LQ_air_Y_mark",
+    "markingCitation": "49 CFR §172.315",
+    "packageConstraints": {
+      "grossWeightMax": { "quantity": 30, "unit": "kg" },
+      "outerPackagingRequirement": "strong_outer_packaging",
+      "combinationPackagingRequired": true
+    },
+    "notAuthorized": [
+      { "basis": "(f)(2)(i)(A)", "packingGroups": ["I"], "textBasis": "Those in Packing Group I" },
+      { "basis": "(f)(2)(i)(B)", "hazardClassRoots": ["1"], "textBasis": "Class 1 (explosive) material (see §173.63(b) for exceptions provided to certain articles of Division 1.4S)", "exceptionsReferTo": "173.63(b)" },
+      { "basis": "(f)(2)(i)(B)", "hazardClassRoots": ["7"], "textBasis": "Class 7 (radioactive) material (see §§173.421–173.425 for exceptions)", "exceptionsReferTo": "173.421-173.425" },
+      { "basis": "(f)(2)(i)(C)", "divisions": ["2.1"], "exceptIdentificationNumbers": ["UN1950", "UN2037"], "exceptCondition": "no_subsidiary_risk", "textBasis": "Division 2.1 (flammable gas) except Aerosols (UN1950) and Receptacles, small (UN2037) without subsidiary risk" },
+      { "basis": "(f)(2)(i)(C)", "divisions": ["2.3"], "textBasis": "Division 2.3 (toxic gas)" },
+      { "basis": "(f)(2)(i)(D)", "divisions": ["4.1"], "selfReactiveOnly": true, "identificationNumbers": ["UN2555", "UN2556", "UN2557", "UN2907"], "textBasis": "Division 4.1 (self-reactive and UN2555, UN2556, UN2557, or UN2907)" },
+      { "basis": "(f)(2)(i)(D)", "divisions": ["4.2"], "primaryOrSubsidiary": true, "textBasis": "Division 4.2 (spontaneously combustible) (primary or subsidiary risk)" },
+      { "basis": "(f)(2)(i)(D)", "divisions": ["4.3"], "physicalForms": ["liquid"], "textBasis": "Division 4.3 (dangerous when wet) (liquids)" },
+      { "basis": "(f)(2)(i)(E)", "divisions": ["5.2"], "exceptIdentificationNumbers": ["UN3316", "UN3269"], "textBasis": "Division 5.2 (organic peroxide) except when contained in a Chemical or First aid kit (UN3316) or Polyester resin kit (UN3269) (Types D, E and F non-temperature controlled only)" },
+      { "basis": "(f)(2)(i)(F)", "identificationNumbers": ["UN2794", "UN2795", "UN2803", "UN2809", "UN3028", "UN3506"], "textBasis": "Class 8 (corrosive) materials UN2794, UN2795, UN2803, UN2809, UN3028, UN3506" },
+      { "basis": "(f)(2)(i)(G)", "hazardClassRoots": ["9"], "exceptIdentificationNumbers": ["UN1941", "UN1990", "UN2071", "UN3077", "UN3082", "UN3316", "UN3334", "UN3335", "ID8000"], "textBasis": "All Class 9 (miscellaneous) materials except for UN1941, UN1990, UN2071, UN3077, UN3082, UN3316, UN3334, UN3335, and ID8000" }
+    ],
+    "capabilityCaveats": [
+      "(f)(2)(iv): secondary means of closure required for all liquids in inner packagings; intermediate leakproof containment (e.g. liner) where impracticable",
+      "(f)(2)(v): package must pass a 1.2 m drop test without damage affecting safety or leakage from inners",
+      "(f)(2)(vi): package must withstand a 24-hour top-load force equivalent to a 3 m stack",
+      "(f)(2)(vii): except UN3082, inner packagings containing liquids must pass the §173.27(c) pressure differential test"
+    ],
+    "table3": [
+      { "rowId": "t3_class1", "hazardClassRoot": "1", "authorized": false, "note": "Forbidden. See §173.63(b) for exceptions provided to certain articles of Division 1.4S.", "exceptionsReferTo": "173.63(b)" },
+      { "rowId": "t3_class2", "hazardClassRoot": "2", "evaluable": false, "outerMax": { "quantity": 30, "unit": "kg", "basis": "gross" }, "referTo": "173.230", "note": "Authorized materials: Aerosols (UN1950) in Divisions 2.1 and 2.2, Receptacles, small (UN2037) in Divisions 2.1 and 2.2 without subsidiary risk, and Fuel cell cartridges (UN3478, UN3479), see §173.230." },
+      { "rowId": "t3_3_ii", "hazardClass": "3", "form": "liquid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "l" }, "outerMax": { "quantity": 1, "unit": "l", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["8"], "quantity": 0.5, "textBasis": "corrosive subsidiary risk (e.g., UN2924, UN3286) is 0.5L" }], "innerIdOverrides": [{ "identificationNumbers": ["UN3269"], "quantity": 1.0, "referTo": "173.165" }] },
+      { "rowId": "t3_3_iii", "hazardClass": "3", "form": "liquid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 2.5, "metalPlastic": 5.0, "unit": "l" }, "innerOverrides": [{ "ifSubsidiaryAny": ["8", "6.1"], "glassEarthenwareFiber": 1, "metalPlastic": 1, "textBasis": "Corrosive subsidiary risk (e.g., UN2924) or toxic (e.g., UN1992) is 1L" }], "outerMax": { "quantity": 10, "unit": "l", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["8"], "quantity": 1, "textBasis": "corrosive subsidiary risk is 1L" }, { "ifSubsidiaryAny": ["6.1"], "quantity": 2, "textBasis": "toxic subsidiary risk (e.g., UN1992) is 2L" }], "innerIdOverrides": [{ "identificationNumbers": ["UN3269"], "quantity": 1.0, "referTo": "173.165" }] },
+      { "rowId": "t3_41_ii", "hazardClass": "4.1", "form": "solid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "kg" }, "outerMax": { "quantity": 5, "unit": "kg", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["6.1"], "quantity": 1, "textBasis": "toxic subsidiary risk (e.g., UN3179) is 1 kg" }], "note": "does not include self-reactive material (not authorized per (f)(2)(i)(D))" },
+      { "rowId": "t3_41_iii", "hazardClass": "4.1", "form": "solid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 1, "metalPlastic": 1, "unit": "kg" }, "outerMax": { "quantity": 10, "unit": "kg", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["8"], "quantity": 5, "textBasis": "corrosive subsidiary risk (e.g., UN3180) is 5 kg" }] },
+      { "rowId": "t3_42", "hazardClass": "4.2", "authorized": false, "note": "Forbidden (primary or subsidiary)." },
+      { "rowId": "t3_43_ii", "hazardClass": "4.3", "form": "solid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "kg" }, "outerMax": { "quantity": 5, "unit": "kg", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["6.1"], "quantity": 1, "textBasis": "toxic subsidiary risk (e.g., UN3134) is 1 kg" }], "note": "solid material only; PG I solids and all liquids Forbidden. Fuel cell cartridges (UN3476) see §173.230." },
+      { "rowId": "t3_43_iii", "hazardClass": "4.3", "form": "solid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 1, "metalPlastic": 1, "unit": "kg" }, "outerMax": { "quantity": 10, "unit": "kg", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["8", "4.1", "3"], "quantity": 5, "textBasis": "corrosive or flammable subsidiary risk (e.g., UN3131 or UN3132, respectively) is 5 kg" }] },
+      { "rowId": "t3_51_liq_ii", "hazardClass": "5.1", "form": "liquid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.1, "metalPlastic": 0.1, "unit": "l" }, "outerMax": { "quantity": 0.5, "unit": "l", "basis": "net" } },
+      { "rowId": "t3_51_liq_iii", "hazardClass": "5.1", "form": "liquid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "l" }, "outerMax": { "quantity": 1.0, "unit": "l", "basis": "net" } },
+      { "rowId": "t3_51_sol_ii", "hazardClass": "5.1", "form": "solid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "kg" }, "outerMax": { "quantity": 2.5, "unit": "kg", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["6.1"], "quantity": 1, "textBasis": "toxic subsidiary risk (e.g., UN3087) is 1 kg" }] },
+      { "rowId": "t3_51_sol_iii", "hazardClass": "5.1", "form": "solid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 1.0, "metalPlastic": 1.0, "unit": "kg" }, "outerMax": { "quantity": 10, "unit": "kg", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["8"], "quantity": 1, "textBasis": "corrosive subsidiary risk (e.g., UN3085) is 1 kg" }] },
+      { "rowId": "t3_52_liq", "hazardClass": "5.2", "form": "liquid", "evaluable": false, "inner": { "glassEarthenwareFiber": 0.03, "metalPlastic": 0.03, "unit": "l" }, "outerMax": { "quantity": 1, "unit": "kg", "basis": "net" }, "referTo": "173.161, 173.165", "note": "Types D, E and F authorized only as part of UN3316 or UN3269 kits." },
+      { "rowId": "t3_52_sol", "hazardClass": "5.2", "form": "solid", "evaluable": false, "inner": { "glassEarthenwareFiber": 0.1, "metalPlastic": 0.1, "unit": "kg" }, "outerMax": { "quantity": 1, "unit": "kg", "basis": "net" }, "referTo": "173.161, 173.165", "note": "Solid activators of Types D, E and F limited to 100 g per inner for UN3316 and UN3269." },
+      { "rowId": "t3_61_liq_ii", "hazardClass": "6.1", "form": "liquid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.1, "metalPlastic": 0.1, "unit": "l" }, "outerMax": { "quantity": 1.0, "unit": "l", "basis": "net" }, "outerOverrides": [{ "ifSubsidiaryAny": ["8"], "quantity": 0.5, "textBasis": "corrosive subsidiary risk (e.g., UN3289) is 0.5L" }] },
+      { "rowId": "t3_61_liq_iii", "hazardClass": "6.1", "form": "liquid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "l" }, "outerMax": { "quantity": 2.0, "unit": "l", "basis": "net" } },
+      { "rowId": "t3_61_sol_ii", "hazardClass": "6.1", "form": "solid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "kg" }, "outerMax": { "quantity": 1.0, "unit": "kg", "basis": "net" } },
+      { "rowId": "t3_61_sol_iii", "hazardClass": "6.1", "form": "solid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 1.0, "metalPlastic": 1.0, "unit": "kg" }, "outerMax": { "quantity": 10, "unit": "kg", "basis": "net" } },
+      { "rowId": "t3_class7", "hazardClassRoot": "7", "authorized": false, "note": "Forbidden. See §§173.421–173.425 for exceptions.", "exceptionsReferTo": "173.421-173.425" },
+      { "rowId": "t3_8_liq_ii", "hazardClass": "8", "form": "liquid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.1, "metalPlastic": 0.1, "unit": "l" }, "outerMax": { "quantity": 0.5, "unit": "l", "basis": "net" }, "note": "Fuel cell cartridges containing corrosive substances (UN3477) see §173.230." },
+      { "rowId": "t3_8_liq_iii", "hazardClass": "8", "form": "liquid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "l" }, "outerMax": { "quantity": 1.0, "unit": "l", "basis": "net" } },
+      { "rowId": "t3_8_sol_ii", "hazardClass": "8", "form": "solid", "packingGroup": "II", "inner": { "glassEarthenwareFiber": 0.5, "metalPlastic": 0.5, "unit": "kg" }, "outerMax": { "quantity": 5.0, "unit": "kg", "basis": "net" }, "outerIdOverrides": [{ "identificationNumbers": ["UN2430"], "quantity": 1.0, "textBasis": "Maximum net quantity per outer package for UN2430 is 1.0 kg" }], "note": "UN2794, UN2795, UN2803, UN2809, UN3028 not authorized (encoded in notAuthorized (F))." },
+      { "rowId": "t3_8_sol_iii", "hazardClass": "8", "form": "solid", "packingGroup": "III", "inner": { "glassEarthenwareFiber": 1.0, "metalPlastic": 1.0, "unit": "kg" }, "outerMax": { "quantity": 5.0, "unit": "kg", "basis": "net" } },
+      { "rowId": "t3_9_liq", "hazardClassRoot": "9", "form": "liquid", "innerIdMap": [{ "identificationNumbers": ["UN3316"], "quantity": 0.03, "unit": "l", "referTo": "173.161" }, { "identificationNumbers": ["UN1941", "UN1990", "UN3082", "UN3334"], "quantity": 5.0, "unit": "l" }], "outerMax": { "quantity": 30, "unit": "kg", "basis": "gross" }, "outerIdOverrides": [{ "identificationNumbers": ["UN3316"], "quantity": 1.0, "unit": "kg", "basis": "net" }], "note": "ID8000 Consumer commodity per §173.167; UN3316 per §173.161." },
+      { "rowId": "t3_9_sol", "hazardClassRoot": "9", "form": "solid", "innerIdMap": [{ "identificationNumbers": ["UN3316"], "quantity": 0.1, "unit": "kg", "referTo": "173.161" }, { "identificationNumbers": ["UN2071", "UN3077", "UN3335"], "quantity": 5.0, "unit": "kg" }], "outerMax": { "quantity": 30, "unit": "kg", "basis": "gross" }, "outerIdOverrides": [{ "identificationNumbers": ["UN3316"], "quantity": 1.0, "unit": "kg", "basis": "net" }] }
+    ],
+    "encodingStatus": "partial",
+    "sourceBasis": "curated",
+    "notes": "Transcribed from the 2026-07-01 pinned Part 173 source (§173.27(f)(2) + Table 3). Kit- and §173.230-referred rows (Class 2, 5.2, UN3316/UN3269/UN3476/UN3477/UN3478/UN3479, ID8000) carry evaluable:false / referTo and surface as warnings, never silently pass. Mixed solid+liquid outer-package totals ('calculated in kilograms') are not computed in v1 — see DECISIONS D-0026. Subsidiary-risk qualifiers are matched against HMT column 6 label codes beyond the primary. PENDING cell-by-cell review against ecfr.gov (layer-4 style), like D-0013."
+  }
+]

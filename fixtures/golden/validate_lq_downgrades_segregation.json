@@ -80,8 +80,8 @@
   "expected": {
     "status": "compliant_with_warnings",
     "validationId": null,
-    "validationDigest": "sha256:edf4601b9fb77e773ebc29314fde711a8f48a00ba5a211552f82491a9facc7de",
-    "engineVersion": "1.0.0",
+    "validationDigest": "sha256:b1ca3fef06ce0eab69cb7a7a7c33f4eaf620a4bbc0324c7dbd88f090ae71212d",
+    "engineVersion": "1.1.0",
     "hmrEdition": "49CFR-2026-07-01",
     "evaluatedAt": "2026-07-04T00:00:00Z",
     "regime": "US_DOMESTIC_49CFR",

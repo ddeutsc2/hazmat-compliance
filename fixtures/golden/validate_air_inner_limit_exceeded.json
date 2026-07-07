@@ -1,0 +1,249 @@
+{
+  "name": "validate_air_inner_limit_exceeded",
+  "endpoint": "validate",
+  "description": "Fully-regulated cargo-air package (UN-spec attested): 15 L glass inners of UN1219 exceed the 5 L §173.27(f) Table 2 cap for the ≤60 L 9B bracket → blocking AIR_INNER_QUANTITY_EXCEEDED.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "cargo_aircraft_only",
+              "quantity": 30.0,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2,
+              "innerPackagingType": "glass_bottle"
+            }
+          }
+        ],
+        "attestations": {
+          "unSpecPackaging": true,
+          "packagingCertificationCode": "4G/Y25/S/26/USA/+AB123"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "non_compliant",
+    "validationId": null,
+    "validationDigest": "sha256:3ee1b6c0348c00a7117a2f1f935378f4ac334311fdc758f3aa8e3a4e2581ce16",
+    "engineVersion": "1.1.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "non_compliant",
+        "violations": [
+          {
+            "code": "AIR_INNER_QUANTITY_EXCEEDED",
+            "severity": "blocking",
+            "regulation": "49 CFR §173.27(f), Table 2",
+            "message": "Per-inner-packaging quantity 15 l of UN1219 exceeds the 5 l 49 CFR §173.27(f), Table 2 inner-packaging limit for glass/earthenware/fiber inners by cargo aircraft only.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "remediation": "Use smaller inner packagings or ship by ground.",
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_per_inner_max",
+              "limit": {
+                "quantity": 5.0,
+                "unit": "l"
+              },
+              "observed": {
+                "quantity": 15.0,
+                "unit": "l",
+                "derivation": "derived_even_split"
+              },
+              "excess": {
+                "quantity": 10.0,
+                "unit": "l"
+              },
+              "appliesTo": {
+                "hazmatId": "UN1219",
+                "packingGroup": "II",
+                "scope": "per_inner_packaging"
+              },
+              "sourceRecordId": "air_173_27_f_t2_cargo",
+              "mode": "cargo_aircraft_only",
+              "innerPackagingMaterialFamily": "glass_earthenware_fiber",
+              "textBasis": "Greater than 30 L, not greater than 60 L → 5 L / 10 L"
+            },
+            "sourceBasis": "curated"
+          }
+        ],
+        "warnings": [
+          {
+            "code": "PACKAGING_SECTION_NOT_EVALUATED",
+            "severity": "warning",
+            "regulation": "49 CFR §173.202",
+            "message": "Authorized non-bulk packaging combinations under §173.202 are not encoded in this engine version; inner/outer combination validity was not checked.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "not_encoded",
+              "sourceRecordId": "psr_173_202_stub",
+              "sections": [
+                "173.202"
+              ]
+            }
+          },
+          {
+            "code": "AIR_PACKAGING_REQUIREMENT_NOT_ATTESTABLE",
+            "severity": "warning",
+            "regulation": "49 CFR §173.27(c)",
+            "message": "49 CFR §173.27(c) applies to this package by cargo aircraft only: Packagings for which retention of liquid is a basic function must withstand without leakage the greater of: 95 kPa gauge (75 kPa for liquids in PG III of Class 3 or Division 6.1) or the §173.27(c)(2)(ii) vapor-pressure-derived pressure. Compliance cannot be verified from the request (no attestation field in v1); confirm before tendering.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_capability_not_attestable",
+              "sourceRecordId": "air_173_27_c_pressure",
+              "mode": "cargo_aircraft_only",
+              "requirement": {
+                "summary": "Packagings for which retention of liquid is a basic function must withstand without leakage the greater of: 95 kPa gauge (75 kPa for liquids in PG III of Class 3 or Division 6.1) or the §173.27(c)(2)(ii) vapor-pressure-derived pressure.",
+                "minGaugePressureKpa": 95,
+                "reduced": {
+                  "kpa": 75,
+                  "when": "liquids in Packing Group III of Class 3 or Division 6.1"
+                }
+              }
+            },
+            "sourceBasis": "curated"
+          },
+          {
+            "code": "AIR_PACKAGING_REQUIREMENT_NOT_ATTESTABLE",
+            "severity": "warning",
+            "regulation": "49 CFR §173.27(d)",
+            "message": "49 CFR §173.27(d) applies to this package by cargo aircraft only: Inner packaging closures of combination packages containing liquids must be held securely, tightly and effectively in place by secondary means. PG I liquids: secondary closure mandatory and packed per §173.27(e). PG II/III: leakproof liner or bag acceptable where a secondary closure is impracticable. Compliance cannot be verified from the request (no attestation field in v1); confirm before tendering.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_capability_not_attestable",
+              "sourceRecordId": "air_173_27_d_closures",
+              "mode": "cargo_aircraft_only",
+              "requirement": {
+                "summary": "Inner packaging closures of combination packages containing liquids must be held securely, tightly and effectively in place by secondary means. PG I liquids: secondary closure mandatory and packed per §173.27(e). PG II/III: leakproof liner or bag acceptable where a secondary closure is impracticable."
+              }
+            },
+            "sourceBasis": "curated"
+          },
+          {
+            "code": "AIR_EVALUATION_PARTIAL_V1",
+            "severity": "warning",
+            "regulation": "49 CFR Part 175; §172.204(c)(3)",
+            "message": "Air-mode evaluation covers the HMT column 9A/9B limits and §173.27 (PG II performance bump, Tables 1–3 quantity limits, air LQ eligibility; pressure/closure/absorbent requirements surfaced as warnings). Not evaluated: Part 175 operator/acceptance duties, marking and labeling verification (incl. CARGO AIRCRAFT ONLY per §172.402(c)), the §172.204(c)(3) shipper certification statement, and kit/§173.230-referred entries. Findings remain necessary but not sufficient.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_scope_partial_v2",
+              "mode": "cargo_aircraft_only",
+              "encoded": [
+                "172.101 columns 9A/9B",
+                "173.27(a) performance bump",
+                "173.27(f) Tables 1-2",
+                "173.27(f)(2) + Table 3 (air LQ)",
+                "173.27(c)/(d)/(e) applicability warnings"
+              ],
+              "notEvaluated": [
+                "Part 175 operator/acceptance duties",
+                "marking and labeling verification",
+                "172.204(c)(3) certification statement",
+                "kit/173.230-referred entries"
+              ]
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 15.0 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.150(b)",
+            "reason": "line-1: per-inner 15 l exceeds 1 l (49 CFR §173.150(b)); air LQ (§173.27(f)(2)) additionally requires the ground LQ section to apply"
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 15 l exceeds 30 ml EQ inner limit for PG II; §173.4 applies to domestic highway/rail only"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 30.0,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 15.0,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 30.0,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

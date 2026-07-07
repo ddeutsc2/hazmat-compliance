@@ -59,8 +59,8 @@
   "expected": {
     "status": "compliant_with_warnings",
     "validationId": null,
-    "validationDigest": "sha256:872c79d0724d550cb390a04562bb65548337c0197961a6536afa0f814ae6b820",
-    "engineVersion": "1.0.0",
+    "validationDigest": "sha256:210a052ac9affb6ccd9bffa4913614908e5b58eeb66dca53639b397b63c19406",
+    "engineVersion": "1.1.0",
     "hmrEdition": "49CFR-2026-07-01",
     "evaluatedAt": "2026-07-04T00:00:00Z",
     "regime": "US_DOMESTIC_49CFR",

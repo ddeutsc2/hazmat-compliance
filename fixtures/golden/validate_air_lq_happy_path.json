@@ -1,0 +1,199 @@
+{
+  "name": "validate_air_lq_happy_path",
+  "endpoint": "validate",
+  "description": "Passenger-air LQ: 0.4 L plastic inners of UN1219 within §173.150(b) and §173.27(f)(2) Table 3 (0.5 L inner / 1 L outer) → LQ eligible with LQ_air_Y_mark; §173.27(c)/(d) capability warnings remain.",
+  "expectedStatus": 200,
+  "request": {
+    "shipFromAddress": {
+      "countryCode": "US",
+      "state": "OH",
+      "postalCode": "43004"
+    },
+    "destinationAddress": {
+      "countryCode": "US",
+      "state": "TN",
+      "postalCode": "37122"
+    },
+    "evaluateAllModes": false,
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "packagingType": {
+          "packagingMaterial": "box",
+          "packagingWeight": {
+            "weightUnit": "lb",
+            "weight": 1.0
+          }
+        },
+        "totalWeight": {
+          "weightUnit": "lb",
+          "weight": 11.5
+        },
+        "orderItemQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "productId": "SKU-X",
+            "quantity": 1,
+            "hazmat": true,
+            "hazmatInfo": {
+              "category": "defined",
+              "hazmatId": "UN1219",
+              "properShippingName": "Isopropanol",
+              "hazardClass": "class_3_flammable_liquid",
+              "packingGroup": "II",
+              "subsidiaryClasses": [],
+              "transportMode": "passenger_and_cargo_aircraft",
+              "quantity": 0.8,
+              "quantityType": "net",
+              "quantityUnits": "l",
+              "containerType": "fiberboard_box",
+              "numberOfInnerPackagings": 2,
+              "innerPackagingType": "plastic_bottle"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "status": "compliant_with_warnings",
+    "validationId": null,
+    "validationDigest": "sha256:04de9089f2fd7731cf12d4b32f5f852e07237cdbe79b19a95dd98d9c78e78e62",
+    "engineVersion": "1.1.0",
+    "hmrEdition": "49CFR-2026-07-01",
+    "evaluatedAt": "2026-07-04T00:00:00Z",
+    "regime": "US_DOMESTIC_49CFR",
+    "packages": [
+      {
+        "packageReferenceIdentifier": "pkg-001",
+        "status": "compliant_with_warnings",
+        "violations": [],
+        "warnings": [
+          {
+            "code": "AIR_PACKAGING_REQUIREMENT_NOT_ATTESTABLE",
+            "severity": "warning",
+            "regulation": "49 CFR §173.27(c)",
+            "message": "49 CFR §173.27(c) applies to this package by passenger and cargo aircraft: Packagings for which retention of liquid is a basic function must withstand without leakage the greater of: 95 kPa gauge (75 kPa for liquids in PG III of Class 3 or Division 6.1) or the §173.27(c)(2)(ii) vapor-pressure-derived pressure. Compliance cannot be verified from the request (no attestation field in v1); confirm before tendering.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_capability_not_attestable",
+              "sourceRecordId": "air_173_27_c_pressure",
+              "mode": "passenger_and_cargo_aircraft",
+              "requirement": {
+                "summary": "Packagings for which retention of liquid is a basic function must withstand without leakage the greater of: 95 kPa gauge (75 kPa for liquids in PG III of Class 3 or Division 6.1) or the §173.27(c)(2)(ii) vapor-pressure-derived pressure.",
+                "minGaugePressureKpa": 95,
+                "reduced": {
+                  "kpa": 75,
+                  "when": "liquids in Packing Group III of Class 3 or Division 6.1"
+                }
+              }
+            },
+            "sourceBasis": "curated"
+          },
+          {
+            "code": "AIR_PACKAGING_REQUIREMENT_NOT_ATTESTABLE",
+            "severity": "warning",
+            "regulation": "49 CFR §173.27(d)",
+            "message": "49 CFR §173.27(d) applies to this package by passenger and cargo aircraft: Inner packaging closures of combination packages containing liquids must be held securely, tightly and effectively in place by secondary means. PG I liquids: secondary closure mandatory and packed per §173.27(e). PG II/III: leakproof liner or bag acceptable where a secondary closure is impracticable. Compliance cannot be verified from the request (no attestation field in v1); confirm before tendering.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_capability_not_attestable",
+              "sourceRecordId": "air_173_27_d_closures",
+              "mode": "passenger_and_cargo_aircraft",
+              "requirement": {
+                "summary": "Inner packaging closures of combination packages containing liquids must be held securely, tightly and effectively in place by secondary means. PG I liquids: secondary closure mandatory and packed per §173.27(e). PG II/III: leakproof liner or bag acceptable where a secondary closure is impracticable."
+              }
+            },
+            "sourceBasis": "curated"
+          },
+          {
+            "code": "AIR_EVALUATION_PARTIAL_V1",
+            "severity": "warning",
+            "regulation": "49 CFR Part 175; §172.204(c)(3)",
+            "message": "Air-mode evaluation covers the HMT column 9A/9B limits and §173.27 (PG II performance bump, Tables 1–3 quantity limits, air LQ eligibility; pressure/closure/absorbent requirements surfaced as warnings). Not evaluated: Part 175 operator/acceptance duties, marking and labeling verification (incl. CARGO AIRCRAFT ONLY per §172.402(c)), the §172.204(c)(3) shipper certification statement, and kit/§173.230-referred entries. Findings remain necessary but not sufficient.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_scope_partial_v2",
+              "mode": "passenger_and_cargo_aircraft",
+              "encoded": [
+                "172.101 columns 9A/9B",
+                "173.27(a) performance bump",
+                "173.27(f) Tables 1-2",
+                "173.27(f)(2) + Table 3 (air LQ)",
+                "173.27(c)/(d)/(e) applicability warnings"
+              ],
+              "notEvaluated": [
+                "Part 175 operator/acceptance duties",
+                "marking and labeling verification",
+                "172.204(c)(3) certification statement",
+                "kit/173.230-referred entries"
+              ]
+            }
+          }
+        ],
+        "infos": [
+          {
+            "code": "INNER_QUANTITY_DERIVED_EVEN_SPLIT",
+            "severity": "info",
+            "message": "Per-inner-packaging quantity for line-1 derived as 0.4 l by even division across 2 inner packagings."
+          }
+        ],
+        "reliefDeterminations": {
+          "limitedQuantity": {
+            "eligible": true,
+            "basis": "49 CFR §173.150(b) + 49 CFR §173.27(f)(2) Table 3",
+            "constraintsSatisfied": [
+              "per-inner ≤ 1 l for PG II Class 3",
+              "package gross ≤ 30 kg",
+              "air per-inner ≤ 0.5 l (Table 3, t3_3_ii)",
+              "air outer ≤ 1 l (Table 3, t3_3_ii)"
+            ],
+            "markingRequired": "LQ_air_Y_mark",
+            "modeRestrictions": [
+              "passenger_and_cargo_aircraft"
+            ]
+          },
+          "exceptedQuantity": {
+            "eligible": false,
+            "basis": "49 CFR §173.4",
+            "reason": "Per-inner quantity 0.4 l exceeds 30 ml EQ inner limit for PG II; §173.4 applies to domestic highway/rail only"
+          },
+          "smallLithiumBattery": {
+            "applicable": false
+          }
+        },
+        "derivedQuantities": [
+          {
+            "orderItemReferenceIdentifier": "line-1",
+            "hazmatId": "UN1219",
+            "perUnit": {
+              "quantity": 0.8,
+              "units": "l"
+            },
+            "perInnerPackaging": {
+              "quantity": 0.4,
+              "units": "l",
+              "derived": true
+            },
+            "lineAggregate": {
+              "quantity": 0.8,
+              "units": "l"
+            },
+            "totalInnerPackagings": 2
+          }
+        ]
+      }
+    ],
+    "crossPackageNotes": [],
+    "disclaimer": "Decision-support output. The shipper of record retains responsibility for hazardous materials compliance under 49 CFR 171.2."
+  }
+}

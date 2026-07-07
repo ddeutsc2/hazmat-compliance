@@ -61,8 +61,8 @@
   "expected": {
     "status": "non_compliant",
     "validationId": null,
-    "validationDigest": "sha256:e67beb25d7a33905b98c3037e1ecbd18f9d38deed54c263559a29bd578118c84",
-    "engineVersion": "1.0.0",
+    "validationDigest": "sha256:b3a2cda813ccdf0e9840a77bfecbeb49171cda9fb081432c08867cfc3b2ce54a",
+    "engineVersion": "1.1.0",
     "hmrEdition": "49CFR-2026-07-01",
     "evaluatedAt": "2026-07-04T00:00:00Z",
     "regime": "US_DOMESTIC_49CFR",
@@ -75,7 +75,7 @@
             "code": "PACKAGING_PERFORMANCE_LEVEL_INSUFFICIENT",
             "severity": "blocking",
             "regulation": "49 CFR §178.503(a)(3)",
-            "message": "Attested packaging performance level 'Y' is not authorized for Packing Group I contents (requires X).",
+            "message": "Attested packaging performance level 'Y' is not authorized for contents requiring Packing Group I performance (requires X).",
             "itemsInvolved": [
               "line-1"
             ],
@@ -87,7 +87,8 @@
                 "packingGroup": "I"
               },
               "required": "X",
-              "attested": "Y"
+              "attested": "Y",
+              "airPerformanceBumpApplied": false
             }
           }
         ],

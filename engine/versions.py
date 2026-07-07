@@ -5,7 +5,7 @@ pipeline; `ID_SCHEME_VERSION` the classificationId hash recipe. All three feed
 response envelopes and/or the classificationId hash (contract §4.3 + matcher §8).
 """
 
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"
 MATCHER_VERSION = "1.0.0"
 ID_SCHEME_VERSION = 1
 

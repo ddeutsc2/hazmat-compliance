@@ -54,6 +54,7 @@ class EditionBundle:
     special_provisions: dict[str, dict]
     pg_criteria: dict[str, dict]                # hazardClass → record
     synonyms: list[dict]
+    air_rules: dict[str, dict] = field(default_factory=dict)  # §173.27 records (ruleId → record)
 
     @property
     def id_scheme_version(self) -> int:
@@ -92,6 +93,22 @@ def _conformance(bundle: EditionBundle) -> None:
     bad = [r["matrixId"] for r in bundle.segregation.records if r["value"] not in legend]
     if bad:
         raise BundleIntegrityError(f"segregation values outside legend: {bad[:5]}")
+    # air-transport rules: unique ids, closed kind set, Table 3 rows well-formed
+    _AIR_KINDS = {"performance_requirement", "capability_requirement",
+                  "air_inner_limit_table", "air_limited_quantity"}
+    bad_kinds = [r["ruleId"] for r in bundle.air_rules.values()
+                 if r.get("kind") not in _AIR_KINDS]
+    if bad_kinds:
+        raise BundleIntegrityError(f"air_transport_rules with unknown kind: {bad_kinds[:5]}")
+    for r in bundle.air_rules.values():
+        if r.get("kind") == "air_limited_quantity":
+            malformed = [row.get("rowId") for row in r.get("table3", [])
+                         if row.get("authorized") is not False
+                         and not (row.get("inner") or row.get("innerIdMap")
+                                  or row.get("evaluable") is False or row.get("referTo"))]
+            if malformed:
+                raise BundleIntegrityError(
+                    f"air Table 3 rows neither evaluable nor referred: {malformed[:5]}")
     # chemical-incompatibility selectors resolve
     tags = {t for e in bundle.entries for t in e.material_tags}
     for rec in bundle.chemical_incompatibility:
@@ -140,6 +157,8 @@ def load_bundle(edition_dir: str | Path) -> EditionBundle:
         special_provisions={r["spCode"]: r for r in table("special_provisions")},
         pg_criteria={r["hazardClass"]: r for r in table("pg_assignment_criteria")},
         synonyms=table("synonyms"),
+        air_rules={r["ruleId"]: r for r in table("air_transport_rules")}
+        if "air_transport_rules" in manifest["tables"] else {},
     )
     _conformance(bundle)
     return bundle

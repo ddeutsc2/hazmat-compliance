@@ -691,7 +691,10 @@ def tier4_segregation(rp: ResolvedPackage, ev: PackageEvaluation, bundle: Editio
 _PERF_LEVEL_OK = {"X": {"I", "II", "III"}, "Y": {"II", "III"}, "Z": {"III"}}
 
 
-def tier5_packaging(rp: ResolvedPackage, ev: PackageEvaluation, bundle: EditionBundle) -> None:
+def tier5_packaging(rp: ResolvedPackage, ev: PackageEvaluation, bundle: EditionBundle,
+                    mode: str = "ground") -> None:
+    from engine.air import required_performance_pg  # lazy: air imports this module
+
     active = _active_items(rp, ev)
     if not active:
         return
@@ -709,7 +712,10 @@ def tier5_packaging(rp: ResolvedPackage, ev: PackageEvaluation, bundle: EditionB
         # fully-regulated shipment requires UN-spec packaging (col 8B sections);
         # suppressed when a quantity-threshold root cause already explains it
         lq_threshold_failed = any(
-            t.get("findingCode") in ("LQ_INNER_QUANTITY_EXCEEDED", "LQ_GROSS_WEIGHT_EXCEEDED")
+            t.get("findingCode") in ("LQ_INNER_QUANTITY_EXCEEDED", "LQ_GROSS_WEIGHT_EXCEEDED",
+                                     "AIR_LQ_NOT_AUTHORIZED", "AIR_LQ_INNER_QUANTITY_EXCEEDED",
+                                     "AIR_LQ_OUTER_QUANTITY_EXCEEDED",
+                                     "AIR_LQ_GROSS_WEIGHT_EXCEEDED")
             for t in ev.trace)
         if lq_threshold_failed:
             ev.record("rule_attestation_check", "packaging", scope, "suppressed",
@@ -757,20 +763,34 @@ def tier5_packaging(rp: ResolvedPackage, ev: PackageEvaluation, bundle: EditionB
             ev.record("rule_cert_code_syntax", "packaging", scope, "warning",
                       finding_code="PACKAGING_CERT_CODE_INVALID")
         else:
-            worst_pg = min((i.entry.packing_group for i in active if i.entry.packing_group),
-                           key=lambda p: {"I": 0, "II": 1, "III": 2}[p], default=None)
+            # required performance PG per item; §173.27(a) bumps PG III with
+            # primary/subsidiary 4.1/4.2/4.3/5.1/8 to PG II performance by air
+            required: dict[str, list] = {}
+            for i in active:
+                req = required_performance_pg(i, bundle, mode)
+                if req:
+                    required.setdefault(req, []).append(i)
+            worst_pg = min(required, key=lambda p: {"I": 0, "II": 1, "III": 2}[p],
+                           default=None) if required else None
             if worst_pg and worst_pg not in _PERF_LEVEL_OK[perf]:
+                bumped = [i for i in required[worst_pg] if i.entry.packing_group != worst_pg]
                 ev.finding("blocking",
                     code="PACKAGING_PERFORMANCE_LEVEL_INSUFFICIENT",
-                    regulation="49 CFR §178.503(a)(3)",
+                    regulation="49 CFR §178.503(a)(3)" +
+                               ("; §173.27(a)" if bumped else ""),
                     message=(f"Attested packaging performance level '{perf}' is not authorized "
-                             f"for Packing Group {worst_pg} contents (requires "
-                             f"{'X' if worst_pg == 'I' else 'X or Y'})."),
-                    itemsInvolved=[i.line_id for i in active if i.entry.packing_group == worst_pg],
+                             f"for contents requiring Packing Group {worst_pg} performance "
+                             f"(requires {'X' if worst_pg == 'I' else 'X or Y'})."
+                             + (f" §173.27(a): PG III materials with a primary or subsidiary "
+                                f"risk of Division 4.1, 4.2, 4.3, 5.1, or Class 8 must meet "
+                                f"the PG II performance level by aircraft."
+                                if bumped else "")),
+                    itemsInvolved=[i.line_id for i in required[worst_pg]],
                     remediation="Use packaging certified to the required performance level.",
                     details={"constraint": "performance_level_vs_pg",
                              "required": "X" if worst_pg == "I" else "X_or_Y",
                              "attested": perf,
+                             "airPerformanceBumpApplied": bool(bumped),
                              "appliesTo": {"packingGroup": worst_pg}})
                 ev.record("rule_performance_level", "packaging", scope, "violation",
                           finding_code="PACKAGING_PERFORMANCE_LEVEL_INSUFFICIENT")

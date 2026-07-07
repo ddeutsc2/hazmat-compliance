@@ -13,6 +13,12 @@ import hashlib
 import json
 from typing import Optional
 
+from engine.air import (
+    air_capability_warnings,
+    air_inner_limit_checks,
+    air_lq_checks,
+    air_lq_determination,
+)
 from engine.bundle import EditionBundle
 from engine.phase0 import EvaluationContext, ResolvedPackage, run_phase0
 from engine.tiers import (
@@ -44,18 +50,36 @@ def _evaluate_package(rp: ResolvedPackage, bundle: EditionBundle, mode: str,
     ev = PackageEvaluation()
     tier1_material(rp, ev, bundle, mode, regime)     # 1 material
     tier2_quantity(rp, ev, bundle, mode)             # 2 quantity
+    if mode in AIR_MODES:                            # 2a §173.27(f) quantity rules
+        air_inner_limit_checks(rp, ev, bundle, mode)   # Tables 1/2 (fully regulated)
+        air_lq_checks(rp, ev, bundle, mode)            # (f)(2) + Table 3 (LQ-relying)
     tier3_relief(rp, ev, bundle, mode)               # 3 relief (determinations)
+    if mode in AIR_MODES:                            # 3a air overlay on LQ determination
+        air_lq_determination(rp, ev, bundle, mode)
     tier4_segregation(rp, ev, bundle)                # 4 segregation (consumes 3)
-    tier5_packaging(rp, ev, bundle)                  # 5 packaging
+    tier5_packaging(rp, ev, bundle, mode)            # 5 packaging (incl. §173.27(a) bump)
     if mode in AIR_MODES:
+        air_capability_warnings(rp, ev, bundle, mode)  # §173.27(c)/(d)/(e)
         ev.finding("warning",
             code="AIR_EVALUATION_PARTIAL_V1",
-            regulation="49 CFR Part 175",
-            message=("Air-mode evaluation in v1 covers the HMT column 9A/9B limits only; "
-                     "air packaging and air LQ rules (§173.27, Part 175) are not encoded. "
-                     "Findings for this mode are necessary but not sufficient."),
+            regulation="49 CFR Part 175; §172.204(c)(3)",
+            message=("Air-mode evaluation covers the HMT column 9A/9B limits and §173.27 "
+                     "(PG II performance bump, Tables 1–3 quantity limits, air LQ "
+                     "eligibility; pressure/closure/absorbent requirements surfaced as "
+                     "warnings). Not evaluated: Part 175 operator/acceptance duties, "
+                     "marking and labeling verification (incl. CARGO AIRCRAFT ONLY per "
+                     "§172.402(c)), the §172.204(c)(3) shipper certification statement, "
+                     "and kit/§173.230-referred entries. Findings remain necessary but "
+                     "not sufficient."),
             itemsInvolved=[i.line_id for i in rp.items],
-            details={"constraint": "air_scope_partial_v1", "mode": mode})
+            details={"constraint": "air_scope_partial_v2", "mode": mode,
+                     "encoded": ["172.101 columns 9A/9B", "173.27(a) performance bump",
+                                 "173.27(f) Tables 1-2", "173.27(f)(2) + Table 3 (air LQ)",
+                                 "173.27(c)/(d)/(e) applicability warnings"],
+                     "notEvaluated": ["Part 175 operator/acceptance duties",
+                                      "marking and labeling verification",
+                                      "172.204(c)(3) certification statement",
+                                      "kit/173.230-referred entries"]})
     return ev
 
 

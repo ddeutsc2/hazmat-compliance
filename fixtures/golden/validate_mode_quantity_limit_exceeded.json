@@ -61,8 +61,8 @@
   "expected": {
     "status": "non_compliant",
     "validationId": null,
-    "validationDigest": "sha256:ad478068dad3e42f0e19caabb4b1d00047836918f9cc8eca55a5ebc3042bbf53",
-    "engineVersion": "1.0.0",
+    "validationDigest": "sha256:c1f8b0abff0b4a2b3c47d04571fcb09b77ee29322985b4e9e3835037aa7c2475",
+    "engineVersion": "1.1.0",
     "hmrEdition": "49CFR-2026-07-01",
     "evaluatedAt": "2026-07-04T00:00:00Z",
     "regime": "US_DOMESTIC_49CFR",
@@ -108,17 +108,90 @@
         ],
         "warnings": [
           {
-            "code": "AIR_EVALUATION_PARTIAL_V1",
+            "code": "PACKAGING_SECTION_NOT_EVALUATED",
             "severity": "warning",
-            "regulation": "49 CFR Part 175",
-            "message": "Air-mode evaluation in v1 covers the HMT column 9A/9B limits only; air packaging and air LQ rules (§173.27, Part 175) are not encoded. Findings for this mode are necessary but not sufficient.",
+            "regulation": "49 CFR §173.202",
+            "message": "Authorized non-bulk packaging combinations under §173.202 are not encoded in this engine version; inner/outer combination validity was not checked.",
             "itemsInvolved": [
               "line-1"
             ],
             "ruleSource": "regulatory",
             "details": {
-              "constraint": "air_scope_partial_v1",
-              "mode": "passenger_and_cargo_aircraft"
+              "constraint": "not_encoded",
+              "sourceRecordId": "psr_173_202_stub",
+              "sections": [
+                "173.202"
+              ]
+            }
+          },
+          {
+            "code": "AIR_PACKAGING_REQUIREMENT_NOT_ATTESTABLE",
+            "severity": "warning",
+            "regulation": "49 CFR §173.27(c)",
+            "message": "49 CFR §173.27(c) applies to this package by passenger and cargo aircraft: Packagings for which retention of liquid is a basic function must withstand without leakage the greater of: 95 kPa gauge (75 kPa for liquids in PG III of Class 3 or Division 6.1) or the §173.27(c)(2)(ii) vapor-pressure-derived pressure. Compliance cannot be verified from the request (no attestation field in v1); confirm before tendering.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_capability_not_attestable",
+              "sourceRecordId": "air_173_27_c_pressure",
+              "mode": "passenger_and_cargo_aircraft",
+              "requirement": {
+                "summary": "Packagings for which retention of liquid is a basic function must withstand without leakage the greater of: 95 kPa gauge (75 kPa for liquids in PG III of Class 3 or Division 6.1) or the §173.27(c)(2)(ii) vapor-pressure-derived pressure.",
+                "minGaugePressureKpa": 95,
+                "reduced": {
+                  "kpa": 75,
+                  "when": "liquids in Packing Group III of Class 3 or Division 6.1"
+                }
+              }
+            },
+            "sourceBasis": "curated"
+          },
+          {
+            "code": "AIR_PACKAGING_REQUIREMENT_NOT_ATTESTABLE",
+            "severity": "warning",
+            "regulation": "49 CFR §173.27(d)",
+            "message": "49 CFR §173.27(d) applies to this package by passenger and cargo aircraft: Inner packaging closures of combination packages containing liquids must be held securely, tightly and effectively in place by secondary means. PG I liquids: secondary closure mandatory and packed per §173.27(e). PG II/III: leakproof liner or bag acceptable where a secondary closure is impracticable. Compliance cannot be verified from the request (no attestation field in v1); confirm before tendering.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_capability_not_attestable",
+              "sourceRecordId": "air_173_27_d_closures",
+              "mode": "passenger_and_cargo_aircraft",
+              "requirement": {
+                "summary": "Inner packaging closures of combination packages containing liquids must be held securely, tightly and effectively in place by secondary means. PG I liquids: secondary closure mandatory and packed per §173.27(e). PG II/III: leakproof liner or bag acceptable where a secondary closure is impracticable."
+              }
+            },
+            "sourceBasis": "curated"
+          },
+          {
+            "code": "AIR_EVALUATION_PARTIAL_V1",
+            "severity": "warning",
+            "regulation": "49 CFR Part 175; §172.204(c)(3)",
+            "message": "Air-mode evaluation covers the HMT column 9A/9B limits and §173.27 (PG II performance bump, Tables 1–3 quantity limits, air LQ eligibility; pressure/closure/absorbent requirements surfaced as warnings). Not evaluated: Part 175 operator/acceptance duties, marking and labeling verification (incl. CARGO AIRCRAFT ONLY per §172.402(c)), the §172.204(c)(3) shipper certification statement, and kit/§173.230-referred entries. Findings remain necessary but not sufficient.",
+            "itemsInvolved": [
+              "line-1"
+            ],
+            "ruleSource": "regulatory",
+            "details": {
+              "constraint": "air_scope_partial_v2",
+              "mode": "passenger_and_cargo_aircraft",
+              "encoded": [
+                "172.101 columns 9A/9B",
+                "173.27(a) performance bump",
+                "173.27(f) Tables 1-2",
+                "173.27(f)(2) + Table 3 (air LQ)",
+                "173.27(c)/(d)/(e) applicability warnings"
+              ],
+              "notEvaluated": [
+                "Part 175 operator/acceptance duties",
+                "marking and labeling verification",
+                "172.204(c)(3) certification statement",
+                "kit/173.230-referred entries"
+              ]
             }
           }
         ],
@@ -131,16 +204,9 @@
         ],
         "reliefDeterminations": {
           "limitedQuantity": {
-            "eligible": true,
-            "basis": "49 CFR §173.150(b)",
-            "constraintsSatisfied": [
-              "per-inner ≤ 1 l for PG II Class 3",
-              "package gross ≤ 30 kg"
-            ],
-            "markingRequired": "LQ_ground_mark",
-            "modeRestrictions": [
-              "ground_only"
-            ]
+            "eligible": false,
+            "basis": "49 CFR §173.150(b) + 49 CFR §173.27(f)(2) Table 3",
+            "reason": "line-1: per-inner 1 l exceeds Table 3 limit 0.5 l; UN1219: package net 6 l exceeds Table 3 outer max 1 l"
           },
           "exceptedQuantity": {
             "eligible": false,

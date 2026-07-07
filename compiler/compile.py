@@ -104,6 +104,9 @@ def compile_edition(date: str, source_dir: Path = DEFAULT_SOURCE,
     report.coverage["packagingRuleStubs"] = sum(
         1 for r in packaging_rules if r["encodingStatus"] == "not_encoded")
     report.coverage["segregationRecords"] = len(curated["segregation_matrix"])
+    report.coverage["airTransportRules"] = len(curated["air_transport_rules"])
+    report.coverage["airTable3Rows"] = sum(
+        len(r.get("table3", [])) for r in curated["air_transport_rules"])
 
     # §172.102 special provisions (all codes referenced by the HMT ∪ all defined)
     referenced_sp: set[str] = set()
@@ -141,6 +144,7 @@ def compile_edition(date: str, source_dir: Path = DEFAULT_SOURCE,
         "chemical_incompatibility": curated["chemical_incompatibility"],
         "synonyms": synonyms,
         "pg_assignment_criteria": curated["pg_assignment_criteria"],
+        "air_transport_rules": curated["air_transport_rules"],
     }
 
     table_manifest = {}

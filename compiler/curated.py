@@ -62,6 +62,7 @@ def load_curated() -> dict:
         "physical_form_overrides": _load("physical_form_overrides.json"),
         "synonyms_seed": _load("synonyms_seed.json"),
         "cas_numbers": _load("cas_numbers.json"),
+        "air_transport_rules": _load("air_transport_rules.json"),
     }
 
 
